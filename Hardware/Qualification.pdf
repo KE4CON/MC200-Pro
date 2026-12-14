@@ -63,24 +63,145 @@ endobj
 endobj
 10 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 1462
+/Length 2807
 >>
 stream
-Gat=*?$"aY&:F5UfZ1@o0HrqWp1**ZFXA2)'=E)iachMd"IR(m)J/L"3rg,<EMI\^5A87YE:7sgDo!'-bYb7pFo\+NnDr16AVJAEAR3g<]Ya9b78[)6WWe:!)SE[Qa"!<TnQ8d+Qd`3PRgH,`?"%$bYo3&pp%@?[50$lN!1j2#;;<0,'0ZS2oN&Fn['Mu*o+@Ia-_/[URG(aWeIV2Nb67k9H%#Yg)ben/@>3>`K<6KLiTPOTHQp!`:_n1.a++)RE*Fm]1f[d5;66'3ap$Z#G$u''C4u]3ofW1cnG_F;K(l(/=/kp1(()sUn&^q7KY0QrJfg43nNhFr6XrmDCA(Q`*OUp>FN3N1$^C%O`P]='/Uah]SV!ocFXl%jehLSUjTB;1/+?m##ebq\!4Bk?^"7EdK*%5I7^,nHGW=!nOb=;U[;I+:^>_1P%+_I2'mPVU.(fM:30:Ee_&eF*<`<)T++K!M:)^:\fP=KRWPHck`#&?6XE;=X=?Iq!N]W+LIpfC.T?jO[et(l^TWhj<LhC*VBWmtt6&lH/Fu5BLaN?=A5JtRR-$3\iJXAKS_[#?c0<X-'(MpfZ2<.)cMHO(B'tAG)(g#h,DV=!;U:]rH]F<*.$ubh9hMoV\au\dDiPRVn9jHW@filS"bg2'aMj>K=+aChrV![34)c?_u&>,U>>cSc1E8.L4[5.4r[C;&UK=7lgh*6S,>B$.TNU@W@liO4W)_Is*]`(T]5]#5\'R32+,1sSO8*f,'Z4D0"ZE>R!<;;(2T%Z>2B.^Nrj]dM9INE<dA[P(e^T]brQ"\u-)Noos;8r'p,WIb.C.C(%RWJ->7VsM;V*/Sr1Kc`AhE4;6g/+E\l;_pAdq$&R'YDmX5jafE;iYsA85<]<N3+@p^f0Q8LGimFS?5q$AWAE[*4B6s7^87X!bn2?D*r\5C?`'`?lIgO\sQA;j"&hQ?'OR:*CC&eIWiH^3cjr,M];$X:,krBUQXIug^81pZgVM?^_aXYd5Oc`Ol9\:&+j6GeC?&-roj^r,<MT"@^E)jB4)Grdls@@UKcJ-a>[%VV"S0YT3aQ.OiQWbMKe'18%f;sT`hq_1dg;.IX<#m6,S$#M^@i`FHeN,<an\?VE4*,<%If1"oaAlT?c"l>\/q8i9ZDZI/4tV45*Aj]Ync2nKLWXQQFY:^?&D0C$8UZgl_6lYH#QQVDtk#SYlr3ffY:R+c:Ihe"mdp2V.Dk%/Q>mNi/it'jGO!s2-@FAIc_LH$pVN$!Z/skU*^e.fXJ&/?5b(rQ=N#L.5)Mn<%!LhRaV^X:I;tPCnOCO]Y1_at#,.3tW,B\P&8Je9MWNcN0)o7OCo3<#g,;gNN-kr%Km$V/74t_`/b0I8qpLV*F.Bl$K%9G<a'L1:7r]*/97kPKAIpGHo#_TVEA=n"Pmr=`Oq1dCuM2IsLf,XLh+\EjkC`c-&fNhT3#^VKc29PelfL!>g4fW8]mY~>endstream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.12 .23 .37 rg
+BT /F2 19 Tf 22.8 TL ET
+BT 1 0 0 1 42 740 Tm (MC-200 Pro   /   Hardware qualification) Tj T* ET
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 42 28 Tm (KE4CON    /    Internal field worksheet    /    1.4.0                                  1 of 3) Tj T* ET
+.85 .65 .13 RG
+n 42 726 m 570 726 l S
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 702 Tm (In a nutshell, test the smallest assembly first. Record the limit and its source) Tj T* ET
+BT 1 0 0 1 42 687 Tm (before measuring. Stop if a limit is missing, a result fails or the setup becomes) Tj T* ET
+BT 1 0 0 1 42 672 Tm (unsafe. A blank result means unverified.) Tj T* ET
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 641 Tm (H01 | Qualify parts before ordering) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 620 Tm (Record part number, revision, two independent sources, price delivered to Woodstock) Tj T* ET
+BT 1 0 0 1 42 605 Tm (and warranty. Compare Micro Center Westmont, PiShop and another supplier. A) Tj T* ET
+BT 1 0 0 1 42 590 Tm (substitute must match or beat every applicable official specification, including) Tj T* ET
+BT 1 0 0 1 42 575 Tm (power, durability, size and support. Keep unknowns open.) Tj T* ET
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 544 Tm (H02 | Check connections before power) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 523 Tm (Draw the complete port map including voltage, direction, pin numbering, current) Tj T* ET
+BT 1 0 0 1 42 508 Tm (limits and shared resources. Confirm against the device drawing and a second check.) Tj T* ET
+BT 1 0 0 1 42 493 Tm (Inspect polarity and continuity with power removed. Reject incompatible levels,) Tj T* ET
+BT 1 0 0 1 42 478 Tm (shorts or unverified power paths.) Tj T* ET
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 447 Tm (H03 | Measure power and runtime) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 426 Tm (Use a protected pack and rated supply. Record input voltage, peak current and watt-) Tj T* ET
+BT 1 0 0 1 42 411 Tm (hours at idle, boot and full brightness with all intended radios active. Verify) Tj T* ET
+BT 1 0 0 1 42 396 Tm (controlled shutdown and restart on a test image. Compare measured runtime with the) Tj T* ET
+BT 1 0 0 1 42 381 Tm (proposed eight-hour target. Stop on abnormal heat or power warnings.) Tj T* ET
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 350 Tm (H04 | Check heat in the closed case) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 329 Tm (Log ambient, processor, drive and pack temperatures and throttling during a) Tj T* ET
+BT 1 0 0 1 42 314 Tm (representative concurrent workload. Repeat until temperatures stabilize within) Tj T* ET
+BT 1 0 0 1 42 299 Tm (instrument resolution. Require margin to all published limits, no throttling and no) Tj T* ET
+BT 1 0 0 1 42 284 Tm (power warnings. Stop before any limit.) Tj T* ET
+ 
+endstream
 endobj
 11 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 1315
+/Length 2473
 >>
 stream
-Gat%a:N%1B%)q]7'^sZib!oR:rqI>b8K>*O%86):1s;/]hApJnZ]Z'u_\\i.<6'e-=9h-B"si*dO5pR6$o(B3[K3OsGl(p&;3#4A;3;SqrdjgeMenV&bK%]D1W]D:4j,Rke7X&ubn&.'QA8Qe'KKdE&Bb9mI(k&n%u7Y.#4NDDXc[X:K^bfo[B#fTdBW]dbC?epm1:Y10hQ#9Zi%H*o6C]CqtoCLY<R#_NDDa$GZ1AX<0u7B4G4/@4?XNm75i([5<66jpfUJII"H/q5rKYAro8].'([Oj9P237X2a.09p&&?T!N$rVqQ'E'0P6"6hUOi9#iX"`5fInSB@d$aBSM$1G9^>D><@CPepdKe#L`66O9P44F#_."LhEaNi=N&#ju0D/-.gK2^hsFCU5+uZJUg5Ota[\EV"#jcP''O.A;JA@lFWI>ZE3\HT7)=M9g-:QDHubliT[YmX,Fq@n@gNq/tI$;Gkh!F?\f^f;S5!O6!u?bJ>W"+iAmUN4%/)Z`4<hLO^+>XDUjjcEB&%*=+utgm6g$YP7:RE'E<l(Kia)0uH)fLQJJI`V@fi&0-$&IHd7u5bQ\aM$/-@CM-q+l/IH:I8.(]0:Vf:Au<JfJXPbZREELD.YFb%CUE)KHo3UAH-q[&RF$f%@VW!s8/VVN5*0HAg:CLD!Gldu7D920]7FMY/A]nJ`-=oUET\mdOSCrooJ38Tdpc`n=Zf7_[P?0I'T89*L4;a![86]ik'DQ>Gd^)a"K*Ud=WeF#X/gmE.4;gG,:]U#;q@4jO[T*"nCH*'$Fl#:UN&K8#9iq9BTuQ\f4`k5(nf6GcT(>]ROXJnPeD5jJbSH\:PShJ],f2dUl0>a^u[/irme\7k-Gcgb1Hr@/Ijai$=#*a7Npb3aUtVY1Ms1eeb,$_ME1AtIVM73UsUN[oqIiHq^sIodR8^>f3LaGmGU\)?0)OrfE?A-g)dDcf:eg9PK"9%gH?bTn'3;NoHHXZ'"dke:aKh\\B1ssc2Si"4?XCYnru/:YRF/LCPq>'8V5*%Iiu&\75iG8Ohur]k=]R3X%WeQa?m(#T[729&=DJapRP)X/2o*BWC/6V3UYYRhhpsciC]RTPg!fD@dcRsWjTHbY-S4UWV?@>1-.WWHQ$QX*qW!4>r_<#Gh+N&bMICdC<:)qRqicXi8*5f+sfG@EU?7W8AR0SdTPk@XX[s>gph<*!+>hZK[X76K!':r!Cf#.Sef".Bj"s3K%$8kRBG+0GN;)7?SjYf$<(N-cY"_RBq8=DHqCme]hZdL\a@'>?*!ZsWB`2J,t[8b:Lq=H.r$$onMqf'p^]H0c5?~>endstream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.12 .23 .37 rg
+BT /F2 19 Tf 22.8 TL ET
+BT 1 0 0 1 42 740 Tm (MC-200 Pro   /   Hardware qualification) Tj T* ET
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 42 28 Tm (KE4CON    /    Internal field worksheet    /    1.4.0                                  2 of 3) Tj T* ET
+.85 .65 .13 RG
+n 42 726 m 570 726 l S
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 702 Tm (H05 | Check radio and GPS interference) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 681 Tm (Compare the same known signal and GPS fix outdoors with display, converters, SSD) Tj T* ET
+BT 1 0 0 1 42 666 Tm (and each radio off and on in turn. Record packet counts, signal strength, fix time) Tj T* ET
+BT 1 0 0 1 42 651 Tm (and antenna positions. Set acceptable loss before testing. Use receive-only tests) Tj T* ET
+BT 1 0 0 1 42 636 Tm (first. Any real transmission requires separate explicit authorization.) Tj T* ET
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 605 Tm (H06 | Check fit before a full print) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 584 Tm (Measure real boards, inserts, plugs, cable bends and service clearances twice.) Tj T* ET
+BT 1 0 0 1 42 569 Tm (Print a corner and hatch coupon. Verify the tool, spare card, connector retention,) Tj T* ET
+BT 1 0 0 1 42 554 Tm (antenna clearance and battery removal without strain. Freeze mounting points only) Tj T* ET
+BT 1 0 0 1 42 539 Tm (after dry fitting.) Tj T* ET
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 508 Tm (H07 | Prove recovery) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 487 Tm (Back up first. Isolate all power before swapping cards. Boot each card, confirm the) Tj T* ET
+BT 1 0 0 1 42 472 Tm (same data volume by identifier and check maps and logs. Use a test copy to check) Tj T* ET
+BT 1 0 0 1 42 457 Tm (startup without the SSD. Time recovery to working maps and radio. Target under five) Tj T* ET
+BT 1 0 0 1 42 442 Tm (minutes. Verify independent restore.) Tj T* ET
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 411 Tm (H08 | Run the combined prototype) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 390 Tm (Map every port and record firmware. Prove each interface alone, then exercise) Tj T* ET
+BT 1 0 0 1 42 375 Tm (concurrent MeshCore, APRS and positioning with simulated traffic. Disconnect one) Tj T* ET
+BT 1 0 0 1 42 360 Tm (data link at a time. Require visible faults, recovery, intact logs and no) Tj T* ET
+BT 1 0 0 1 42 345 Tm (unintended sends. Test every supported undo operation on test equipment.) Tj T* ET
+ 
+endstream
 endobj
 12 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 1219
+/Length 2352
 >>
 stream
-Gat%!bAuW$&A7ljqO"(c1gbS(R'iKdCV>d4/%J%*O?s?W$j__fC-Om>!9MbREji'%$:R8:1Yk43$n5(biENb+gGLU5bE1gff>u+1`;1Oal\d%3OlQ\/@L:XkKPNTR/&%>4a_JE\G!08F.!$r_'^HN!ICO`iV^Xek$fDZ545m2:35XR*d&L,EG\,.G=T=*J0,%)/,7A&s8U_F>?Np6!\)m:\O-m.kB081!1hoIj_J%b8^ErGH(UBi1;Z-#_^t'ooMFpoj,`=[GXMC1[02-%6?_GAcR>-pF_ilog."1WK1he"GJ!XL#/,g5d<Pm3ao$Gi'/P[nn*cSC,!oWa;j<H.Zf;dMM3"hM/.'<Dr#&aaWL#7*s1c$s`FYa<`aV]S($V;of%q-s?]%5#o<,p-j=9LP:OUL$^)Jk*$jRs-Y/$5kNJnR*#6)?H(ier5:0@Z-Rn6:KX*)Z?!>>_*&mUa[hm#_7F\8'%P\#T-.5$Emjr0A>4*n+LrIVT1<8/P@"SZ9b%8oS9KX9\^Qfi+`.q23hb@#cot8ai`XZA5n+KdW4WHM'Ys([4&NT;D=?CMUSh)NK!@B8'[ZrHqTL]R/B9<B#QY't@JoA\/i@<g\X<i2rqnP+JZrU8s!DDk9)i-94OCPoMS4Xo`+2LE<!,RA1C$"O+k7^CO9`K,qLNJpV&M;%'3*7mT1e>+(8=MAI4%4a6o]jZGHcWV9Z$-IEL.d<g]'P=&pC^]>d:gF4%dIYH>a?)Nr%)bk;$&))efD+=f<ZiAJRE#,]Q\[>%-+5&VV0Jn4de>i[*:ZLS`LcnPonnR(*eM=r<&VM8tg[3CN6e$qP5V,-E0\an!TT%Af;#T<@K(hYRS/C4`djg+577G@1gfkN\PU('uHlT^=SPqW,?d[&c*:(IECpDYX$&-!\"Ljm^#WShPLg!$MX`40(.Hds/AO<o)f_!Ni2;_2:fZ7VYT/JHsGU(8L=akUcjbH9Q`)9jZBtl[8&QbHE\=D]<+0r,\]/et(QK87pV_d9&kk@eJD2)6)QJ[0JI!Q(.d^IuiaZT_Y%^-[4SH7$r)tqSLhM(UJGh(BF)5b(ed1=Fp'L0?9:&'*^Nh<MLh7lQRSJUXd<iq64#sVVcG&WV9j"Aa^mNOfL>K1+N5b]?*QrkER)$Zj`>Z4.dH%qn4]]@NZoJCmi=nMYD,TYHE0KX;pNF/Eg>2/SlcqTX6@o$gEe\P6L0b#c7""5:P1]~>endstream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.12 .23 .37 rg
+BT /F2 19 Tf 22.8 TL ET
+BT 1 0 0 1 42 740 Tm (MC-200 Pro   /   Hardware qualification) Tj T* ET
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 42 28 Tm (KE4CON    /    Internal field worksheet    /    1.4.0                                  3 of 3) Tj T* ET
+.85 .65 .13 RG
+n 42 726 m 570 726 l S
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 702 Tm (H09 | Validate field use) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 681 Tm (Check daylight readability, touch typing, grip, antenna placement and offline) Tj T* ET
+BT 1 0 0 1 42 666 Tm (operation on battery at recorded ambient conditions. Repeat the agreed workload for) Tj T* ET
+BT 1 0 0 1 42 651 Tm (the intended shift. No weather rating without qualified evidence. Do not expose) Tj T* ET
+BT 1 0 0 1 42 636 Tm (unqualified electronics to water.) Tj T* ET
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 605 Tm (H10 | Control revisions) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 584 Tm (Log the build identifier, changes and affected interfaces. Repeat affected checks) Tj T* ET
+BT 1 0 0 1 42 569 Tm (plus power, data integrity and recovery. Link failures to a finding and regression) Tj T* ET
+BT 1 0 0 1 42 554 Tm (test. Release only after documented review of all applicable results. Reopen frozen) Tj T* ET
+BT 1 0 0 1 42 539 Tm (choices only with new evidence.) Tj T* ET
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 508 Tm (Session record) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 487 Tm (Use one copy per test. Log every attempt, including failures. Keep raw replies and) Tj T* ET
+BT 1 0 0 1 42 472 Tm (device backups private and reference them by evidence ID. Enter a redacted summary) Tj T* ET
+BT 1 0 0 1 42 457 Tm (in the findings ledger.) Tj T* ET
+n 42 435 m 570 435 l S
+n 42 412 m 570 412 l S
+BT 1 0 0 1 42 396 Tm (Date and operator / build and test ID) Tj T* ET
+n 42 374 m 570 374 l S
+BT 1 0 0 1 42 358 Tm (Device, firmware, OS and computer) Tj T* ET
+n 42 336 m 570 336 l S
+BT 1 0 0 1 42 320 Tm (Instrument, configuration and conditions) Tj T* ET
+n 42 298 m 570 298 l S
+BT 1 0 0 1 42 282 Tm (Acceptance limit and two sources) Tj T* ET
+n 42 260 m 570 260 l S
+BT 1 0 0 1 42 244 Tm (Measured result, units and evidence ID) Tj T* ET
+n 42 222 m 570 222 l S
+BT 1 0 0 1 42 206 Tm (Pass, fail or unverified / follow-up and retest) Tj T* ET
+n 42 184 m 570 184 l S
+ 
+endstream
 endobj
 xref
 0 13
@@ -95,8 +216,8 @@ xref
 0000000971 00000 n 
 0000001259 00000 n 
 0000001330 00000 n 
-0000002884 00000 n 
-0000004291 00000 n 
+0000004189 00000 n 
+0000006714 00000 n 
 trailer
 <<
 /ID 
@@ -108,5 +229,5 @@ trailer
 /Size 13
 >>
 startxref
-5602
+9118
 %%EOF

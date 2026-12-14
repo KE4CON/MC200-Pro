@@ -6,7 +6,7 @@ from reportlab.pdfgen.canvas import Canvas
 def main():
     source = Path("Hardware/Qualification.md")
     sections = source.read_text(encoding="utf8").split("## ")
-    doc = Canvas(str(source.with_suffix(".pdf")), pagesize=(612,792), invariant=1)
+    doc = Canvas(str(source.with_suffix(".pdf")), pagesize=(612,792), invariant=1, pageCompression=0)
     doc.setTitle("MC-200 Pro | Hardware qualification")
     for page, group in enumerate([sections[1:5], sections[5:9], sections[9:]],1):
         doc.setFillColorRGB(.12,.23,.37)

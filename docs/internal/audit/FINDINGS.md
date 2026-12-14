@@ -31,3 +31,6 @@ Evaluate the hardware qualification worksheet after real use. No upstream change
 ## 2026-12-14 | PR #1 local check
 
 Windows, Python 3.14.3. Compilation with warnings treated as errors and test_standard, test_hardware and test_manifest passed. Three worksheet pages rendered. No C# application exists. Verify native builds and tests on Windows, Linux, macOS and Raspberry Pi OS ARM64 when available. Cross-build alone cannot qualify a Pi.
+
+### PDF reproduction, 66156f3
+Three OS checks passed but Windows byte comparison failed. Remove compression variability and align the generator runtime. Regression gate: regenerate and compare the entire PDF byte for byte in the drift job. The ARM cross-build targets individual projects so it does not pass a runtime ID to a solution.
