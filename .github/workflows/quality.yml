@@ -47,4 +47,5 @@ jobs:
           python-version: '3.14.3'
       - run: python -m pip install reportlab==5.0.0
       - run: python checks/render.py
-      - run: git diff --exit-code -- Hardware/Qualification.pdf
+      - run: python checks/ssd.py
+      - run: git diff --exit-code -- Hardware/Qualification.pdf Hardware/SSD-2026-12-14.pdf
