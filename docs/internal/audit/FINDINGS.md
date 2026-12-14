@@ -38,3 +38,5 @@ Three OS checks passed but Windows byte comparison failed. Remove compression va
 ## 2026-12-14 | H01 storage review, PR #2
 
 Open. PiShop standalone capacity labeling conflicts. Confirm stock and delivery. The twelve vendor links in Hardware/SSD-2026-12-14.md are pricing evidence only. Independent equivalence, thermal, endurance and power checks pending. The Windows drift job and test_manifest check the dated pair.
+
+PDF drift regression: local trailing blank lines emitted an extra font command. Normalize outer whitespace before layout. Regenerate the full PDF in CI and compare exact bytes.

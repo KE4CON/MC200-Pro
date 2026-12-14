@@ -128,7 +128,7 @@ endobj
 endobj
 20 0 obj
 <<
-/Length 4531
+/Length 4507
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -235,7 +235,6 @@ BT 1 0 0 1 308 230 Tm (Inland 512 GB) Tj T* ET
 .06 .36 .55 rg
 BT /F2 10 Tf 12 TL ET
 BT 1 0 0 1 442 230 Tm (Inland 1 TB) Tj T* ET
-BT /F1 11 Tf 13.2 TL ET
  
 endstream
 endobj
@@ -273,5 +272,5 @@ trailer
 /Size 21
 >>
 startxref
-8138
+8114
 %%EOF

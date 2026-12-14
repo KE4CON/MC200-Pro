@@ -18,6 +18,6 @@
     "output": "Hardware/SSD-2026-12-14.pdf",
     "generator": "python checks/ssd.py",
     "source_sha256": "fcf95d8c18a584e0041560ed05fac2bf6d11783f5e8a5c44266b5d927563a488",
-    "output_sha256": "261c941a6b854d334585f6540588f7b610ac7d19ef85808fcacd9a701cd7b313"
+    "output_sha256": "ea9158b151441bd65c8a50e99bc1412add818a7e3926047d41a11ebb06d3b922"
   }
 ]

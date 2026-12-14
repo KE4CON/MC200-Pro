@@ -8,7 +8,7 @@ c = Canvas(str(p.with_suffix(".pdf")), pagesize=(612,792), invariant=1, pageComp
 c.setTitle("MC-200 Pro | SSD pricing")
 y = 742
 links = 0
-for line in p.read_text(encoding="utf-8-sig").splitlines():
+for line in p.read_text(encoding="utf-8-sig").strip().splitlines():
     if line.startswith("["):
         name, url = line.strip()[1:-1].split("](")
         x = 40 + 134*(links%4)
