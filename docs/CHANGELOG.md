@@ -1,5 +1,6 @@
 # MC-200 Pro change log
 
 ## 2026-12-14
+- PR #2 records the [SSD price review](../Hardware/SSD-2026-12-14.pdf) and retains 512 GB pending capacity testing.
 - [PR #1](https://github.com/KE4CON/MC200-Pro/pull/1) introduces the full KE4CON 1.4.0 standard, common Claude and Codex instructions, hardware qualification, evidence records and continuous integration checks. C# and .NET are selected for Windows, Linux, macOS and Raspberry Pi OS. It does not certify hardware.
 - Before adoption, 2e74713 initialized the project. a29d46f added revisions 7 through 11 and the revision 12 master list in Markdown and PDF. These remain historical snapshots.

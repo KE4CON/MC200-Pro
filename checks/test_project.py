@@ -25,7 +25,7 @@ class Project(unittest.TestCase):
 
     def test_manifest(self):
         rows=json.loads(read("docs/manifest.json"))
-        self.assertEqual(len(rows),2)
+        self.assertEqual(len(rows),3)
         for row in rows:
             for key in ("source","output"):
                 path=Path(row[key])

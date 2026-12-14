@@ -39,6 +39,8 @@ Full adoption 1.4.0. Work offline first. Read [hardware procedures](Hardware/Qua
 
 - D06. Use C# and .NET across all four platforms per Jim. Build and test natively on each host, including the Pi. Cross-compiling linux-arm64 is preliminary evidence only. Require the Pi to build from source, run tests and demonstrate touch, serial reconnect and offline startup before claiming support. Reopen only on measured incompatibility.
 
+- D07. Jim reconfirmed 512 GB on December 14. [Reprice 1 TB](Hardware/SSD-2026-12-14.md) before ordering and after measuring the offline workload. No third-party substitution approved.
+
 ## Verified
 2026-12-14 | GitHub repository inspection | main a29d46f | private | revision 12 pair and five older Markdown files. Device and firmware not applicable.
 
