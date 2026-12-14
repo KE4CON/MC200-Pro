@@ -1,0 +1,36 @@
+# MC-200 Pro findings ledger
+
+## Audit hooks
+
+- Current stack: Python 3.12 repository checks. Build with `python -W error -m compileall -q checks`. Test with `python -W error -m unittest discover -s checks -v`.
+- Planned .NET 10 / Avalonia 12. Build, test and coverage via dotnet build -warnaserror, dotnet test and dotnet test --collect:"XPlat Code Coverage" against the single solution. No launch target exists.
+- M3 inputs: companion frames, GPS sentences, imported maps and saved settings. M2/M9 oracles: published device specifications plus independent known-good traces, master list and measured hardware.
+- M5: reconnects, concurrent serial clients, shutdown under load. M6/P8: credentials, private location data, radio transmissions, filesystem changes and device writes. Use fakes until authorized for real equipment.
+- Known limitations live in CLAUDE.md. Hardware session procedure in Hardware/Qualification.md.
+
+## Adoption audit - KE4CON Engineering Standard v1.4.0
+
+2026-12-14 | baseline a29d46f | Full tier | M9 repository inventory and P11 history check. README and seven documentation files. No application, test suite, build or prior CI. No hardware attached or tested.
+
+| Area | Status and next evidence |
+|---|---|
+| Adoption / Essentials | Added local copy and both agent entry points. Check with test_standard. |
+| Principles | Partial. Historical component prices and compatibility are planning data. Recheck two sources before purchasing. |
+| Audit trail | Partial. First recorded decisions and change history below the new entry points. Preserve earlier snapshots. |
+| Workflow | Open. Owner to check merge-only and automatic branch deletion settings. Private adoption only. No public registry entry without permission. |
+| QA | Partial. Three runner checks defined. Record results from the exact PR head. No application test evidence. |
+| Documentation | Partial. Rev12 is an archival pair with file integrity checks only. Original generator not in baseline. Future revisions require reproducible generation, diagram review and drift check. Installation, user and programming guides still open. |
+| Stack | Open until first application PR. Require actual platform builds, coverage, Help tests and Pi run. |
+| Distribution | Open until release preparation. Validate release artifacts on target systems. No credentials here. |
+| Hardware | Open H01–H10. Complete the evidence log including failure retests before any verified field claim. |
+
+## Candidates for the standard
+
+Evaluate the hardware qualification worksheet after real use. No upstream change proposed yet.
+
+## 2026-12-14 | PR #1 local check
+
+Windows, Python 3.14.3. Compilation with warnings treated as errors and test_standard, test_hardware and test_manifest passed. Three worksheet pages rendered. No C# application exists. Verify native builds and tests on Windows, Linux, macOS and Raspberry Pi OS ARM64 when available. Cross-build alone cannot qualify a Pi.
+
+### PDF reproduction, 66156f3
+Three OS checks passed but Windows byte comparison failed. Remove compression variability and align the generator runtime. Regression gate: regenerate and compare the entire PDF byte for byte in the drift job. The ARM cross-build targets individual projects so it does not pass a runtime ID to a solution.

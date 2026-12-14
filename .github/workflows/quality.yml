@@ -1,0 +1,50 @@
+name: Tablet quality
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Build and test project checks
+        run: |
+          python -W error -m compileall -q checks
+          python -W error -m unittest discover -s checks -v
+      - uses: actions/setup-dotnet@v5
+        if: hashFiles('**/*.cs', '**/*.csproj', '**/*.sln*') != ''
+        with:
+          dotnet-version: '10.0.x'
+      - name: Require a solution and passing tests when software exists
+        if: hashFiles('**/*.cs', '**/*.csproj', '**/*.sln*') != ''
+        shell: bash
+        run: |
+          set -eu
+          dotnet build -c Release -warnaserror
+          dotnet test -c Release --no-build --logger trx --results-directory TestResults
+          python -c "from pathlib import Path; import xml.etree.ElementTree as E; assert any(n.get('outcome')=='Passed' for f in Path('TestResults').glob('*.trx') for n in E.parse(f).iter() if n.tag.endswith('UnitTestResult')), 'No passing tests'"
+      - name: Cross-build Raspberry Pi OS ARM64
+        if: runner.os == 'Linux' && hashFiles('**/*.csproj') != ''
+        shell: bash
+        run: |
+          set -eu
+          while IFS= read -r -d '' project; do
+            dotnet build "$project" -c Release -r linux-arm64 -warnaserror -p:SelfContained=false
+          done < <(git ls-files -z '*.csproj')
+  drift:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14.3'
+      - run: python -m pip install reportlab==5.0.0
+      - run: python checks/render.py
+      - run: git diff --exit-code -- Hardware/Qualification.pdf

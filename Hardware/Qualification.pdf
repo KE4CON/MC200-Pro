@@ -1,0 +1,233 @@
+%PDF-1.3
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/Contents 10 0 R /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+5 0 obj
+<<
+/Contents 11 0 R /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+6 0 obj
+<<
+/Contents 12 0 R /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+7 0 obj
+<<
+/PageMode /UseNone /Pages 9 0 R /Type /Catalog
+>>
+endobj
+8 0 obj
+<<
+/Author (anonymous) /CreationDate (D:20000101000000+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (unspecified) /Title (MC-200 Pro | Hardware qualification) /Trapped /False
+>>
+endobj
+9 0 obj
+<<
+/Count 3 /Kids [ 4 0 R 5 0 R 6 0 R ] /Type /Pages
+>>
+endobj
+10 0 obj
+<<
+/Length 2807
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.12 .23 .37 rg
+BT /F2 19 Tf 22.8 TL ET
+BT 1 0 0 1 42 740 Tm (MC-200 Pro   /   Hardware qualification) Tj T* ET
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 42 28 Tm (KE4CON    /    Internal field worksheet    /    1.4.0                                  1 of 3) Tj T* ET
+.85 .65 .13 RG
+n 42 726 m 570 726 l S
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 702 Tm (In a nutshell, test the smallest assembly first. Record the limit and its source) Tj T* ET
+BT 1 0 0 1 42 687 Tm (before measuring. Stop if a limit is missing, a result fails or the setup becomes) Tj T* ET
+BT 1 0 0 1 42 672 Tm (unsafe. A blank result means unverified.) Tj T* ET
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 641 Tm (H01 | Qualify parts before ordering) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 620 Tm (Record part number, revision, two independent sources, price delivered to Woodstock) Tj T* ET
+BT 1 0 0 1 42 605 Tm (and warranty. Compare Micro Center Westmont, PiShop and another supplier. A) Tj T* ET
+BT 1 0 0 1 42 590 Tm (substitute must match or beat every applicable official specification, including) Tj T* ET
+BT 1 0 0 1 42 575 Tm (power, durability, size and support. Keep unknowns open.) Tj T* ET
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 544 Tm (H02 | Check connections before power) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 523 Tm (Draw the complete port map including voltage, direction, pin numbering, current) Tj T* ET
+BT 1 0 0 1 42 508 Tm (limits and shared resources. Confirm against the device drawing and a second check.) Tj T* ET
+BT 1 0 0 1 42 493 Tm (Inspect polarity and continuity with power removed. Reject incompatible levels,) Tj T* ET
+BT 1 0 0 1 42 478 Tm (shorts or unverified power paths.) Tj T* ET
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 447 Tm (H03 | Measure power and runtime) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 426 Tm (Use a protected pack and rated supply. Record input voltage, peak current and watt-) Tj T* ET
+BT 1 0 0 1 42 411 Tm (hours at idle, boot and full brightness with all intended radios active. Verify) Tj T* ET
+BT 1 0 0 1 42 396 Tm (controlled shutdown and restart on a test image. Compare measured runtime with the) Tj T* ET
+BT 1 0 0 1 42 381 Tm (proposed eight-hour target. Stop on abnormal heat or power warnings.) Tj T* ET
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 350 Tm (H04 | Check heat in the closed case) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 329 Tm (Log ambient, processor, drive and pack temperatures and throttling during a) Tj T* ET
+BT 1 0 0 1 42 314 Tm (representative concurrent workload. Repeat until temperatures stabilize within) Tj T* ET
+BT 1 0 0 1 42 299 Tm (instrument resolution. Require margin to all published limits, no throttling and no) Tj T* ET
+BT 1 0 0 1 42 284 Tm (power warnings. Stop before any limit.) Tj T* ET
+ 
+endstream
+endobj
+11 0 obj
+<<
+/Length 2473
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.12 .23 .37 rg
+BT /F2 19 Tf 22.8 TL ET
+BT 1 0 0 1 42 740 Tm (MC-200 Pro   /   Hardware qualification) Tj T* ET
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 42 28 Tm (KE4CON    /    Internal field worksheet    /    1.4.0                                  2 of 3) Tj T* ET
+.85 .65 .13 RG
+n 42 726 m 570 726 l S
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 702 Tm (H05 | Check radio and GPS interference) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 681 Tm (Compare the same known signal and GPS fix outdoors with display, converters, SSD) Tj T* ET
+BT 1 0 0 1 42 666 Tm (and each radio off and on in turn. Record packet counts, signal strength, fix time) Tj T* ET
+BT 1 0 0 1 42 651 Tm (and antenna positions. Set acceptable loss before testing. Use receive-only tests) Tj T* ET
+BT 1 0 0 1 42 636 Tm (first. Any real transmission requires separate explicit authorization.) Tj T* ET
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 605 Tm (H06 | Check fit before a full print) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 584 Tm (Measure real boards, inserts, plugs, cable bends and service clearances twice.) Tj T* ET
+BT 1 0 0 1 42 569 Tm (Print a corner and hatch coupon. Verify the tool, spare card, connector retention,) Tj T* ET
+BT 1 0 0 1 42 554 Tm (antenna clearance and battery removal without strain. Freeze mounting points only) Tj T* ET
+BT 1 0 0 1 42 539 Tm (after dry fitting.) Tj T* ET
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 508 Tm (H07 | Prove recovery) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 487 Tm (Back up first. Isolate all power before swapping cards. Boot each card, confirm the) Tj T* ET
+BT 1 0 0 1 42 472 Tm (same data volume by identifier and check maps and logs. Use a test copy to check) Tj T* ET
+BT 1 0 0 1 42 457 Tm (startup without the SSD. Time recovery to working maps and radio. Target under five) Tj T* ET
+BT 1 0 0 1 42 442 Tm (minutes. Verify independent restore.) Tj T* ET
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 411 Tm (H08 | Run the combined prototype) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 390 Tm (Map every port and record firmware. Prove each interface alone, then exercise) Tj T* ET
+BT 1 0 0 1 42 375 Tm (concurrent MeshCore, APRS and positioning with simulated traffic. Disconnect one) Tj T* ET
+BT 1 0 0 1 42 360 Tm (data link at a time. Require visible faults, recovery, intact logs and no) Tj T* ET
+BT 1 0 0 1 42 345 Tm (unintended sends. Test every supported undo operation on test equipment.) Tj T* ET
+ 
+endstream
+endobj
+12 0 obj
+<<
+/Length 2352
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.12 .23 .37 rg
+BT /F2 19 Tf 22.8 TL ET
+BT 1 0 0 1 42 740 Tm (MC-200 Pro   /   Hardware qualification) Tj T* ET
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 42 28 Tm (KE4CON    /    Internal field worksheet    /    1.4.0                                  3 of 3) Tj T* ET
+.85 .65 .13 RG
+n 42 726 m 570 726 l S
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 702 Tm (H09 | Validate field use) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 681 Tm (Check daylight readability, touch typing, grip, antenna placement and offline) Tj T* ET
+BT 1 0 0 1 42 666 Tm (operation on battery at recorded ambient conditions. Repeat the agreed workload for) Tj T* ET
+BT 1 0 0 1 42 651 Tm (the intended shift. No weather rating without qualified evidence. Do not expose) Tj T* ET
+BT 1 0 0 1 42 636 Tm (unqualified electronics to water.) Tj T* ET
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 605 Tm (H10 | Control revisions) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 584 Tm (Log the build identifier, changes and affected interfaces. Repeat affected checks) Tj T* ET
+BT 1 0 0 1 42 569 Tm (plus power, data integrity and recovery. Link failures to a finding and regression) Tj T* ET
+BT 1 0 0 1 42 554 Tm (test. Release only after documented review of all applicable results. Reopen frozen) Tj T* ET
+BT 1 0 0 1 42 539 Tm (choices only with new evidence.) Tj T* ET
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 508 Tm (Session record) Tj T* ET
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 487 Tm (Use one copy per test. Log every attempt, including failures. Keep raw replies and) Tj T* ET
+BT 1 0 0 1 42 472 Tm (device backups private and reference them by evidence ID. Enter a redacted summary) Tj T* ET
+BT 1 0 0 1 42 457 Tm (in the findings ledger.) Tj T* ET
+n 42 435 m 570 435 l S
+n 42 412 m 570 412 l S
+BT 1 0 0 1 42 396 Tm (Date and operator / build and test ID) Tj T* ET
+n 42 374 m 570 374 l S
+BT 1 0 0 1 42 358 Tm (Device, firmware, OS and computer) Tj T* ET
+n 42 336 m 570 336 l S
+BT 1 0 0 1 42 320 Tm (Instrument, configuration and conditions) Tj T* ET
+n 42 298 m 570 298 l S
+BT 1 0 0 1 42 282 Tm (Acceptance limit and two sources) Tj T* ET
+n 42 260 m 570 260 l S
+BT 1 0 0 1 42 244 Tm (Measured result, units and evidence ID) Tj T* ET
+n 42 222 m 570 222 l S
+BT 1 0 0 1 42 206 Tm (Pass, fail or unverified / follow-up and retest) Tj T* ET
+n 42 184 m 570 184 l S
+ 
+endstream
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000515 00000 n 
+0000000709 00000 n 
+0000000903 00000 n 
+0000000971 00000 n 
+0000001259 00000 n 
+0000001330 00000 n 
+0000004189 00000 n 
+0000006714 00000 n 
+trailer
+<<
+/ID 
+[<b2457f0731fe9110556df05ffb6a6239><b2457f0731fe9110556df05ffb6a6239>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 8 0 R
+/Root 7 0 R
+/Size 13
+>>
+startxref
+9118
+%%EOF
