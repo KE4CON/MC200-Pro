@@ -1,0 +1,16 @@
+[
+  {
+    "generator": "python checks/render.py",
+    "source": "Hardware/Qualification.md",
+    "source_sha256": "159fcc4ac3795bed7dff71798cc23fa5ca42482590ae8ba4ed9abf04ec4ddd57",
+    "output": "Hardware/Qualification.pdf",
+    "output_sha256": "52a27afa4ce14cb2816d0bea21121544587a87ab42a1bccc4d1195b08a511217"
+  },
+  {
+    "generator": "Historical snapshot only",
+    "source": "Documentation/MC200-Pro-Master-List-Rev12.md",
+    "source_sha256": "5a4f6fbf939e781f7d74135bef424563debb74ef99974f4f602a64aea4d8d609",
+    "output": "Documentation/MC200-Pro-Master-List-Rev12.pdf",
+    "output_sha256": "4e804bc2049c6c717a76052fb6074ee3cabaf1bcce0d52b7ae9f3b24121a26b8"
+  }
+]
