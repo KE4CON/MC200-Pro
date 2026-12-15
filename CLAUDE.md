@@ -23,7 +23,7 @@ Audit trail for this project: `docs/CHANGELOG.md` (changes) and `docs/internal/a
 
 
 ## Scope and order
-Full adoption 1.4.0. Work offline first. Read [hardware procedures](Hardware/Qualification.md) before selecting or testing parts. Keep [the master list](Documentation/MC200-Pro-Master-List-Rev12.md) and PDF as historical evidence. Update the findings ledger and change log in each pull request. No public publication, upstream registration or external device action without specific authorization.
+Full adoption 1.4.1. Work offline first. Read [hardware procedures](Hardware/Qualification.md) before selecting or testing parts. Keep [the master list](Documentation/MC200-Pro-Master-List-Rev12.md) and PDF as historical evidence. Update the findings ledger and change log in each pull request. No public publication, upstream registration or external device action without specific authorization.
 
 1. Current phase: planning. Define interfaces and test the USB companion with a known peer. Define the first screen. Remind Jim to transition to Codex when both are ready.
 2. Prove individual interfaces, display and storage recovery. Then test concurrent loads and measure power before sizing the battery or freezing the case.

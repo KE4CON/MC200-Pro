@@ -40,3 +40,7 @@ Three OS checks passed but Windows byte comparison failed. Remove compression va
 Open. PiShop standalone capacity labeling conflicts. Confirm stock and delivery. The twelve vendor links in Hardware/SSD-2026-12-14.md are pricing evidence only. Independent equivalence, thermal, endurance and power checks pending. The Windows drift job and test_manifest check the dated pair.
 
 PDF drift regression: local trailing blank lines emitted an extra font command. Normalize outer whitespace before layout. Regenerate the full PDF in CI and compare exact bytes.
+
+## 2026-12-14 — Engineering Standard 1.4.1 (PR #4)
+
+Compared the 1.4.0 copy at `e6bfb2e` with the shared standard. Checked the 12 generated files against `sync_standard.py` output from Engineering-Standards commit `5cca288`. Updated the version assertion in `test_standard`. All three repository tests passed before and after the version change. No hardware was tested.
