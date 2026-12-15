@@ -8,6 +8,12 @@
 - M5: reconnects, concurrent serial clients, shutdown under load. M6/P8: credentials, private location data, radio transmissions, filesystem changes and device writes. Use fakes until authorized for real equipment.
 - Known limitations live in CLAUDE.md. Hardware session procedure in Hardware/Qualification.md.
 
+## 2026-12-14 | Item 9 battery decision D08 (PR #5)
+
+- ◐ Planning review on Windows. [Grepow](https://www.grepow.com/lifepo4-battery/high-capacity-lifepo4-battery.html) lists GRP76B0136 at 7.3 ± 0.3 mm thick. Three cells total 21.9 mm (0.86 in) nominal before protection, mounting and clearances. This is not a finished pack dimension. Three times 10.5 Ah at 3.2 V gives 100.8 Wh nominal.
+- ☐ H01. Confirm whether Grepow supplies one protected assembly. Obtain the pack drawing, specifications, minimum order, delivered price and lead time. No quote or purchase recorded.
+- ☐ H02–H04, H06. Confirm compatible charging and power conversion, measure peak load, heat and runtime, and check fit and service clearance. No hardware tested.
+
 ## Adoption audit - KE4CON Engineering Standard v1.4.0
 
 2026-12-14 | baseline a29d46f | Full tier | M9 repository inventory and P11 history check. README and seven documentation files. No application, test suite, build or prior CI. No hardware attached or tested.

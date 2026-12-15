@@ -41,8 +41,12 @@ Full adoption 1.4.1. Work offline first. Read [hardware procedures](Hardware/Qua
 
 - D07. Jim reconfirmed 512 GB on December 14. [Reprice 1 TB](Hardware/SSD-2026-12-14.md) before ordering and after measuring the offline workload. No third-party substitution approved.
 
+- **D08. Item 9, rechargeable battery — DECIDED 2026-12-14.** Jim selected a professionally assembled, protected lithium iron phosphate (LiFePO4) pack using three matched Grepow GRP76B0136 pouch cells in parallel (1S3P). Each cell is rated 3.2 V, 10.5 Ah. The pack target is 3.2 V, 31.5 Ah (100.8 Wh nominal). The thin cells leave room for other components within the two-inch case target. Confirm Grepow's offering before ordering. Revisit with Jim if supply, finished dimensions, measured load or runtime rule out this choice. Item 10, the compatible charger and power management system, remains open.
+
 ## Verified
 2026-12-14 | GitHub repository inspection | main a29d46f | private | revision 12 pair and five older Markdown files. Device and firmware not applicable.
 
 ## Unverified on hardware
+D08 • [Grepow cell catalog](https://www.grepow.com/lifepo4-battery/high-capacity-lifepo4-battery.html). Availability of one protected assembly, delivered cost, final dimensions, fit, charging, current limits and runtime remain unverified.
+
 All H01–H10 evidence remains outstanding. No verified radio connection, GPS, ARM64 application, concurrent operation, sunlight performance, port count, battery life, recovery timing, thermal margin or field rating. Keep raw captures outside Git. Record date, device, firmware, machine, OS and evidence before moving any entry above.
