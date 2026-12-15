@@ -4,7 +4,7 @@
 
 ### Selected the Grepow battery design for item 9 (PR #5)
 
-Jim chose three flat lithium iron phosphate cells to increase runtime within the planned case depth. See [decision D08](../CLAUDE.md#decisions--2026-12-14). Supplier confirmation and testing remain open. No order or cost change.
+Jim chose one Grepow GRPA3C0246 lithium iron phosphate pouch cell to reduce thickness while retaining about 95% of the proposed stack's energy. See [decision D08](../CLAUDE.md#decisions--2026-12-14). Supplier confirmation and testing remain open. No order or cost change.
 
 - **Engineering Standard 1.4.1 (PR #4).** Updated the shared rules from 1.4.0. Before proposing a change, check prior decisions, corrections and commitments. Explain what changed and keep the approved choice until the owner agrees to a replacement.
 
