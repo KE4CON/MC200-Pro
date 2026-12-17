@@ -77,3 +77,7 @@ Top pivots with captive M4 Nyloc nuts are the design direction. Trial recess ove
 ## 2026-12-17 | Packaging E
 
 Trial 60 mm body leaves 2 mm at hub. Check hinge housing, upright stability and plugs before release.
+
+## 2026-12-17 | Battery F
+
+Cell proxy fits. Protected pack, growth and support requirements remain open. Upper modules block removal. Keep trials inert.
