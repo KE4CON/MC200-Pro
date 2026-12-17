@@ -50,3 +50,8 @@ Full adoption 1.4.1. Work offline first. Read [hardware procedures](Hardware/Qua
 D08 • [Grepow cell catalog](https://www.grepow.com/lifepo4-battery/high-capacity-lifepo4-battery.html). Availability of one protected assembly, delivered cost, final dimensions, fit, charging, current limits and runtime remain unverified.
 
 All H01–H10 evidence remains outstanding. No verified radio connection, GPS, ARM64 application, concurrent operation, sunlight performance, port count, battery life, recovery timing, thermal margin or field rating. Keep raw captures outside Git. Record date, device, firmware, machine, OS and evidence before moving any entry above.
+
+
+## Decisions | 2026-12-17 | Printed work instructions
+
+Provide a printable PDF for every new MC-200 Pro design or revision. For each print plate, include a self-contained Bambu Studio settings sheet inside that PDF with filenames and quantities, H2C nozzle and side, feed path, material and profile, plate, first and regular layer heights, wall loops, top and bottom layers, infill, supports, brim, scale, orientation, preview checks and any speed, temperature or cooling overrides. Distinguish trial settings from verified prints. Mark CAD-only work as no print. See Hardware/Print-Guides/MC200-H2C-Settings.pdf.
