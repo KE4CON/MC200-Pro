@@ -2,6 +2,8 @@
 
 ## 2026-12-17
 
+- Harness H reserves service access and power and signal routes.
+
 - Frame G adds removable equipment carrier prototype, STEP review and bench checklist.
 
 - Battery F checks tray clearance and the service path with an inert proxy.
