@@ -2,6 +2,8 @@
 
 ## 2026-12-17
 
+- Added M13 C hand test discs for 36 and 48 tooth hinges.
+
 - Added M13 rear clearance study B with two lock envelopes and four STEP views for review.
 
 - Added the [M13 fit review](../Hardware/Handoff-2026-12-17/MC200-M13-Geometry-A.pdf), Revision D reservations and bench prototype packages. Source snapshots require supporting files. No production authorization.

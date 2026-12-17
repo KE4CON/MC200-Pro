@@ -65,3 +65,7 @@ Measured the original 04-Stand STL profile. For each lockB.py opening, rotate th
 ## 2026-12-17 | M13 rear projection remains open
 
 The original lock projects 33.1 mm. Reducing the radius to 16 mm cuts projection to 22.1 mm and raises pin load 50% at equal torque. Retain the existing fixture pending bench validation. See MC200-M13-Rear-B.pdf.
+
+## 2026-12-17 | M13 C pocket depth
+
+Allowing 2 mm radial housing and clearance around 24 mm discs requires 16 mm inward for 12 mm projection. Check before integration. Coupons only.
