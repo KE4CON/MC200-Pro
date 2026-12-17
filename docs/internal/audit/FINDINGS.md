@@ -60,3 +60,8 @@ The extended handle passed knuckle clearance and preliminary pivot checks. Stops
 ## 2026-12-17 | M13 folded stand review
 
 Measured the original 04-Stand STL profile. For each lockB.py opening, rotate the profile around (2.6, 2.6), translate to 68 mm up and 3.1 mm aft, and minimize atan2(height, aft distance) over the vertices. Rounded tilts from vertical are 15, 25, 35 and 45 degrees. The 82.6 mm fold exceeds the 56 mm allocation. Trial external mounting. Actual hinge, bumpers, load balance and retention remain open. Checked nine ZIP files for corruption. Snapshots here are incomplete development history and not a self-contained build.
+
+
+## 2026-12-17 | M13 rear projection remains open
+
+The original lock projects 33.1 mm. Reducing the radius to 16 mm cuts projection to 22.1 mm and raises pin load 50% at equal torque. Retain the existing fixture pending bench validation. See MC200-M13-Rear-B.pdf.
