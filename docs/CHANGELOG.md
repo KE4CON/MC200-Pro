@@ -2,6 +2,8 @@
 
 ## 2026-12-17
 
+- M11 I adds two port gauges and six strap cover prototypes.
+
 - Harness H reserves service access and power and signal routes.
 
 - Frame G adds removable equipment carrier prototype, STEP review and bench checklist.
