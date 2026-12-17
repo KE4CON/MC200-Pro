@@ -69,3 +69,7 @@ The original lock projects 33.1 mm. Reducing the radius to 16 mm cuts projection
 ## 2026-12-17 | M13 C pocket depth
 
 Allowing 2 mm radial housing and clearance around 24 mm discs requires 16 mm inward for 12 mm projection. Check before integration. Coupons only.
+
+## 2026-12-17 | Upper hinge depth and cooling
+
+Top pivots with captive M4 Nyloc nuts are the design direction. Trial recess overlaps Pi and I/O envelopes. Check external mounts and verify airflow with stand folded and deployed before release.
