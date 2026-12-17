@@ -2,6 +2,8 @@
 
 ## 2026-12-17
 
+- Packaging E studies the top hinge and Pi service access.
+
 - Cooling B adds a removable baffle and Pi / NVMe comparison tests.
 - Added Cooling A, a preliminary vent layout and trial upper hinge clearance review.
 
