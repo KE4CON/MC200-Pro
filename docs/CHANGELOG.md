@@ -2,6 +2,8 @@
 
 ## 2026-12-17
 
+- Handle L adds travel stops, keeper trials and a paired jig for the extended grip.
+
 - Bumper K adds twin-rail corner attachment samples and bench guide.
 
 - Field J studies chassis, hinge and corner protection and adds shield fit samples.

@@ -101,3 +101,7 @@ Full hinge strip fouled at 68 degrees. Split strips clear trial arm. Verify bump
 ## 2026-12-17 | Bumper K
 
 Check slide force and lateral peel on short samples, then repeat at full length. No impact rating.
+
+## 2026-12-17 | Handle L
+
+Right mount obstructs prior outlet. Check revised outlet, deck reinforcement, screw fit and pin seating before load trials.
