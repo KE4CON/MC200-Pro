@@ -1,5 +1,9 @@
 # MC-200 Pro change log
 
+## 2026-12-17
+
+- Added the MacBook handoff and prototype recovery index. See Hardware/Handoff-2026-12-17.
+
 ## 2026-12-14
 
 ### Selected the Grepow battery design for item 9 (PR #5)

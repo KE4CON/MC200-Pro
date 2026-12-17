@@ -51,3 +51,7 @@ PDF drift regression: local trailing blank lines emitted an extra font command. 
 ## 2026-12-14 — Engineering Standard 1.4.1 (PR #4)
 
 Compared the 1.4.0 copy at `e6bfb2e` with the shared standard. Checked the 12 generated files against `sync_standard.py` output from Engineering-Standards commit `5cca288`. Updated the version assertion in `test_standard`. All three repository tests passed before and after the version change. No hardware was tested.
+
+## 2026-12-17 | MC-200 Pro transfer
+
+The extended handle passed knuckle clearance and preliminary pivot checks. Stops remain open. The stand holes accepted the test shank individually. Simultaneous locking and load tests remain open. Loose PETG marks came out of Keys A. Test the co-printed Keys B replacements. No production qualification implied.

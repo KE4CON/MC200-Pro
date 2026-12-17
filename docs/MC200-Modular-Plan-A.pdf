@@ -1,0 +1,241 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 5 /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F 3 0 R /B 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 3394 >>
+stream
+BT 0.08 0.19 0.29 rg /B 10 Tf 44 750 Td (KE4CON    /    MC-200 PRO                                      ENGINEERING     /     A      +      01   OF   05) Tj ET
+BT 0.08 0.19 0.29 rg /B 22 Tf 44 712 Td (MC-200 Pro modular design plan) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 689 Td (Unit 001  /  Revision A  /  16 December 2026) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 667 Td (Use one enclosure with replaceable assemblies. The ten priorities below are approved for) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 654 Td (planning. Dimensions, connector choices and test limits remain provisional until checked on the) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 641 Td (bench. Optional hardware stays out of the build until selected.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 619 Td (What stays common) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 603 Td (M01 owns the shell mounting pattern, panel openings and cable routes. Board-specific holes) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 590 Td (belong on trays. Port cutouts belong on removable plates. Keep both sides of each joint) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 577 Td (dimensioned in one shared drawing. Identify the mating module and revision on every part.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 555 Td (What changes with a new computer) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 539 Td (Keep the Pi 5 16 GB as the reference. A successor may require a new M03 tray, M04 cooler and) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 526 Td (storage carrier, M11 panel and harness, power changes and a new software driver. Make a blank) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 513 Td (tray first. Transfer its shell pattern to the next adapter only after checking the real board.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 491 Td (What a lighting retrofit should take) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 475 Td (Remove the rear service cover, unplug one key bank, undo its screws and replace the bank with) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 462 Td (an illuminated assembly and light-transmitting caps. Repeat on the other side. Fit the optional) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 449 Td (driver and enable its software capability. Verify the retrofit without cutting either shell or) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 436 Td (changing the display.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 414 Td (Decision boundary) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 398 Td (No Pi 6 release year, dimensions or compatibility assumed. No active dock, extra battery,) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 385 Td (second radio, light sensor or AI board selected. Future modules must pass the same fit, power) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 372 Td (and functional checks as the originals.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 350 Td (Basis) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 334 Td (MC200-Packaging-D.pdf and its volume schedule, Unit 001 prototype observations and owner) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 321 Td (decisions. Project engineering standard version checked in KE4CON/MC200-Pro at) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 308 Td (standards/VERSION, 1.4.1. This plan is a proposal for implementation, not a fabrication) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 295 Td (release.) Tj ET
+BT 0.08 0.19 0.29 rg /B 9 Tf 44 28 Td (UNIT 001     /     DESIGN REVIEW ONLY                                      MC200   +   MODULAR PLAN   A) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F 3 0 R /B 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 3797 >>
+stream
+BT 0.08 0.19 0.29 rg /B 10 Tf 44 750 Td (KE4CON    /    MC-200 PRO                                      ENGINEERING     /     A      +      02   OF   05) Tj ET
+BT 0.08 0.19 0.29 rg /B 22 Tf 44 712 Td (Assembly register   /   M01 to M07) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 689 Td (Mechanical, compute and power assemblies) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 667 Td (Use separate revision letters for each module. Record the as-built revision and mating) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 654 Td (interface version for every unit.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 632 Td (M01   Main enclosure) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 616 Td (316 x 236 x 58 mm working envelope. Locate features from the upper-left front corner, X right,) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 603 Td (Y down, Z rearward. Use M3 inserts for recurring case access. Check wall thickness, corner) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 590 Td (clearance and insert depth on a section before releasing the shell.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 568 Td (M02   Display and bezel) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 552 Td (Trial the 10-inch Touch Display 2 in a removable frame. Put panel-specific supports and glass) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 539 Td (opening on this frame. Retain the frame perimeter and its attachment pattern for replacements.) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 526 Td (Check DSI bend and connector access before tightening.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 504 Td (M03   Computer carrier) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 488 Td (Mount the Pi 5 on a replaceable tray using the verified M2.5 hardware stack. Separate) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 475 Td (tray-to-case screws from board screws. The tray must lift out after releasing the panel and) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 462 Td (harness without removing the battery or display.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 440 Td (M04   Storage and cooling) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 424 Td (Trial the standard M.2 HAT+, Active Cooler and 2230 or 2242 NVMe. Keep the boot microSD) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 411 Td (accessible. A 2280 drive requires another carrier and space check. Confirm airflow, flex) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 398 Td (routing and SSD screw access.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 376 Td (M05   Battery and retention) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 360 Td (Reserve 274 x 128 x 17 mm for the tray and selected 96 Wh LiFePO4 concept. Confirm cell, tab) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 347 Td (and insulation allowances against supplier data. Route bridge loads to the shell. No screw or) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 334 Td (accessory load may reach the pouch.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 312 Td (M06   Power management) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 296 Td (Retain 9-18 V Powerpole and 60 W target USB-C PD inputs. Use a removable board and keyed) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 283 Td (harness. Test source transfer, protection, charging and thermal limits. Requalify charger and) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 270 Td (protection for any cell change.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 248 Td (M07   Communications and GPS) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 232 Td (Use replaceable radio and GPS brackets with detachable coax and signal leads. Preserve antenna) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 219 Td (clearances. Compare reception with display, NVMe and converters active and idle before) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 206 Td (committing antenna positions.) Tj ET
+BT 0.08 0.19 0.29 rg /B 9 Tf 44 28 Td (UNIT 001     /     DESIGN REVIEW ONLY                                      MC200   +   MODULAR PLAN   A) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F 3 0 R /B 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 3777 >>
+stream
+BT 0.08 0.19 0.29 rg /B 10 Tf 44 750 Td (KE4CON    /    MC-200 PRO                                      ENGINEERING     /     A      +      03   OF   05) Tj ET
+BT 0.08 0.19 0.29 rg /B 22 Tf 44 712 Td (Assembly register   /   M08 to M14) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 689 Td (Operator controls, service parts and accessories) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 667 Td (Service target for each change is removal using common hand tools without damaging adjacent) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 654 Td (components. Prove this with the actual harness installed.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 632 Td (M08   Left operator controls) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 616 Td (Five unlit black TPU keys with orange symbols. Trial 15 x 16 mm faces at 26 mm pitch. Keep the) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 603 Td (cap, guide and switch board removable together. Reserve a keyed lighting connection, optical) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 590 Td (path and driver space. No LEDs fitted on Unit 001.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 568 Td (M09   Right operator controls) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 552 Td (Use the same five-key mechanical interface and a separate encoder bracket. Keep the encoder out) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 539 Td (of the board extraction path. A future illuminated bank needs isolated light wells and) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 526 Td (through-symbol caps. Check for light leakage between adjacent keys.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 504 Td (M10   Audio) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 488 Td (Removable speaker pockets and labeled plug pairs. Allow the jack to disconnect at M11. Verify) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 475 Td (stereo orientation, microphone clearance and clearance to folded stand and protective cover.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 453 Td (M11   Connector panels) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 437 Td (Right panel target is two USB 3, four powered-hub USB 2 and Gigabit Ethernet. Left panel) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 424 Td (carries Powerpole, USB-C and audio. Recheck port order and connector orientation on physical) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 411 Td (samples. Give each plate independent fasteners and strain relief.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 389 Td (M12   Expansion and accessories) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 373 Td (Manage accessory hard points, removable blanks, cable path and electrical reservations. Keep) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 360 Td (expansion unpowered until qualified. Reserve a cradle alignment surface and a bottom-edge) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 347 Td (keep-out for future docking.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 325 Td (M13   Handle and stand) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 309 Td (Keep the accepted one-inch handle extension. Add paired reinforced 90-degree stops and folded) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 296 Td (retention. Trial the stand at 15, 25, 35 and 45 degrees. Check both pins, fold path, cover) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 283 Td (interference and stability under touch.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 261 Td (M14   Protection and trim) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 245 Td (Replaceable TPU corners, front cover, stylus sleeve and agency badge. Keep glued trim away from) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 232 Td (fasteners. Check stored cover against cooling vents, stand sweep, accessory mounts and future) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 219 Td (cradle contact areas.) Tj ET
+BT 0.08 0.19 0.29 rg /B 9 Tf 44 28 Td (UNIT 001     /     DESIGN REVIEW ONLY                                      MC200   +   MODULAR PLAN   A) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F 3 0 R /B 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 3998 >>
+stream
+BT 0.08 0.19 0.29 rg /B 10 Tf 44 750 Td (KE4CON    /    MC-200 PRO                                      ENGINEERING     /     A      +      04   OF   05) Tj ET
+BT 0.08 0.19 0.29 rg /B 22 Tf 44 712 Td (Ten priorities   /   acceptance checks) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 689 Td (Acceptance criteria for Unit 001) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 667 Td (Each item names the lead assembly and the evidence required before release.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 645 Td (01   Computer carrier   /   M03) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 629 Td (Remove and reinstall a loaded tray twice. Use a second blank adapter with identical shell holes) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 616 Td (to prove the case is independent of the Pi hole pattern.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 594 Td (02   Display frame   /   M02) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 578 Td (Fit a dummy plate and then the real display. Check active area, cable access, edge support and) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 565 Td (key clearance. Replace the frame without modifying the shell.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 543 Td (03   Backlight-ready controls   /   M08 + M09) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 527 Td (Try one full five-key strip with a dummy LED board, optical partitions and plug. Test all keys) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 514 Td (in gloves. Confirm the original unlit board works with the lighting circuit absent.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 492 Td (04   Battery and power   /   M05 + M06) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 476 Td (Demonstrate separate removal with an inert battery dummy first. Verify polarity, charger match,) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 463 Td (load limits and source transitions before commissioning.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 441 Td (05   Port panels   /   M11) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 425 Td (Fit all plugs simultaneously with cables dressed. Verify insert access, retention, unplugging) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 412 Td (and removal. Check Ethernet latch and adjacent USB plug widths.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 390 Td (06   Accessory mounts   /   M01 + M12) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 374 Td (Prototype two reinforced attachment points with blind screw stops and a removable blank. Set) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 361 Td (pitch after checking interior clearance. Qualify loads before approving straps or vehicle) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 348 Td (mounts.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 326 Td (07   Expansion wiring   /   M06 + M12) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 310 Td (Draw up the pin and current ledger on sheet 5. Require a conflict-free allocation and measured) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 297 Td (spare current before connecting accessories.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 275 Td (08   Dock provisions   /   M12 + M14) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 259 Td (Trial a passive cradle with bumpers installed. Check insertion, cable exit, vents, stand and) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 246 Td (screen angle. Leave powered contacts and data electronics deferred.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 224 Td (09   Communications tray   /   M07) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 208 Td (Swap a dummy radio plate without disturbing the GPS or main tray. Check coax bends, connector) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 195 Td (access and reception after reassembly.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 173 Td (10   Software extensions   /   System) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 157 Td (Run a sample module with hardware present, missing and disabled. Require startup without) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 144 Td (optional hardware and recovery after a failed extension.) Tj ET
+BT 0.08 0.19 0.29 rg /B 9 Tf 44 28 Td (UNIT 001     /     DESIGN REVIEW ONLY                                      MC200   +   MODULAR PLAN   A) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F 3 0 R /B 4 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 3925 >>
+stream
+BT 0.08 0.19 0.29 rg /B 10 Tf 44 750 Td (KE4CON    /    MC-200 PRO                                      ENGINEERING     /     A      +      05   OF   05) Tj ET
+BT 0.08 0.19 0.29 rg /B 22 Tf 44 712 Td (Interface checks and release order) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 689 Td (First build task   /   Fit the right-side connector section) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 667 Td (Keep this as a measurement sheet. Record the actual values alongside the proposed allowances.) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 654 Td (All dimensions below are in mm.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 632 Td (A   Stack height and wiring) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 616 Td (Pi top face Z 27.1. Tallest point above PCB ______ \(target at most 23.4\). Rear skin starts Z) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 603 Td (56.4 before ribs. Record rib intrusion ______. Verify the 1.0 display-to-tray gap and 1.0) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 590 Td (GPS-to-tray gap under assembly tolerances. Keep the 12 mm cable lane clear.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 568 Td (B   Right panel) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 552 Td (Pi edge X 285 to inner wall X 314.4 gives 29.4. Measure plug projection plus bend ______. Aim) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 539 Td (for at most 27.4 including overhang, leaving 2.0 installation margin. Hub trial space 77 x 44 x) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 526 Td (17. Check each real socket faces the panel. If tight, revise plugs or adapter before moving) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 513 Td (GPS.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 491 Td (C   Electrical reservations) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 475 Td (Request two I2C sockets, one SPI, two UARTs, four GPIO, two PWM functions, one internal USB) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 462 Td (expansion path, telemetry and protected 3.3 V and 5 V rails. None assigned yet. Record pins,) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 449 Td (shared buses, address, voltage, continuous and peak current, protection and owner. Check HAT,) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 436 Td (audio, GPS and button conflicts.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 414 Td (D   USB and battery limits) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 398 Td (The two Pi USB 2 hosts are allocated to MeshCore and the four-port hub. A spare path needs a) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 385 Td (different hub or reassignment. Keep lighting unpopulated. Measure battery-side watts at idle,) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 372 Td (radio use and peak USB load. Recheck runtime after each upgrade. A dock needs a separate data) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 359 Td (path beyond the planned charging input.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 337 Td (E   Software and build records) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 321 Td (Use a versioned .NET interface with module ID, capabilities, startup, health and shutdown. Keep) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 308 Td (unit-specific settings separate. Each release pairs BOM, drawings, harness pinout, software) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 295 Td (version, test result and rollback instructions. Require review for any change affecting a) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 282 Td (mating part.) Tj ET
+BT 0 .39 .4 rg /B 12 Tf 44 260 Td (F   Release sequence) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 244 Td (Finish key, insert and pin tests. Measure the stack and plugs. Print the M03/M11 corner coupon) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 231 Td (and one full key bank. Trial the cradle with a dummy body. Complete thermal, RF, battery and) Tj ET
+BT 0.08 0.19 0.29 rg /F 10.5 Tf 44 218 Td (service tests before repeating Unit 001.) Tj ET
+BT 0.08 0.19 0.29 rg /B 9 Tf 44 28 Td (UNIT 001     /     DESIGN REVIEW ONLY                                      MC200   +   MODULAR PLAN   A) Tj ET
+endstream
+endobj
+xref
+0 15
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000141 00000 n 
+0000000211 00000 n 
+0000000286 00000 n 
+0000000420 00000 n 
+0000003865 00000 n 
+0000003999 00000 n 
+0000007847 00000 n 
+0000007982 00000 n 
+0000011811 00000 n 
+0000011947 00000 n 
+0000015997 00000 n 
+0000016133 00000 n 
+trailer
+<< /Root 1 0 R /Size 15 >>
+startxref
+20110
+%%EOF
