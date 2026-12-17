@@ -89,3 +89,7 @@ Check loaded deflection over dummy, adapter heights, relocated hub wiring and ba
 ## 2026-12-17 | Harness H
 
 Trial spaces clear selected geometry. Verify plug withdrawal and cable bends before ordering. Battery selection open.
+
+## 2026-12-17 | M11 I
+
+Test TPU retention, plug access and 29.4 mm right bay depth before panel release.
