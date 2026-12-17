@@ -113,3 +113,7 @@ Earlier guides distributed print settings across notes. Added standalone plate i
 ## 2026-12-17 | Seam M
 
 Lower return relieved around stand. Verify insert pilot, lid deflection, gasket fit and handle anchors separately.
+
+## 2026-12-17 | Rail N
+
+Check folded grip projection of 37.2 mm, corner tie-ins, inserts and load capacity before adoption.

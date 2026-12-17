@@ -2,6 +2,8 @@
 
 ## 2026-12-17
 
+- Rail N adds a handle mount sample and H2C settings.
+
 - Seam M checks external insert tabs and adds a two-part joint trial with H2C settings.
 
 - Added 30 H2C settings sheets and 21 printable guide editions. Preserved prior originals.
