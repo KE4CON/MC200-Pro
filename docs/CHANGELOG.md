@@ -2,6 +2,8 @@
 
 ## 2026-12-17
 
+- Bumper K adds twin-rail corner attachment samples and bench guide.
+
 - Field J studies chassis, hinge and corner protection and adds shield fit samples.
 
 - M11 I adds two port gauges and six strap cover prototypes.

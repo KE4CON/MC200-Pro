@@ -97,3 +97,7 @@ Test TPU retention, plug access and 29.4 mm right bay depth before panel release
 ## 2026-12-17 | Field J
 
 Full hinge strip fouled at 68 degrees. Split strips clear trial arm. Verify bumper capture, handle load path, display isolation and inert impact performance. No rating.
+
+## 2026-12-17 | Bumper K
+
+Check slide force and lateral peel on short samples, then repeat at full length. No impact rating.
