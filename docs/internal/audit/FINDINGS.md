@@ -8,6 +8,13 @@
 - M5: reconnects, concurrent serial clients, shutdown under load. M6/P8: credentials, private location data, radio transmissions, filesystem changes and device writes. Use fakes until authorized for real equipment.
 - Known limitations live in CLAUDE.md. Hardware session procedure in Hardware/Qualification.md.
 
+## 2026-12-14 | Item 9 battery decision D08 (PR #5)
+
+- ◐ [Grepow's 1C cell table](https://www.grepow.com/lifepo4-battery/1c-discharge-rate-lfp-battery-cells.html) lists GRPA3C0246 as a single 3.2 V, 30 Ah cell (96 Wh). Nominal dimensions are 245 × 119 × 9.7 mm, before protection and clearances. [Stacking](https://www.grepow.com/blog/battery-manufacturing-stacking-technology-battery-monday.html) describes electrode layers inside a cell. No evidence of three complete pouches inside this model.
+- ◐ The proposed three GRP76B0136 cells totaled 100.8 Wh and 21.9 mm nominal thickness. The single cell retains 95.2% of that energy. The [earlier catalog](https://www.mitsunami.co.jp/pdf/pickup/batterypack/GERPOW_catalog_20220621.pdf#page=2) gives a different thickness and weight. Obtain the current drawing for the exact revision before setting case dimensions.
+- ☐ H01. Confirm whether Grepow supplies one protected assembly. Obtain the pack drawing, specifications, minimum order, delivered price and lead time. No quote or purchase recorded.
+- ☐ H02–H04, H06. Confirm compatible charging and power conversion, measure peak load, heat and runtime, and check fit and service clearance. No hardware tested.
+
 ## Adoption audit - KE4CON Engineering Standard v1.4.0
 
 2026-12-14 | baseline a29d46f | Full tier | M9 repository inventory and P11 history check. README and seven documentation files. No application, test suite, build or prior CI. No hardware attached or tested.
@@ -44,3 +51,7 @@ PDF drift regression: local trailing blank lines emitted an extra font command. 
 ## 2026-12-14 — Engineering Standard 1.4.1 (PR #4)
 
 Compared the 1.4.0 copy at `e6bfb2e` with the shared standard. Checked the 12 generated files against `sync_standard.py` output from Engineering-Standards commit `5cca288`. Updated the version assertion in `test_standard`. All three repository tests passed before and after the version change. No hardware was tested.
+
+## 2026-12-17 | MC-200 Pro transfer
+
+The extended handle passed knuckle clearance and preliminary pivot checks. Stops remain open. The stand holes accepted the test shank individually. Simultaneous locking and load tests remain open. Loose PETG marks came out of Keys A. Test the co-printed Keys B replacements. No production qualification implied.
