@@ -2,6 +2,11 @@
 
 ## 2026-12-17
 
+- Packaging E studies the top hinge and Pi service access.
+
+- Cooling B adds a removable baffle and Pi / NVMe comparison tests.
+- Added Cooling A, a preliminary vent layout and trial upper hinge clearance review.
+
 - Added M13 C hand test discs for 36 and 48 tooth hinges.
 
 - Added M13 rear clearance study B with two lock envelopes and four STEP views for review.
