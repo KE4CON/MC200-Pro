@@ -2,6 +2,8 @@
 
 ## 2026-12-17
 
+- Added 30 H2C settings sheets and 21 printable guide editions. Preserved prior originals.
+
 - Handle L adds travel stops, keeper trials and a paired jig for the extended grip.
 
 - Bumper K adds twin-rail corner attachment samples and bench guide.

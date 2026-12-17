@@ -105,3 +105,7 @@ Check slide force and lateral peel on short samples, then repeat at full length.
 ## 2026-12-17 | Handle L
 
 Right mount obstructs prior outlet. Check revised outlet, deck reinforcement, screw fit and pin seating before load trials.
+
+## 2026-12-17 | Print guide settings
+
+Earlier guides distributed print settings across notes. Added standalone plate instructions. Physical results remain unverified.
