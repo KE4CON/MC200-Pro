@@ -2,6 +2,8 @@
 
 ## 2026-12-17
 
+- Added the [M13 fit review](../Hardware/Handoff-2026-12-17/MC200-M13-Geometry-A.pdf), Revision D reservations and bench prototype packages. Source snapshots require supporting files. No production authorization.
+
 - Added the MacBook handoff and prototype recovery index. See Hardware/Handoff-2026-12-17.
 
 ## 2026-12-14
