@@ -81,3 +81,7 @@ Trial 60 mm body leaves 2 mm at hub. Check hinge housing, upright stability and 
 ## 2026-12-17 | Battery F
 
 Cell proxy fits. Protected pack, growth and support requirements remain open. Upper modules block removal. Keep trials inert.
+
+## 2026-12-17 | Frame G
+
+Check loaded deflection over dummy, adapter heights, relocated hub wiring and battery disconnect. Confirm replacement supply before release.
