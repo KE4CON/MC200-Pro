@@ -2,6 +2,8 @@
 
 ## 2026-12-17
 
+- Field J studies chassis, hinge and corner protection and adds shield fit samples.
+
 - M11 I adds two port gauges and six strap cover prototypes.
 
 - Harness H reserves service access and power and signal routes.
