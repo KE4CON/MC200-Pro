@@ -85,3 +85,7 @@ Cell proxy fits. Protected pack, growth and support requirements remain open. Up
 ## 2026-12-17 | Frame G
 
 Check loaded deflection over dummy, adapter heights, relocated hub wiring and battery disconnect. Confirm replacement supply before release.
+
+## 2026-12-17 | Harness H
+
+Trial spaces clear selected geometry. Verify plug withdrawal and cable bends before ordering. Battery selection open.
