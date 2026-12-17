@@ -55,3 +55,8 @@ Compared the 1.4.0 copy at `e6bfb2e` with the shared standard. Checked the 12 ge
 ## 2026-12-17 | MC-200 Pro transfer
 
 The extended handle passed knuckle clearance and preliminary pivot checks. Stops remain open. The stand holes accepted the test shank individually. Simultaneous locking and load tests remain open. Loose PETG marks came out of Keys A. Test the co-printed Keys B replacements. No production qualification implied.
+
+
+## 2026-12-17 | M13 folded stand review
+
+Measured the original 04-Stand STL profile. For each lockB.py opening, rotate the profile around (2.6, 2.6), translate to 68 mm up and 3.1 mm aft, and minimize atan2(height, aft distance) over the vertices. Rounded tilts from vertical are 15, 25, 35 and 45 degrees. The 82.6 mm fold exceeds the 56 mm allocation. Trial external mounting. Actual hinge, bumpers, load balance and retention remain open. Checked nine ZIP files for corruption. Snapshots here are incomplete development history and not a self-contained build.
