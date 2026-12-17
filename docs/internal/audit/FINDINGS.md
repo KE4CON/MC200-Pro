@@ -109,3 +109,7 @@ Right mount obstructs prior outlet. Check revised outlet, deck reinforcement, sc
 ## 2026-12-17 | Print guide settings
 
 Earlier guides distributed print settings across notes. Added standalone plate instructions. Physical results remain unverified.
+
+## 2026-12-17 | Seam M
+
+Lower return relieved around stand. Verify insert pilot, lid deflection, gasket fit and handle anchors separately.
