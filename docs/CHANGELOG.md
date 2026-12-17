@@ -2,6 +2,7 @@
 
 ## 2026-12-17
 
+- Cooling B adds a removable baffle and Pi / NVMe comparison tests.
 - Added Cooling A, a preliminary vent layout and trial upper hinge clearance review.
 
 - Added M13 C hand test discs for 36 and 48 tooth hinges.
