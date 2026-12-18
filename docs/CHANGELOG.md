@@ -2,6 +2,8 @@
 
 ## 2026-12-17
 
+- Right sidewall W checks USB and Ethernet fit. Handbook pages 150 to 152.
+
 - Corner V tests rear lid clearance with a full height bumper. Handbook pages 148 and 149.
 
 - Consolidated testing through U in a 147-page indexed H2C handbook.

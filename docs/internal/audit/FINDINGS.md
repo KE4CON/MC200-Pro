@@ -153,3 +153,7 @@ Rendered all 147 pages and checked internal index links. Historical trials have 
 ## 2026-12-17 | Corner V
 
 Nominal gap increased from zero to 0.4 mm in the sample. Confirm boot seating and five straight lid releases.
+
+## 2026-12-17 | Side W
+
+Measure sockets, cable bends and latch travel. Closed radio caps have a nominal 0.4 mm gap.
