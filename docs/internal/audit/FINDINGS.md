@@ -117,3 +117,7 @@ Lower return relieved around stand. Verify insert pilot, lid deflection, gasket 
 ## 2026-12-17 | Rail N
 
 Check folded grip projection of 37.2 mm, corner tie-ins, inserts and load capacity before adoption.
+
+## 2026-12-17 | Rest O
+
+Check storage reach, pad retention, compression and rocking on empty shell. Stop does not latch.
