@@ -2,6 +2,8 @@
 
 ## 2026-12-17
 
+- Pads Q adds replaceable hinge clips and lower foot samples with H2C settings.
+
 - Gate P adds a left keeper and swing gate bench trial with H2C settings.
 
 - Rest O checks tabletop clearance and adds 45 degree handle stops with H2C settings.

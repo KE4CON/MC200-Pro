@@ -125,3 +125,7 @@ Check storage reach, pad retention, compression and rocking on empty shell. Stop
 ## 2026-12-17 | Gate P
 
 Check screw fit, glove clearance and drift. Gate has no detent. No transport or lifting approval.
+
+## 2026-12-17 | Pads Q
+
+Validate clip retention, foot detent, compression and stability before shell integration.
