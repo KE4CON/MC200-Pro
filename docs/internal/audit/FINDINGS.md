@@ -141,3 +141,7 @@ Lower rim relieved around J cover contacts. Confirm 0.8 mm cover clearance, disp
 ## 2026-12-17 | Carrier T
 
 Shared posts moved behind the carrier. Confirm attachment pattern, screws and access to both cables before fitting a display.
+
+## 2026-12-17 | Review U
+
+Joined fixed corner lands, trimmed track roots and removed rail fragments in review model. Physical fit, display access, battery selection and production skins remain open.
