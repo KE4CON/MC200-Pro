@@ -2,6 +2,8 @@
 
 ## 2026-12-17
 
+- Bezel S adds a front rim corner trial, dummy screen and removable pads with H2C settings.
+
 - Mounts R adds frame bushing fit samples, internal clearance notes and H2C settings.
 
 - Pads Q adds replaceable hinge clips and lower foot samples with H2C settings.

@@ -133,3 +133,7 @@ Validate clip retention, foot detent, compression and stability before shell int
 ## 2026-12-17 | Mounts R
 
 Trial upper edge enlarged to 3.2 mm margin. Verify tolerances and compare rigid and compliant mounts with dummy loads.
+
+## 2026-12-17 | Bezel S
+
+Lower rim relieved around J cover contacts. Confirm 0.8 mm cover clearance, display carrier and ribbon access before production.
