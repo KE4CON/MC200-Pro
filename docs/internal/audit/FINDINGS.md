@@ -137,3 +137,7 @@ Trial upper edge enlarged to 3.2 mm margin. Verify tolerances and compare rigid 
 ## 2026-12-17 | Bezel S
 
 Lower rim relieved around J cover contacts. Confirm 0.8 mm cover clearance, display carrier and ribbon access before production.
+
+## 2026-12-17 | Carrier T
+
+Shared posts moved behind the carrier. Confirm attachment pattern, screws and access to both cables before fitting a display.
