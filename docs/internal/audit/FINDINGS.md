@@ -145,3 +145,7 @@ Shared posts moved behind the carrier. Confirm attachment pattern, screws and ac
 ## 2026-12-17 | Review U
 
 Joined fixed corner lands, trimmed track roots and removed rail fragments in review model. Physical fit, display access, battery selection and production skins remain open.
+
+## 2026-12-17 | Test handbook
+
+Rendered all 147 pages and checked internal index links. Historical trials have a separate section.
