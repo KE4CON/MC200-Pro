@@ -2,6 +2,8 @@
 
 ## 2026-12-17
 
+- Review U integrates mechanical studies through T and packages CAD checks with sample print settings.
+
 - Carrier T adds a four-part display joint sample and H2C settings.
 
 - Bezel S adds a front rim corner trial, dummy screen and removable pads with H2C settings.
