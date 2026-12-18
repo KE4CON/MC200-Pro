@@ -129,3 +129,7 @@ Check screw fit, glove clearance and drift. Gate has no detent. No transport or 
 ## 2026-12-17 | Pads Q
 
 Validate clip retention, foot detent, compression and stability before shell integration.
+
+## 2026-12-17 | Mounts R
+
+Trial upper edge enlarged to 3.2 mm margin. Verify tolerances and compare rigid and compliant mounts with dummy loads.
