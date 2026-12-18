@@ -121,3 +121,7 @@ Check folded grip projection of 37.2 mm, corner tie-ins, inserts and load capaci
 ## 2026-12-17 | Rest O
 
 Check storage reach, pad retention, compression and rocking on empty shell. Stop does not latch.
+
+## 2026-12-17 | Gate P
+
+Check screw fit, glove clearance and drift. Gate has no detent. No transport or lifting approval.
