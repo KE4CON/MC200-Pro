@@ -2,6 +2,8 @@
 
 ## 2026-12-17
 
+- Corner V tests rear lid clearance with a full height bumper. Handbook pages 148 and 149.
+
 - Consolidated testing through U in a 147-page indexed H2C handbook.
 
 - Review U integrates mechanical studies through T and packages CAD checks with sample print settings.
