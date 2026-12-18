@@ -149,3 +149,7 @@ Joined fixed corner lands, trimmed track roots and removed rail fragments in rev
 ## 2026-12-17 | Test handbook
 
 Rendered all 147 pages and checked internal index links. Historical trials have a separate section.
+
+## 2026-12-17 | Corner V
+
+Nominal gap increased from zero to 0.4 mm in the sample. Confirm boot seating and five straight lid releases.
