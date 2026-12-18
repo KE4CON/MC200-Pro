@@ -2,6 +2,8 @@
 
 ## 2026-12-17
 
+- Rest O checks tabletop clearance and adds 45 degree handle stops with H2C settings.
+
 - Rail N adds a handle mount sample and H2C settings.
 
 - Seam M checks external insert tabs and adds a two-part joint trial with H2C settings.
