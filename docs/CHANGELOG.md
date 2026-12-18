@@ -2,6 +2,8 @@
 
 ## 2026-12-17
 
+- Consolidated testing through U in a 147-page indexed H2C handbook.
+
 - Review U integrates mechanical studies through T and packages CAD checks with sample print settings.
 
 - Carrier T adds a four-part display joint sample and H2C settings.
