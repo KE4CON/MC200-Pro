@@ -177,3 +177,7 @@ Two external USB openings are the minimum trial. Reconcile the earlier six-port 
 ## 2026-12-18 | Project record B
 
 Keep Wine off FieldCommand IMS. Tablet Wine trials are pending.
+
+## 2026-12-18 | Project record C
+
+Confirm actual Heil element and plugs before releasing the panel.

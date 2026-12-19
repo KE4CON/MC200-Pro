@@ -2,6 +2,8 @@
 
 ## 2026-12-18
 
+- Project Record C adds quiet command post audio trials.
+
 - Project Record B adds deployment and operator flowcharts and Winlink trials.
 
 - Record Unit 01 decisions and open questions in Project Record A (PDF and Markdown).
