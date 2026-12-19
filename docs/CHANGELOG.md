@@ -1,6 +1,10 @@
 # MC-200 Pro change log
 
-## 2026-12-19 — Emergency operations\n\n- Sync KE4CON 1.5.0 and share P17 between Claude and Codex. Operator trials remain open.\n\n## 2026-12-19
+## 2026-12-19 — Emergency operations
+
+- Sync KE4CON 1.5.0 and share P17 between Claude and Codex. Operator trials remain open.
+
+## 2026-12-19
 
 - Project Records G and H define standalone internet and optional IMS site wizard.
 
