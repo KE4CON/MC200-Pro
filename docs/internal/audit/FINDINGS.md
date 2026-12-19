@@ -231,3 +231,17 @@ P12 review of CLAUDE.md against the 38 Decision and Open entries in Project Reco
 - ☐ Record H, "Records that travel with the unit", still says standard baseline 1.4.0. Correct in the next record revision; the record is a generated PDF pair and was not hand-edited.
 - ☐ Decisions made in ChatGPT conversations but never written into a record are not visible here. Jim to name any, or export the chats for review.
 - Not covered: D09–D15 summarize Record H; no part, price or dimension was re-checked against a second source in this pass.
+
+## 2026-12-19 | ChatGPT history review, licences and CI, PR #45 (Claude, MacBook Pro, macOS, Python 3.13)
+
+M9/P12 review of Jim's ChatGPT history (Word copy, about 23,000 lines, kept outside Git) against Records A–H and CLAUDE.md. Six readers split the text; key lines were re-read directly. Jim answered every item on 2026-12-19.
+
+- ☑ Decisions missing from the records were found and confirmed by Jim; written as D16–D24. Closes the PR #44 item "Decisions made in ChatGPT conversations ... are not visible here". Test: review by Jim in this PR.
+- ☑ Record H's TPU feed ("AMS HT on the left with manual bypass") was wrong: the Bambu wiki shows the dedicated TPU inlet feeds the right hotend. Superseded by D23. Record H itself was not hand-edited (generated PDF pair).
+- ☑ Record H's "baseline 1.4.0" and "private repository" lines superseded by D24. Closes the PR #44 item on 1.4.0.
+- ☑ "Tablet quality" ran on every push and every pull request, so each pull-request commit ran all four jobs twice (macOS minutes count ten times, Windows twice). Now runs on pull requests into main and on main, with older pull-request runs cancelled. Test: test_project.test_quality_runs_once_per_change (fails on the old trigger; checked).
+- ☑ Licence texts are the official ones: each matched its publisher's copy and the SPDX copy (normalized word similarity 0.993–0.9995). Test: test_project.test_licenses (pinned SHA-256).
+- ☑ Pre-publication scan (M7 privacy): all tracked text and every PDF's text, plus Git history and commit authors, searched for addresses, phone numbers, emails, passwords and order numbers. Only public parks used as radio test sites appear; commit emails are GitHub no-reply addresses; pictures in the records are ChatGPT renders of the MC-200. No change needed.
+- ☐ ChatGPT's weight calculator, Power Board A and Grepow quote request were never saved anywhere; remake when those steps come up (D22).
+- ☐ Latest Illinois NAIP flight year and resolution not yet verified (D21).
+- Not covered: CAD and STEP files were not opened; ZIP contents were listed, not read; the history review covers only the Word copy, not the pending full ChatGPT export; Actions minutes remaining were not read (needs Jim's billing access).
