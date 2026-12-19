@@ -213,7 +213,7 @@ Verify IMS routes and certificates on deployed server before integration.
 
 Check a first use, repeat use and disconnected recovery on each supported platform. No operator results claimed by this documentation update.
 
-## 2026-12-19 | Mac backup files preserved in Git (Claude, MacBook Pro, macOS, Python 3.13.1)
+## 2026-12-19 | Mac backup files preserved in Git, PR #43 (Claude, MacBook Pro, macOS, Python 3.13.1)
 
 M9 inventory of the iCloud `MC200-Mac-Backup` folder (17 December handoff) against `main` 0d9e740. All 91 backup files passed the backup's own `SHA256SUMS.txt`. Each file's SHA-256 was compared with every tracked file and every member of the tracked ZIP files, including nested ZIPs.
 
