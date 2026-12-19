@@ -2,6 +2,8 @@
 
 ## 2026-12-18
 
+- Add Unit 01 work plan A and 12-task progress sheet.
+
 - Add six-view EMA concept preview with software and capabilities.
 
 - Add Digirig Zero evaluation to testing handbook page 153.
