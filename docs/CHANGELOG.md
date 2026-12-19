@@ -2,6 +2,8 @@
 
 ## 2026-12-18
 
+- Add six-view EMA concept preview with software and capabilities.
+
 - Add Digirig Zero evaluation to testing handbook page 153.
 
 ## 2026-12-17
