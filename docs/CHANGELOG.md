@@ -1,5 +1,9 @@
 # MC-200 Pro change log
 
+## 2026-12-18
+
+- Add Digirig Zero evaluation to testing handbook page 153.
+
 ## 2026-12-17
 
 - Right sidewall W checks USB and Ethernet fit. Handbook pages 150 to 152.

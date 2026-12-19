@@ -157,3 +157,7 @@ Nominal gap increased from zero to 0.4 mm in the sample. Confirm boot seating an
 ## 2026-12-17 | Side W
 
 Measure sockets, cable bends and latch travel. Closed radio caps have a nominal 0.4 mm gap.
+
+## 2026-12-18 | Digirig Zero
+
+Candidate only. Verify header pin use, software, power paths and independent keying before integration.
