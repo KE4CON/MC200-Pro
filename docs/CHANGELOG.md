@@ -2,6 +2,8 @@
 
 ## 2026-12-19
 
+- Project Record E confirms six external USB-A data ports.
+
 - Project Record D confirms Pimoroni NVMe Base and automatic enclosure cooling.
 
 ## 2026-12-18
