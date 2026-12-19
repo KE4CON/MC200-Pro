@@ -35,3 +35,26 @@ class Project(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(data).hexdigest(),row[key+"_sha256"],str(path))
                 if key=="output":
                     self.assertTrue(data.startswith(b"%PDF-") and data.rstrip().endswith(b"%%EOF"))
+
+    def test_licenses(self):
+        # The official texts, checked against the publishers and SPDX on 2026-12-19; never edit them.
+        expected={
+            "AGPL-3.0-only.txt":"0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+            "CERN-OHL-S-2.0.txt":"253ad3f89603e728abfa60c36fbcaf8225cf55c1eab12725f19fb3d74d647f3a",
+            "CC-BY-SA-4.0.txt":"28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+        }
+        for name,digest in expected.items():
+            data=Path("LICENSES/"+name).read_bytes().replace(b"\r\n",b"\n")  # Windows checkouts may add CR
+            self.assertEqual(hashlib.sha256(data).hexdigest(),digest,name)
+        notice=read("LICENSE")
+        for spdx in ("AGPL-3.0-only","CERN-OHL-S-2.0","CC-BY-SA-4.0"):
+            self.assertIn(spdx,notice)
+            self.assertTrue(Path("LICENSES/"+spdx+".txt").exists())
+
+    def test_quality_runs_once_per_change(self):
+        # Regression: a bare "on: [push, pull_request]" ran every pull-request commit twice (2026-12-19).
+        flow=read(".github/workflows/quality.yml")
+        self.assertNotIn("on: [push, pull_request]",flow)
+        on=flow.split("\non:\n",1)[1].split("\nconcurrency:",1)[0]
+        self.assertEqual(on.count("branches: [ main ]"),2,on)
+        self.assertIn("cancel-in-progress",flow)

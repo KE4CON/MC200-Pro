@@ -1,5 +1,11 @@
 # MC-200 Pro change log
 
+## 2026-12-19 — Review decisions, open-source licences and once-per-change checks (PR #PRNUM)
+
+- Record decisions D16–D24 from Jim's review of his ChatGPT history: front controls (layout B with Menu, Home, Back and Radio keys and a rotary dial), the radio status page and Radio A/B slot rules, size and weight as goals rather than limits, GPS receiver and features, NAIP aerial maps shared by all programs, battery finalists and a custom power board, purchase status, and the TPU feed correction (right hotend).
+- Add open-source licences: AGPL-3.0 for software, CERN-OHL-S-2.0 for hardware designs, CC BY-SA 4.0 for documentation. The repository is to become public after this merges.
+- Checks now run once per change instead of twice, and a newer commit cancels an older run on the same pull request, to save GitHub Actions minutes.
+
 ## 2026-12-19 — CLAUDE.md brought in line with Project Record H (PR #44)
 
 - Add decisions D09–D15 summarizing Record H: Pi 5 16 GB, 1 TB NVMe on the Pimoroni NVMe Base, six USB-A ports, cooling, software, networking and maps, and pace. Mark D01 and D07 superseded. Point to Work Plan A and the progress sheet. Record the move from ChatGPT/Codex to Claude. No design change.

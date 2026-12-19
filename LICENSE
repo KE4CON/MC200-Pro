@@ -1,0 +1,33 @@
+MC-200 Pro — licensing
+Copyright 2026 KE4CON and contributors
+
+This repository uses three open licences, one for each kind of work. The full texts are in the
+LICENSES/ folder.
+
+1. Software — GNU Affero General Public License v3.0 only (SPDX: AGPL-3.0-only)
+   LICENSES/AGPL-3.0-only.txt
+   Covers: program source code and build or check scripts (for example checks/ and any future
+   src/ folder), except the hardware design sources in item 2.
+
+2. Hardware designs — CERN Open Hardware Licence v2, Strongly Reciprocal (SPDX: CERN-OHL-S-2.0)
+   LICENSES/CERN-OHL-S-2.0.txt
+   Covers: the enclosure and part designs under Hardware/ — STEP, STL and 3MF files, the scripts
+   that generate them, wiring and layout data, and any future circuit-board (KiCad) designs.
+   Source location: https://github.com/KE4CON/MC200-Pro
+
+3. Documentation — Creative Commons Attribution-ShareAlike 4.0 International (SPDX: CC-BY-SA-4.0)
+   LICENSES/CC-BY-SA-4.0.txt
+   Covers: manuals, project records, work plans, print guides, test handbooks, pictures and the
+   other documents in Documentation/, docs/ and Hardware/ (Markdown and PDF), and README.md.
+
+Not covered by these licences
+- standards/ is a copy of the KE4CON Engineering Standard; it is governed by its own repository,
+  https://github.com/KE4CON/Engineering-Standards.
+- Product names, trademarks and manufacturer data belong to their owners and are named only to
+  identify parts.
+- Agency-specific configurations, radio registrations, passwords and other credentials are never
+  stored in this repository.
+
+These licences come with no warranty. The MC-200 Pro is a prototype: nothing in this repository is
+a claim that it is safe, legal to operate, or fit for any purpose until it is verified as recorded
+in CLAUDE.md.

@@ -1,5 +1,15 @@
 name: Tablet quality
-on: [push, pull_request]
+# Run once per change: on pull requests into main, and on main after a merge.
+# (A bare "push" also ran every pull-request commit a second time.)
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+# A newer commit on the same pull request cancels the older, now-useless run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:
