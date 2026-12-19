@@ -165,3 +165,7 @@ Candidate only. Verify header pin use, software, power paths and independent key
 ## 2026-12-18 | EMA preview
 
 Illustrations for feedback only. No change to fabrication dimensions or hardware status.
+
+## 2026-12-18 | Work plan A
+
+Check lower key and stylus clearance before releasing the enclosure. Bench results remain open.
