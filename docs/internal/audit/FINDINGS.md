@@ -185,3 +185,7 @@ Confirm actual Heil element and plugs before releasing the panel.
 ## 2026-12-19 | Project record D
 
 Confirm module height and fan fallback before release.
+
+## 2026-12-19 | Project record E
+
+Six external USB-A sockets required. W remains a partial fit sample. Verify hub power and plug clearance.
