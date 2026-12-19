@@ -516,7 +516,7 @@ EMA operators report competing radio speakers and background conversations durin
 
 ### Identify the Heil equipment
 
-**Open**  James confirmed his personal Heil Pro 7. Check its boom element, plugs and adapter. Identify EMA headsets separately. Provide adjustable microphone gain. Leave bias off by default and enable it only for a verified compatible microphone. Test dynamic and powered elements separately. A radio control cable alone does not establish a voice audio path.
+**Open**  James has a Heil Pro 7, foot switch and handheld PTT. EMA may have both switches. Confirm EMA models, boom elements, plug sizes and switch contacts before wiring. Provide adjustable microphone gain. Leave bias off by default and enable it only for a verified compatible microphone. Test dynamic and powered elements separately. A radio control cable alone does not establish a voice audio path.
 
 ### Listen to two radios, speak on one
 
