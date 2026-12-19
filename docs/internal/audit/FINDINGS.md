@@ -169,3 +169,7 @@ Illustrations for feedback only. No change to fabrication dimensions or hardware
 ## 2026-12-18 | Work plan A
 
 Check lower key and stylus clearance before releasing the enclosure. Bench results remain open.
+
+## 2026-12-18 | Project record A
+
+Two external USB openings are the minimum trial. Reconcile the earlier six-port proposal and side key banks before production. No release of geometry.

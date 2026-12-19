@@ -2,6 +2,8 @@
 
 ## 2026-12-18
 
+- Record Unit 01 decisions and open questions in Project Record A (PDF and Markdown).
+
 - Add Unit 01 work plan A and 12-task progress sheet.
 
 - Add six-view EMA concept preview with software and capabilities.
