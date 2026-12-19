@@ -173,3 +173,7 @@ Check lower key and stylus clearance before releasing the enclosure. Bench resul
 ## 2026-12-18 | Project record A
 
 Two external USB openings are the minimum trial. Reconcile the earlier six-port proposal and side key banks before production. No release of geometry.
+
+## 2026-12-18 | Project record B
+
+Keep Wine off FieldCommand IMS. Tablet Wine trials are pending.
