@@ -2,6 +2,8 @@
 
 ## 2026-12-19
 
+- Project Records G and H define standalone internet and optional IMS site wizard.
+
 - Project Record F confirms 1 TB NVMe for offline imagery and defines network loss tests.
 
 - Project Record E confirms six external USB-A data ports.

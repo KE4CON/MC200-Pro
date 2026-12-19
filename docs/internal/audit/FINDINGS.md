@@ -193,3 +193,7 @@ Six external USB-A sockets required. W remains a partial fit sample. Verify hub 
 ## 2026-12-19 | Project record F
 
 SSD model and measured map sizes remain open.
+
+## 2026-12-19 | Project records G and H
+
+Verify IMS routes and certificates on deployed server before integration.
