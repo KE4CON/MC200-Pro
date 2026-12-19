@@ -197,3 +197,7 @@ SSD model and measured map sizes remain open.
 ## 2026-12-19 | Project records G and H
 
 Verify IMS routes and certificates on deployed server before integration.
+
+## 2026-12-19 | P17 operator review pending
+
+Check a first use, repeat use and disconnected recovery on each supported platform. No operator results claimed by this documentation update.

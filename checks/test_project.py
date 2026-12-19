@@ -9,7 +9,9 @@ def read(name):
 
 class Project(unittest.TestCase):
     def test_standard(self):
-        self.assertEqual(read("standards/VERSION").strip(),"1.4.1")
+        self.assertEqual(read("standards/VERSION").strip(),"1.5.0")
+        self.assertIn("## P17 ·", read("standards/PRINCIPLES.md"))
+        self.assertIn("P17 Emergency operations", read("standards/ESSENTIALS.md"))
         for name in "ESSENTIALS ADOPTION PRINCIPLES QA AUDIT-TRAIL WORKFLOW DOCUMENTATION STACK-DOTNET DISTRIBUTION CHANGELOG".split():
             self.assertGreater(len(read("standards/"+name+".md")),500)
         for name in ("AGENTS.md","CLAUDE.md"):
