@@ -232,7 +232,7 @@ P12 review of CLAUDE.md against the 38 Decision and Open entries in Project Reco
 - ☐ Decisions made in ChatGPT conversations but never written into a record are not visible here. Jim to name any, or export the chats for review.
 - Not covered: D09–D15 summarize Record H; no part, price or dimension was re-checked against a second source in this pass.
 
-## 2026-12-19 | ChatGPT history review, licences and CI, PR #PRNUM (Claude, MacBook Pro, macOS, Python 3.13)
+## 2026-12-19 | ChatGPT history review, licences and CI, PR #45 (Claude, MacBook Pro, macOS, Python 3.13)
 
 M9/P12 review of Jim's ChatGPT history (Word copy, about 23,000 lines, kept outside Git) against Records A–H and CLAUDE.md. Six readers split the text; key lines were re-read directly. Jim answered every item on 2026-12-19.
 

@@ -1,6 +1,6 @@
 # MC-200 Pro change log
 
-## 2026-12-19 — Review decisions, open-source licences and once-per-change checks (PR #PRNUM)
+## 2026-12-19 — Review decisions, open-source licences and once-per-change checks (PR #45)
 
 - Record decisions D16–D24 from Jim's review of his ChatGPT history: front controls (layout B with Menu, Home, Back and Radio keys and a rotary dial), the radio status page and Radio A/B slot rules, size and weight as goals rather than limits, GPS receiver and features, NAIP aerial maps shared by all programs, battery finalists and a custom power board, purchase status, and the TPU feed correction (right hotend).
 - Add open-source licences: AGPL-3.0 for software, CERN-OHL-S-2.0 for hardware designs, CC BY-SA 4.0 for documentation. The repository is to become public after this merges.
