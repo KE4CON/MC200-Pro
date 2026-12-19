@@ -219,7 +219,7 @@ M9 inventory of the iCloud `MC200-Mac-Backup` folder (17 December handoff) again
 
 - ☑ 23 files existed only in the backup and as ChatGPT library links. Copied unchanged to `Hardware/Mac-Backup-2026-12-17/` with their 23 checksum lines; `shasum -a 256 -c` reports 23 OK. Test: the checksum file in that folder.
 - ◐ `MC200-M11-A.zip`: the backup and handoff copies hold identical CAD; only the PDF sheet inside differs (backup copy later). Both kept.
-- ☐ `MC200-Packaging-D.pdf`: the backup copy (8.9 KB) and the handoff copy (33.8 KB) are different documents. Jim to decide which is current; both kept until then.
+- ☑ `MC200-Packaging-D.pdf`: *(corrected 2026-12-19, see below)* the two copies are the same document; the size difference is ChatGPT's Content Credentials attachment.
 - Not covered: files not opened in CAD or Bambu Studio; nothing printed or measured. The local Git working copy moved from `~/Documents` (synced to iCloud) to `~/Developer`; no repository content changed by the move.
 
 ## 2026-12-19 | CLAUDE.md against Project Record H, PR #44 (Claude, MacBook Pro)
@@ -245,3 +245,11 @@ M9/P12 review of Jim's ChatGPT history (Word copy, about 23,000 lines, kept outs
 - ☐ ChatGPT's weight calculator, Power Board A and Grepow quote request were never saved anywhere; remake when those steps come up (D22).
 - ☐ Latest Illinois NAIP flight year and resolution not yet verified (D21).
 - Not covered: CAD and STEP files were not opened; ZIP contents were listed, not read; the history review covers only the Word copy, not the pending full ChatGPT export; Actions minutes remaining were not read (needs Jim's billing access).
+
+## 2026-12-19 | Packaging-D copies compared, PR #PRNUM (Claude, MacBook Pro, macOS, Python 3.13)
+
+Correction (P12) to the PR #43 entry, which called the two `MC200-Packaging-D.pdf` copies "different documents" by file size alone, without opening them.
+
+- ☑ Both copies have the same four pages: every decoded page drawing has the same SHA-256, and the extracted text matches, same creation date (16 December 2026). The handoff copy (33.8 KB) adds one embedded file, "Content Credentials": a C2PA provenance label signed by OpenAI, naming ChatGPT as the creator (2026-12-17 00:36 UTC). No personal data in it. Test: test_project.test_packaging_d_copies_match.
+- ☑ No decision needed from Jim: Packaging-D is a superseded layout study (Packaging-E, Record H, D16–D24). Both copies kept.
+- Not covered: the drawings were compared as decoded page streams, not rendered and viewed; other ChatGPT-made PDFs may carry the same credential attachment (not surveyed).

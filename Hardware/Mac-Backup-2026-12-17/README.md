@@ -26,9 +26,11 @@ for new prints.
 - `Project/MC200-M11-A.zip` holds the same nine CAD files as `../Handoff-2026-12-17/MC200-M11-A.zip`.
   Only the PDF sheet inside differs; the backup's sheet is the later one (23:41 versus 22:24 on
   16 December) and matches `Project/MC200-M11-A.pdf`.
-- `Project/MC200-Packaging-D.pdf` (8.9 KB) is a different document from
-  `../Handoff-2026-12-17/MC200-Packaging-D.pdf` (33.8 KB). Both are kept. Neither has been reviewed
-  to decide which is current.
+- `Project/MC200-Packaging-D.pdf` (8.9 KB) and `../Handoff-2026-12-17/MC200-Packaging-D.pdf` (33.8 KB)
+  are the same document: all four pages are byte-identical once decoded. The larger copy also carries
+  ChatGPT's "Content Credentials" attachment (a signed C2PA provenance label, about 24 KB), which
+  accounts for the size. Both are kept. Packaging-D is a superseded layout study (see Packaging-E and
+  CLAUDE.md). Corrected 2026-12-19; the earlier note here called them different documents by size alone.
 
 ## Not covered
 

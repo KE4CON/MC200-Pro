@@ -1,5 +1,9 @@
 # MC-200 Pro change log
 
+## 2026-12-19 — Packaging-D copies are the same document (PR #PRNUM)
+
+- Correct the record: the two Packaging-D PDFs are identical drawings; the larger one only adds ChatGPT's Content Credentials label. Closes the open question from PR #43. No design change.
+
 ## 2026-12-19 — Review decisions, open-source licences and once-per-change checks (PR #45)
 
 - Record decisions D16–D24 from Jim's review of his ChatGPT history: front controls (layout B with Menu, Home, Back and Radio keys and a rotary dial), the radio status page and Radio A/B slot rules, size and weight as goals rather than limits, GPS receiver and features, NAIP aerial maps shared by all programs, battery finalists and a custom power board, purchase status, and the TPU feed correction (right hotend).

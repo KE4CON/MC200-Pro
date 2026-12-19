@@ -58,3 +58,20 @@ class Project(unittest.TestCase):
         on=flow.split("\non:\n",1)[1].split("\nconcurrency:",1)[0]
         self.assertEqual(on.count("branches: [ main ]"),2,on)
         self.assertIn("cancel-in-progress",flow)
+
+    def test_packaging_d_copies_match(self):
+        # Regression (2026-12-19): the two copies were once recorded as different documents by size.
+        import base64, zlib
+        def pages(path):
+            raw=Path(path).read_bytes(); out=[]
+            for m in re.finditer(rb"/Filter\s*\[\s*/ASCII85Decode\s*/FlateDecode\s*\][^>]*>>\s*stream\r?\n(.*?)endstream",raw,re.S):
+                body=m.group(1).strip()
+                if body.endswith(b"~>"): body=body[:-2]
+                out.append(hashlib.sha256(zlib.decompress(base64.a85decode(body))).hexdigest())
+            return out
+        small=pages("Hardware/Mac-Backup-2026-12-17/Project/MC200-Packaging-D.pdf")
+        large=pages("Hardware/Handoff-2026-12-17/MC200-Packaging-D.pdf")
+        self.assertGreaterEqual(len(small),4)
+        self.assertTrue(set(small)<=set(large),"page drawings differ")
+        self.assertIn(b"Content Credentials",Path("Hardware/Handoff-2026-12-17/MC200-Packaging-D.pdf").read_bytes())
+
