@@ -2,6 +2,8 @@
 
 ## 2026-12-19
 
+- Project Record F confirms 1 TB NVMe for offline imagery and defines network loss tests.
+
 - Project Record E confirms six external USB-A data ports.
 
 - Project Record D confirms Pimoroni NVMe Base and automatic enclosure cooling.

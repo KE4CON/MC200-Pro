@@ -189,3 +189,7 @@ Confirm module height and fan fallback before release.
 ## 2026-12-19 | Project record E
 
 Six external USB-A sockets required. W remains a partial fit sample. Verify hub power and plug clearance.
+
+## 2026-12-19 | Project record F
+
+SSD model and measured map sizes remain open.
