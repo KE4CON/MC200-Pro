@@ -1,5 +1,9 @@
 # MC-200 Pro change log
 
+## 2026-12-19 — CLAUDE.md brought in line with Project Record H (PR #44)
+
+- Add decisions D09–D15 summarizing Record H: Pi 5 16 GB, 1 TB NVMe on the Pimoroni NVMe Base, six USB-A ports, cooling, software, networking and maps, and pace. Mark D01 and D07 superseded. Point to Work Plan A and the progress sheet. Record the move from ChatGPT/Codex to Claude. No design change.
+
 ## 2026-12-19 — Mac backup files (PR #43)
 
 - Keep 23 prototype files that existed only in the iCloud Mac backup and ChatGPT links in Hardware/Mac-Backup-2026-12-17, with their checksums. No design change.

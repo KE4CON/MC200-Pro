@@ -221,3 +221,13 @@ M9 inventory of the iCloud `MC200-Mac-Backup` folder (17 December handoff) again
 - ◐ `MC200-M11-A.zip`: the backup and handoff copies hold identical CAD; only the PDF sheet inside differs (backup copy later). Both kept.
 - ☐ `MC200-Packaging-D.pdf`: the backup copy (8.9 KB) and the handoff copy (33.8 KB) are different documents. Jim to decide which is current; both kept until then.
 - Not covered: files not opened in CAD or Bambu Studio; nothing printed or measured. The local Git working copy moved from `~/Documents` (synced to iCloud) to `~/Developer`; no repository content changed by the move.
+
+## 2026-12-19 | CLAUDE.md against Project Record H, PR #44 (Claude, MacBook Pro)
+
+P12 review of CLAUDE.md against the 38 Decision and Open entries in Project Record H (cumulative; A–G checked as earlier revisions of the same document).
+
+- ☑ D01 (8 GB, 512 GB) and D07 (512 GB reconfirmed) conflicted with Record H (16 GB, 1 TB, Record F). Marked superseded by D09; history kept. Test: test_project.test_standard still passes; review by Jim in the PR.
+- ☑ "Full adoption 1.4.1" was stale against standards/VERSION 1.5.0. Corrected.
+- ☐ Record H, "Records that travel with the unit", still says standard baseline 1.4.0. Correct in the next record revision; the record is a generated PDF pair and was not hand-edited.
+- ☐ Decisions made in ChatGPT conversations but never written into a record are not visible here. Jim to name any, or export the chats for review.
+- Not covered: D09–D15 summarize Record H; no part, price or dimension was re-checked against a second source in this pass.
