@@ -246,7 +246,7 @@ M9/P12 review of Jim's ChatGPT history (Word copy, about 23,000 lines, kept outs
 - ☐ Latest Illinois NAIP flight year and resolution not yet verified (D21).
 - Not covered: CAD and STEP files were not opened; ZIP contents were listed, not read; the history review covers only the Word copy, not the pending full ChatGPT export; Actions minutes remaining were not read (needs Jim's billing access).
 
-## 2026-12-19 | Packaging-D copies compared, PR #PRNUM (Claude, MacBook Pro, macOS, Python 3.13)
+## 2026-12-19 | Packaging-D copies compared, PR #46 (Claude, MacBook Pro, macOS, Python 3.13)
 
 Correction (P12) to the PR #43 entry, which called the two `MC200-Packaging-D.pdf` copies "different documents" by file size alone, without opening them.
 

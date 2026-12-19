@@ -1,6 +1,6 @@
 # MC-200 Pro change log
 
-## 2026-12-19 — Packaging-D copies are the same document (PR #PRNUM)
+## 2026-12-19 — Packaging-D copies are the same document (PR #46)
 
 - Correct the record: the two Packaging-D PDFs are identical drawings; the larger one only adds ChatGPT's Content Credentials label. Closes the open question from PR #43. No design change.
 
