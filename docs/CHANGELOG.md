@@ -1,5 +1,9 @@
 # MC-200 Pro change log
 
+## 2026-12-19
+
+- Project Record D confirms Pimoroni NVMe Base and automatic enclosure cooling.
+
 ## 2026-12-18
 
 - Project Record C adds quiet command post audio trials.
