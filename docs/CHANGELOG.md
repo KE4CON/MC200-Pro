@@ -1,5 +1,9 @@
 # MC-200 Pro change log
 
+## 2026-12-19 — Mac backup files (PR #43)
+
+- Keep 23 prototype files that existed only in the iCloud Mac backup and ChatGPT links in Hardware/Mac-Backup-2026-12-17, with their checksums. No design change.
+
 ## 2026-12-19 — Engineering foundation
 
 - Align Codex and Claude with the Full tier. Record review gaps and the proposed recovery exercise in the findings ledger. No runtime changes.

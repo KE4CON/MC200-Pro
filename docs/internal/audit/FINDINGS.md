@@ -212,3 +212,12 @@ Verify IMS routes and certificates on deployed server before integration.
 ## 2026-12-19 | P17 operator review pending
 
 Check a first use, repeat use and disconnected recovery on each supported platform. No operator results claimed by this documentation update.
+
+## 2026-12-19 | Mac backup files preserved in Git, PR #43 (Claude, MacBook Pro, macOS, Python 3.13.1)
+
+M9 inventory of the iCloud `MC200-Mac-Backup` folder (17 December handoff) against `main` 0d9e740. All 91 backup files passed the backup's own `SHA256SUMS.txt`. Each file's SHA-256 was compared with every tracked file and every member of the tracked ZIP files, including nested ZIPs.
+
+- ☑ 23 files existed only in the backup and as ChatGPT library links. Copied unchanged to `Hardware/Mac-Backup-2026-12-17/` with their 23 checksum lines; `shasum -a 256 -c` reports 23 OK. Test: the checksum file in that folder.
+- ◐ `MC200-M11-A.zip`: the backup and handoff copies hold identical CAD; only the PDF sheet inside differs (backup copy later). Both kept.
+- ☐ `MC200-Packaging-D.pdf`: the backup copy (8.9 KB) and the handoff copy (33.8 KB) are different documents. Jim to decide which is current; both kept until then.
+- Not covered: files not opened in CAD or Bambu Studio; nothing printed or measured. The local Git working copy moved from `~/Documents` (synced to iCloud) to `~/Developer`; no repository content changed by the move.
