@@ -222,7 +222,7 @@ M9 inventory of the iCloud `MC200-Mac-Backup` folder (17 December handoff) again
 - ☐ `MC200-Packaging-D.pdf`: the backup copy (8.9 KB) and the handoff copy (33.8 KB) are different documents. Jim to decide which is current; both kept until then.
 - Not covered: files not opened in CAD or Bambu Studio; nothing printed or measured. The local Git working copy moved from `~/Documents` (synced to iCloud) to `~/Developer`; no repository content changed by the move.
 
-## 2026-12-19 | CLAUDE.md against Project Record H (Claude, MacBook Pro)
+## 2026-12-19 | CLAUDE.md against Project Record H, PR #44 (Claude, MacBook Pro)
 
 P12 review of CLAUDE.md against the 38 Decision and Open entries in Project Record H (cumulative; A–G checked as earlier revisions of the same document).
 
