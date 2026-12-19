@@ -161,3 +161,7 @@ Measure sockets, cable bends and latch travel. Closed radio caps have a nominal 
 ## 2026-12-18 | Digirig Zero
 
 Candidate only. Verify header pin use, software, power paths and independent keying before integration.
+
+## 2026-12-18 | EMA preview
+
+Illustrations for feedback only. No change to fabrication dimensions or hardware status.
