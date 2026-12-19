@@ -181,3 +181,7 @@ Keep Wine off FieldCommand IMS. Tablet Wine trials are pending.
 ## 2026-12-18 | Project record C
 
 Confirm actual Heil element and plugs before releasing the panel.
+
+## 2026-12-19 | Project record D
+
+Confirm module height and fan fallback before release.
