@@ -335,3 +335,16 @@ First C# source (D05): solution MC200.slnx, engine src/MC200.Engine, tests tests
 - ☐ Jim's pull-the-plug test (docs/internal/testing/S1-Pull-The-Plug-Test.pdf). Then on the Pi 5 with a real power cut.
 - Not covered: Windows start file not run (no Windows computer here); the web manual (next PR).
 
+## 2026-12-20 | S1c part 2: user manual, web reader, picture list, PR #54 (Claude, MacBook Pro, macOS, Python 3.13, python-docx 1.2.0)
+
+- ☑ Manual drift guard (`python docs/build_all.py --check`): passes on the committed manual; checked the checker by changing the chapter title without rebuilding (exit 1, "DOCS DRIFT DETECTED"), then restoring (passes). Runs in CI job "docs".
+- ☑ Acronym highlights: the 3 `==…==` definitions became 3 yellow Word highlights, no literal `==` left in the Word file; the web reader shows them highlighted. Checked 2026-12-20 by reading the Word XML and the page.
+- ☑ Web reader built locally and opened in a browser: chapter, 11 pictures inlined, and the Change Log at `#cl-1` (the Help menu's What's new address).
+- ☑ Chapter wording checked against the screens' code: button names, step questions, messages, box colors (missing answers and failed saves are dark red boxes; warnings and the offline message are orange-edged).
+- ☑ `style.py` is IcomRigControl's copy of the model (APRS-Command docs/manual-build/style.py): compared 2026-12-20, identical apart from IcomRigControl's added image block. `make_pdf.py`, `word_pdf.ps1`, `build_all.py`, `build_reader.py`, `pages.yml` copied unchanged from the standard's templates (1.5.3).
+- ☑ `capture.py` refuses on macOS as the standard requires; on Linux CI it retakes every AUTO picture (CI job "docs").
+- ☐ The pictures in this PR were made by the program's picture mode on macOS (its own throw-away data folder, fixed clock, reads no settings), not by `capture.py`. The next retake should come from Linux.
+- ☐ Word and PDF on Windows with Word (Segoe UI); the page on a phone or tablet; the live address after the first Pages deploy.
+- Left out on purpose: the About screen picture, because it shows the picture mode's temporary folder path, which would confuse a reader.
+- Candidates for the standard: (1) the model `style.py` has no `==…==` highlight, so each project's build.py has to add it; this one wraps `parse_inline`/`add_runs` in `docs/user-manual/build.py` rather than editing the shared file. (2) A .NET program on macOS takes its folders from HOME and TMPDIR, so capture.py could probably run on macOS too; not tested, so the Linux-only rule stays.
+

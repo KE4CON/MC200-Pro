@@ -1,9 +1,16 @@
 # MC-200 Pro change log
 
+## 2026-12-20 — S1c, part 2: the user manual, on paper and on the web (PR #54)
+
+- The first chapter of the MC-200 Command Center User Manual, "Getting Started": start a practice deployment, keep the shift log, what happens after a power cut, end the deployment, and a troubleshooting table. Eleven pictures of the real screens.
+- The manual is published as one web page that works on a computer, phone or tablet, at https://ke4con.github.io/MC200-Pro/, rebuilt each time a change is merged (decision D33). The Help menu's User Manual (online) and What's new now open real pages when there is an internet connection.
+- A Word copy of the manual in docs/published; the printable PDF follows once it is built on Windows with Word.
+- Checks that fail if the manual is changed without being rebuilt, and that the pictures can still be retaken from the program.
+
 ## 2026-12-19 — S1c, part 1: Help menu, About and the pull-the-plug test (PR #53)
 
 - A **Help ▾** button at the right end of the taskbar, on every screen, with User Manual (online), What's new and About MC-200 Command Center. The two manual entries open the web manual in the browser; with no internet (the usual case in the field) a message says so and everything else keeps working. The web manual itself is not published yet.
-- About shows the program name and version (0.1.0), the copyright, the AGPL licence notice, and the folder where deployments are saved, for anyone recovering a unit.
+- About shows the program name and version (0.1.0), the copyright, the AGPL license notice, and the folder where deployments are saved, for anyone recovering a unit.
 - A test fails the build if the Help button, any of its three entries, their order or the manual address changes by accident; it was checked by breaking the menu on purpose.
 - Double-click files to build and start the program for testing (scripts/Start-Command-Center.command on a Mac, .cmd on Windows), and a printed two-page pull-the-plug test (docs/internal/testing): start a practice deployment with no internet, force the program closed, start again, and check the deployment comes back.
 

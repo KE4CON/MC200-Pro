@@ -1,0 +1,93 @@
+{
+ "about": "Every picture in the MC-200 guides (KE4CON Engineering Standard, DOCUMENTATION.md \"Screenshots\"). kind: AUTO = made by python docs/screenshots/capture.py from the program's developer-only picture mode (src/MC200.App/Capture/Screenshots.cs: practice data in a throw-away folder, fixed clock 19 Dec 2026 18:42), which saves one PNG per screen as \"source\"; LIVE = needs a real radio or device; PHOTO = hardware or another program's window, taken by the owner. \"file\" is relative to docs/<guide>/.",
+ "shots": [
+  {
+   "guide": "user-manual",
+   "file": "images/1010-01-start.png",
+   "used_by": "1010-getting-started.json",
+   "shows": "Start screen with no deployment open: Start practice lit, Resume gray; the bottom bar with PRACTICE, the time and Help.",
+   "kind": "AUTO",
+   "source": "01-start.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/1010-02-setup-callsign-missing.png",
+   "used_by": "1010-getting-started.json",
+   "shows": "Set-up step 1 after Next with no callsign: the dark red box \"Enter your callsign.\"",
+   "kind": "AUTO",
+   "source": "02-setup-callsign-missing.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/1010-03-setup-callsign-help.png",
+   "used_by": "1010-getting-started.json",
+   "shows": "Set-up step 1 with its Help open.",
+   "kind": "AUTO",
+   "source": "03-setup-callsign-help.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/1010-06-setup-assignment.png",
+   "used_by": "1010-getting-started.json",
+   "shows": "Set-up step 3: the assignment buttons with Shelter chosen (orange border, check mark).",
+   "kind": "AUTO",
+   "source": "06-setup-assignment.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/1010-07-setup-assignment-custom.png",
+   "used_by": "1010-getting-started.json",
+   "shows": "Set-up step 3 with Custom chosen and an assignment typed.",
+   "kind": "AUTO",
+   "source": "07-setup-assignment-custom.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/1010-10-setup-review.png",
+   "used_by": "1010-getting-started.json",
+   "shows": "Set-up step 6: every answer listed, with Back and Start shift.",
+   "kind": "AUTO",
+   "source": "10-setup-review.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/1010-12-shift-log.png",
+   "used_by": "1010-getting-started.json",
+   "shows": "Shift screen with the four Simulated (practice) tiles and three log entries, newest first.",
+   "kind": "AUTO",
+   "source": "12-shift-log.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/1010-13-start-resume.png",
+   "used_by": "1010-getting-started.json",
+   "shows": "Start screen after a restart: Resume lit with the open deployment's name, callsign and assignment.",
+   "kind": "AUTO",
+   "source": "13-start-resume.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/1010-14-end.png",
+   "used_by": "1010-getting-started.json",
+   "shows": "End deployment summary with Save and close and Cancel.",
+   "kind": "AUTO",
+   "source": "14-end.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/1010-15-start-saved-and-closed.png",
+   "used_by": "1010-getting-started.json",
+   "shows": "Start screen saying \"Saved and closed\" after the deployment was ended.",
+   "kind": "AUTO",
+   "source": "15-start-saved-and-closed.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/1010-16-manual-offline-message.png",
+   "used_by": "1010-getting-started.json",
+   "shows": "The orange-edged message shown when the manual cannot be opened (no internet).",
+   "kind": "AUTO",
+   "source": "16-manual-offline-message.png"
+  }
+ ]
+}
