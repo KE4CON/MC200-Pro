@@ -1,5 +1,9 @@
 # MC-200 Pro change log
 
+## 2026-12-19 — Quiet case fans chosen (PR #48)
+
+- Jim chose the Noctua NF-A4x20 5V PWM as the case fan (two, with room for a third): the quietest fan compared that still moves enough air. Comparison of six fans in Hardware/Fans-2026-12-19. Nothing bought yet.
+
 ## 2026-12-19 — H1: the case closed on paper (PR #47)
 
 - First single dimensioned layout of the whole case (Hardware/H1-Layout-B): front view, side cut with the stand and handle swings, every clearance measured, and the printer bed checked for each large piece. Part sizes come from the makers' drawings, each checked two ways where published.

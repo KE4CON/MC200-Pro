@@ -268,3 +268,13 @@ Work Plan A H1: one dimensioned layout from Packaging E, Handle L, Records A–H
 - ☐ Whether Bambu Studio splits one part between both nozzles is unverified (Bambu wiki unreadable to automated fetch; forum reports conflict). Check by slicing.
 - Candidate for the standard: model every part as a box tagged official / reserved / estimate and run a pairwise gap check before drawing; it found the NVMe length and DigiRig conflicts in minutes.
 - Not covered: wall thickness, bosses, ribs, cable bends, plug reach, fastener access, tolerance stack-up and the Side W panel position. All four PDF pages were rendered and checked by eye; text completeness checked by extraction.
+
+## 2026-12-19 | Quiet case fans, PR #48 (Claude, MacBook Pro, macOS, Python 3.13)
+
+D28 asks for quiet case fans. Six 5 V 4-wire PWM fans compared from makers' pages and datasheets, each figure confirmed in a second place.
+
+- ☑ Noctua NF-A4x20 5V PWM chosen by Jim: 5.53 CFM, 14.9 dB(A), 0.5 W, MTTF over 150,000 h (noctua.at and QuietPC-USA agree). Two give about 11 CFM rated against roughly 4–6 CFM needed for 20–30 W at a 10 °C rise (rule of thumb, 1.8 CFM per 10 W), allowing about half for grilles. Test: Jim's review of MC200-Quiet-Fans.pdf.
+- ☐ The fan is 20 mm thick; Packaging E reserved 14 mm. Place it in the next layout (the 65 mm case allows it).
+- ☐ Case-fan PWM source (Pi GPIO or power board) open; the Pi fan header is used by the Active Cooler.
+- ☐ Real airflow and noise in the closed case: closed-case thermal test.
+- Not covered: prices and stock; Sunon, Delta, Sanyo Denki, Nidec and Orion (distributor sites refused automated reads); Noctua's measuring method for noise is not published.
