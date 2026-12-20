@@ -28,8 +28,11 @@ public sealed class App : Application
                 // Never next to the program (STACK-DOTNET.md); the home folder is the last resort.
                 var folder = DataFolder.Deployments()
                              ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".mc200-pro", DataFolder.DeploymentsFolderName);
-                var shell = new ShellViewModel(new DeploymentStore(folder), TimeProvider.System, new SimulatedDeviceStatus());
-                desktop.MainWindow = new ShellWindow { DataContext = shell };
+                ShellWindow? window = null;
+                var links = new SystemLinkOpener(() => window);
+                var shell = new ShellViewModel(new DeploymentStore(folder), TimeProvider.System, new SimulatedDeviceStatus(), links);
+                window = new ShellWindow { DataContext = shell };
+                desktop.MainWindow = window;
                 _ = shell.InitializeAsync(CancellationToken.None);
             }
         }

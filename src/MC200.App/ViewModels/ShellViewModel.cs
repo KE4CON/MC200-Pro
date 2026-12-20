@@ -13,13 +13,20 @@ public sealed class ShellViewModel : ViewModelBase
 {
     private ViewModelBase _screen;
     private string _clock = "";
+    private string? _message;
+    private readonly ILinkOpener _links;
 
-    public ShellViewModel(DeploymentStore store, TimeProvider clock, IDeviceStatusSource devices)
+    public ShellViewModel(DeploymentStore store, TimeProvider clock, IDeviceStatusSource devices, ILinkOpener links)
     {
+        _links = links;
         Store = store;
         Clock = clock;
         Devices = devices;
         _screen = new StartViewModel(this, null, null);
+        OpenManualCommand = new AsyncCommand(_ => OpenAsync(AppInfo.ManualUrl), null, p => Message = p);
+        OpenWhatsNewCommand = new AsyncCommand(_ => OpenAsync(AppInfo.WhatsNewUrl), null, p => Message = p);
+        OpenAboutCommand = new RelayCommand(() => { if (Screen is not AboutViewModel) { Screen = new AboutViewModel(this, Screen); } });
+        DismissMessageCommand = new RelayCommand(() => Message = null);
         Tick();
     }
 
@@ -48,6 +55,7 @@ public sealed class ShellViewModel : ViewModelBase
         SetupViewModel => "Set up",
         ShiftViewModel => "Shift",
         EndViewModel => "End deployment",
+        AboutViewModel => "About",
         _ => "",
     };
 
@@ -60,6 +68,32 @@ public sealed class ShellViewModel : ViewModelBase
 
     /// <summary>S1 has only practice deployments, so the taskbar always says so (D32).</summary>
     public static string PracticeBadge => "PRACTICE";
+
+    /// <summary>Help ▾, first entry: the web manual.</summary>
+    public AsyncCommand OpenManualCommand { get; }
+
+    /// <summary>Help ▾, second entry: the Change Log section of the web manual.</summary>
+    public AsyncCommand OpenWhatsNewCommand { get; }
+
+    /// <summary>Help ▾, third entry.</summary>
+    public RelayCommand OpenAboutCommand { get; }
+
+    public RelayCommand DismissMessageCommand { get; }
+
+    /// <summary>A short message above the taskbar, such as why the manual did not open.</summary>
+    public string? Message
+    {
+        get => _message;
+        private set
+        {
+            if (Set(ref _message, value))
+            {
+                Raise(nameof(HasMessage));
+            }
+        }
+    }
+
+    public bool HasMessage => Message is not null;
 
     /// <summary>Called by the window's timer.</summary>
     public void Tick() => ClockText = DisplayFormats.DateAndTime(Clock.GetUtcNow());
@@ -88,4 +122,18 @@ public sealed class ShellViewModel : ViewModelBase
     internal void ShowShift(Deployment deployment) => Screen = new ShiftViewModel(this, deployment);
 
     internal void ShowEnd(Deployment deployment) => Screen = new EndViewModel(this, deployment);
+
+    /// <summary>Back from About to the screen the operator was on.</summary>
+    internal void Return(ViewModelBase screen) => Screen = screen;
+
+    private async Task OpenAsync(string address)
+    {
+        Message = null;
+        if (!await _links.OpenAsync(new Uri(address)).ConfigureAwait(true))
+        {
+            // The usual reason in the field: no internet. Everything else keeps working offline.
+            Message = "The manual could not be opened on this unit. It needs an internet connection and a web browser. "
+                      + "Address: " + address;
+        }
+    }
 }

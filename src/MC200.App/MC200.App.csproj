@@ -6,6 +6,9 @@
     <AssemblyName>MC200</AssemblyName>
     <IsPackable>false</IsPackable>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- Shown in About. Raise with each release (DISTRIBUTION.md). -->
+    <Version>0.1.0</Version>
+    <Product>MC-200 Command Center</Product>
   </PropertyGroup>
   <ItemGroup>
     <!-- Listed in CLAUDE.md "Packages" (P15). -->

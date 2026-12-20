@@ -9,13 +9,31 @@
   <DockPanel>
     <!-- The taskbar, along the bottom like on a Windows computer. -->
     <Border DockPanel.Dock="Bottom" Background="{StaticResource Navy}" Height="64" Padding="16,0">
-      <Grid ColumnDefinitions="Auto,24,*,Auto,24,Auto" VerticalAlignment="Center">
+      <Grid ColumnDefinitions="Auto,24,*,Auto,24,Auto,16,Auto" VerticalAlignment="Center">
         <TextBlock Grid.Column="0" Text="MC-200 Command Center" FontWeight="Bold" FontSize="22" VerticalAlignment="Center"/>
         <TextBlock Grid.Column="2" Text="{Binding ScreenName}" Classes="muted" FontSize="22" VerticalAlignment="Center"/>
         <Border Grid.Column="3" Background="{StaticResource Orange}" CornerRadius="6" Padding="14,6" VerticalAlignment="Center">
           <TextBlock Text="{x:Static vm:ShellViewModel.PracticeBadge}" Foreground="{StaticResource OnOrange}" FontWeight="Bold" FontSize="22"/>
         </Border>
         <TextBlock Grid.Column="5" Text="{Binding ClockText}" FontSize="22" VerticalAlignment="Center"/>
+        <!-- Help ▾ at the right end of the taskbar, this program's only bar (DOCUMENTATION.md, "Help menu").
+             The three entries and their order are checked by HelpMenuTests. -->
+        <Button Grid.Column="7" x:Name="HelpButton" Content="Help ▾" Classes="quiet" MinHeight="48" MinWidth="120" Padding="16,4" FontSize="20">
+          <Button.Flyout>
+            <MenuFlyout Placement="TopEdgeAlignedRight">
+              <MenuItem Header="User Manual (online)" Command="{Binding OpenManualCommand}" FontSize="22" MinHeight="56"/>
+              <MenuItem Header="What's new" Command="{Binding OpenWhatsNewCommand}" FontSize="22" MinHeight="56"/>
+              <MenuItem Header="About MC-200 Command Center" Command="{Binding OpenAboutCommand}" FontSize="22" MinHeight="56"/>
+            </MenuFlyout>
+          </Button.Flyout>
+        </Button>
+      </Grid>
+    </Border>
+    <!-- A message strip above the taskbar, for example when the manual cannot be opened offline. -->
+    <Border DockPanel.Dock="Bottom" Classes="warning" Margin="32,0,32,12" Background="{StaticResource Panel}" IsVisible="{Binding HasMessage}">
+      <Grid ColumnDefinitions="*,16,Auto">
+        <TextBlock Text="{Binding Message}" VerticalAlignment="Center"/>
+        <Button Grid.Column="2" Classes="quiet" Content="OK" MinHeight="56" MinWidth="120" Command="{Binding DismissMessageCommand}"/>
       </Grid>
     </Border>
     <ContentControl Content="{Binding Screen}" Margin="32,24,32,20"/>
