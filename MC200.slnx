@@ -1,8 +1,10 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/MC200.App/MC200.App.csproj" />
     <Project Path="src/MC200.Engine/MC200.Engine.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/MC200.App.Tests/MC200.App.Tests.csproj" />
     <Project Path="tests/MC200.Engine.Tests/MC200.Engine.Tests.csproj" />
   </Folder>
 </Solution>

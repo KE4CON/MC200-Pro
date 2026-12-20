@@ -1,0 +1,23 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MC200.App.ViewModels"
+        x:Class="MC200.App.Views.ShellWindow"
+        x:DataType="vm:ShellViewModel"
+        Title="MC-200 Command Center"
+        Width="1280" Height="720" MinWidth="1024" MinHeight="600"
+        Background="{StaticResource Charcoal}">
+  <DockPanel>
+    <!-- The taskbar, along the bottom like on a Windows computer. -->
+    <Border DockPanel.Dock="Bottom" Background="{StaticResource Navy}" Height="64" Padding="16,0">
+      <Grid ColumnDefinitions="Auto,24,*,Auto,24,Auto" VerticalAlignment="Center">
+        <TextBlock Grid.Column="0" Text="MC-200 Command Center" FontWeight="Bold" FontSize="22" VerticalAlignment="Center"/>
+        <TextBlock Grid.Column="2" Text="{Binding ScreenName}" Classes="muted" FontSize="22" VerticalAlignment="Center"/>
+        <Border Grid.Column="3" Background="{StaticResource Orange}" CornerRadius="6" Padding="14,6" VerticalAlignment="Center">
+          <TextBlock Text="{x:Static vm:ShellViewModel.PracticeBadge}" Foreground="{StaticResource OnOrange}" FontWeight="Bold" FontSize="22"/>
+        </Border>
+        <TextBlock Grid.Column="5" Text="{Binding ClockText}" FontSize="22" VerticalAlignment="Center"/>
+      </Grid>
+    </Border>
+    <ContentControl Content="{Binding Screen}" Margin="32,24,32,20"/>
+  </DockPanel>
+</Window>
