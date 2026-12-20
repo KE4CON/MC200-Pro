@@ -1,5 +1,9 @@
 # MC-200 Pro change log
 
+## 2026-12-19 — Front control parts chosen (PR #49)
+
+- Jim chose the front controls: a Bourns PEC16 rotary dial (in stock, about $2; the Grayhill 62V was out of stock everywhere and about $75) and eight Omron sealed key switches with Omron key tops, all bought parts sold one at a time. Key symbols are printed into the case face. The case front prints face-down on the textured plate. The team does not operate outdoors below −13 °F (−25 °C). Lit keys are dropped: the team works where there is light.
+
 ## 2026-12-19 — Quiet case fans chosen (PR #48)
 
 - Jim chose the Noctua NF-A4x20 5V PWM as the case fan (two, with room for a third): the quietest fan compared that still moves enough air. Comparison of six fans in Hardware/Fans-2026-12-19. Nothing bought yet.
