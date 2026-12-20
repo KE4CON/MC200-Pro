@@ -2,7 +2,7 @@
 
 ## 2026-12-19 — Front control parts chosen (PR #49)
 
-- Jim chose the front controls: a Grayhill 62V rotary dial (cable style, so it fits the depth) and eight Omron sealed key switches with Omron key tops, all bought parts sold one at a time. Key symbols are printed into the case face. The case front prints face-down on the textured plate. The team does not operate outdoors below −13 °F (−25 °C). Lit keys are dropped: the team works where there is light.
+- Jim chose the front controls: a Bourns PEC16 rotary dial (in stock, about $2; the Grayhill 62V was out of stock everywhere and about $75) and eight Omron sealed key switches with Omron key tops, all bought parts sold one at a time. Key symbols are printed into the case face. The case front prints face-down on the textured plate. The team does not operate outdoors below −13 °F (−25 °C). Lit keys are dropped: the team works where there is light.
 
 ## 2026-12-19 — Quiet case fans chosen (PR #48)
 
