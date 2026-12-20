@@ -1,5 +1,11 @@
 # MC-200 Pro change log
 
+## 2026-12-19 — S1a: the practice deployment engine (PR #51)
+
+- First program code: the part of the Command Center that holds a practice deployment, with no screens yet. It keeps the operator's callsign, assignment (from the practice list, or Custom typed by the operator), location, shift times and activity log, always marked PRACTICE. Every change is saved at once, after a backup copy of the previous save, so a power cut loses at most the entry being typed; if the last save is damaged, the backup is used and the damaged file is kept. End deployment saves and closes. 49 automatic tests, run on Windows, macOS and Linux for every change, including the S1 pass test: enter a callsign, pick an assignment, save, restart, and the same record comes back.
+- Recorded Jim's S1 choices (D32): the assignment list plus Custom, 24-hour times, no extra fields, save and close now with a handover sheet later. The S1 plan page is kept in docs/plans/S1.
+- Progress sheet: H1 marked complete (PR #47); S1 in progress.
+
 ## 2026-12-19 — Winlink Express and VARA on the tablet (PR #50)
 
 - Recorded Jim's plan (D31): when the tablet works without FieldCommand IMS, it runs Winlink Express and VARA under Wine, which the team already knows, with Pat always available too. With IMS, the Windows laptop runs them as before. The FieldCommand IMS server is its own separate Linux machine. The Wine setup still has to be proven on the Pi 5.
