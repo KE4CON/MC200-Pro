@@ -63,7 +63,7 @@ story = [Paragraph('Front controls - the parts chosen', H),
                    'Coldest rating -13 F (-25 C) is enough: the team does not operate outdoors in that cold (D30). Each key rides in its own guide in the case.', B),
          Paragraph('<b>Symbols</b> are printed into the case face next to each key in orange or white, by a filament change in the first layers (the case prints face-down on the '
                    'textured plate). <b>The power key</b> sits 1.5-2 mm below a raised ring. <b>Wiring:</b> eight keys plus the dial is 11 signals, possibly through a small helper '
-                   'chip; settled with the pin plan (H3). Backlighting space stays reserved.', B),
+                   'chip; settled with the pin plan (H3). No key backlighting: the team works where lighting is available.', B),
          Paragraph('<b>How these were checked:</b> makers\' datasheets (Grayhill 62A/V/D, Bourns PEC16, Omron B3W, C&amp;K KSC, Storm GFX legend sheet, EAO Series 82 page); '
                    'stock and prices read on arrow.com and newark.com on 19 December 2026. DigiKey and Mouser block automated reading and were not checked.', B)]
 doc.build(story, onFirstPage=deco, onLaterPages=deco)
