@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The engine: records, rules and storage. No user interface and no device I/O here (P7). -->
+  <PropertyGroup>
+    <RootNamespace>MC200.Engine</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MC200.Engine.Tests" />
+  </ItemGroup>
+</Project>

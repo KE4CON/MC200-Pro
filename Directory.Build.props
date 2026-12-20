@@ -1,0 +1,13 @@
+<Project>
+  <!-- Shared by every C# project in this repository (STACK-DOTNET.md). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- The gate is zero warnings: CI builds with -warnaserror (QA.md). -->
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <Authors>KE4CON</Authors>
+    <Copyright>KE4CON. Licensed AGPL-3.0-only.</Copyright>
+  </PropertyGroup>
+</Project>

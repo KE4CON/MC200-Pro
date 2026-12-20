@@ -300,3 +300,16 @@ Review of Project Record H against Jim's account of a ChatGPT decision missing f
 - ☑ IMS server on its own separate Linux machine: confirmed by Jim, matches Record H. Test: Jim's statement.
 - ☐ Express and VARA under Wine/Box64 on a Pi 5: no test recorded anywhere; S3 trial on a spare system card.
 - Not covered: the ChatGPT chats themselves; re-check D31 when the export arrives.
+
+## 2026-12-19 | S1a practice deployment engine, PR #51 (Claude, MacBook Pro, macOS, .NET SDK 10.0.301)
+
+First C# source (D05): solution MC200.slnx, engine src/MC200.Engine, tests tests/MC200.Engine.Tests (xunit, test-only packages listed in CLAUDE.md).
+
+- ☑ S1 pass test, engine half: callsign and practice assignment (listed or Custom) saved, a new store over the same folder resumes the identical record. Test: PassTest.Callsign_and_assignment_survive_a_restart, PassTest.Custom_assignment_survives_a_restart.
+- ☑ Missing callsign blocks saving and writes nothing; an unusual callsign warns and still saves (P4). Test: RulesTests.Missing_callsign_blocks, RulesTests.Unusual_callsign_warns_but_never_blocks, StoreTests.Missing_callsign_writes_nothing, StoreTests.Warning_still_saves.
+- ☑ Each save keeps the previous one as the backup copy; a damaged last save falls back to the backup and is kept, never deleted; both damaged leaves both untouched. Test: StoreTests.Each_save_keeps_the_previous_one_as_backup, StoreTests.Damaged_last_save_falls_back_to_backup_and_is_kept, StoreTests.Both_copies_damaged_reports_and_touches_nothing, StoreTests.Saving_over_a_damaged_file_keeps_it_and_keeps_the_good_backup.
+- ☑ Found while testing: an incident typed as "practice-practice Ice storm" kept the extra words after the PRACTICE marker; fixed. Test: RulesTests.Practice_marker_is_always_shown_once.
+- ☑ Build has zero warnings with the recommended analyzers; linux-arm64 cross-build passes (preliminary only, D06). Test: CI quality workflow.
+- ☐ Real power cut during a save on the Pi 5 and its card or SSD: the pull-the-plug test in S1c, then on the Pi.
+- Not covered: screens (S1b), Help (S1c); running on the Pi 5 itself (D06); the callsign shape check is a loose warning based on the ITU call sign structure, not a full list of national formats.
+
