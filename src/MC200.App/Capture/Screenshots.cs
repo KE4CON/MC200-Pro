@@ -33,8 +33,9 @@ internal static class Screenshots
     public static void Start(IClassicDesktopStyleApplicationLifetime desktop, string outFolder)
     {
         var data = Path.Combine(Path.GetTempPath(), "mc200-screenshots", Guid.NewGuid().ToString("N"));
+        var links = new NoLinks();
         var clock = new FixedClock(new DateTimeOffset(new DateTime(2026, 12, 19, 18, 42, 0, DateTimeKind.Local)));
-        var shell = new ShellViewModel(new DeploymentStore(data, clock), clock, new SimulatedDeviceStatus());
+        var shell = new ShellViewModel(new DeploymentStore(data, clock), clock, new SimulatedDeviceStatus(), links);
         var window = new ShellWindow { DataContext = shell, Width = Width, Height = Height, CanResize = false };
         desktop.MainWindow = window;
         window.Opened += (_, _) => Dispatcher.UIThread.Post(async () => await RunAsync(desktop, window, shell, clock, data, outFolder).ConfigureAwait(true));
@@ -100,7 +101,7 @@ internal static class Screenshots
             shift.EntryText = "";
 
             // Restart: a new shell over the same folder resumes the same record.
-            var restarted = new ShellViewModel(new DeploymentStore(data, clock), clock, new SimulatedDeviceStatus());
+            var restarted = new ShellViewModel(new DeploymentStore(data, clock), clock, new SimulatedDeviceStatus(), new NoLinks());
             window.DataContext = restarted;
             await restarted.InitializeAsync(none).ConfigureAwait(true);
             await ShotAsync(window, outFolder, "13-start-resume", log).ConfigureAwait(true);
@@ -110,6 +111,11 @@ internal static class Screenshots
             await ShotAsync(window, outFolder, "14-end", log).ConfigureAwait(true);
             await ((EndViewModel)restarted.Screen).SaveAndCloseCommand.RunAsync(none).ConfigureAwait(true);
             await ShotAsync(window, outFolder, "15-start-saved-and-closed", log).ConfigureAwait(true);
+            await restarted.OpenManualCommand.RunAsync(none).ConfigureAwait(true);
+            await ShotAsync(window, outFolder, "16-manual-offline-message", log).ConfigureAwait(true);
+            restarted.DismissMessageCommand.Execute(null);
+            restarted.OpenAboutCommand.Execute(null);
+            await ShotAsync(window, outFolder, "17-about", log).ConfigureAwait(true);
             log.AppendLine("DONE OK");
         }
 #pragma warning disable CA1031 // Developer tool: record any failure in the log, then quit.
@@ -151,6 +157,12 @@ internal static class Screenshots
         var path = Path.Combine(outFolder, name + ".png");
         bitmap.Save(path, new PngBitmapEncoderOptions());
         log.AppendLine("saved " + name);
+    }
+
+    /// <summary>The picture run never opens a browser; it shows the "could not be opened" message instead.</summary>
+    private sealed class NoLinks : ILinkOpener
+    {
+        public Task<bool> OpenAsync(Uri address) => Task.FromResult(false);
     }
 
     private sealed class FixedClock(DateTimeOffset now) : TimeProvider

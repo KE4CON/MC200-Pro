@@ -1,5 +1,12 @@
 # MC-200 Pro change log
 
+## 2026-12-19 — S1c, part 1: Help menu, About and the pull-the-plug test (PR #53)
+
+- A **Help ▾** button at the right end of the taskbar, on every screen, with User Manual (online), What's new and About MC-200 Command Center. The two manual entries open the web manual in the browser; with no internet (the usual case in the field) a message says so and everything else keeps working. The web manual itself is not published yet.
+- About shows the program name and version (0.1.0), the copyright, the AGPL licence notice, and the folder where deployments are saved, for anyone recovering a unit.
+- A test fails the build if the Help button, any of its three entries, their order or the manual address changes by accident; it was checked by breaking the menu on purpose.
+- Double-click files to build and start the program for testing (scripts/Start-Command-Center.command on a Mac, .cmd on Windows), and a printed two-page pull-the-plug test (docs/internal/testing): start a practice deployment with no internet, force the program closed, start again, and check the deployment comes back.
+
 ## 2026-12-19 — S1b: the first Command Center screens (PR #52)
 
 - The Command Center now has screens. Start offers Start practice, Resume and End deployment; only one deployment can be open at a time. Set-up asks one question per screen (callsign, name, assignment, location, incident name, then a review), each with Back, Cancel and a Help button that explains the question. Next always works: if something is missing it says what. The shift screen shows who and where, four simulated device tiles (Radio A, Radio B, MeshCore, GPS), the activity log with newest first in 24-hour time, and a large Add entry button that saves at once. End deployment shows a summary, then saves and closes. The taskbar along the bottom always shows PRACTICE, the screen name and the time.

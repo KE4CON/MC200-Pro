@@ -24,6 +24,7 @@
     <DataTemplate DataType="vm:SetupViewModel"><views:SetupView/></DataTemplate>
     <DataTemplate DataType="vm:ShiftViewModel"><views:ShiftView/></DataTemplate>
     <DataTemplate DataType="vm:EndViewModel"><views:EndView/></DataTemplate>
+    <DataTemplate DataType="vm:AboutViewModel"><views:AboutView/></DataTemplate>
   </Application.DataTemplates>
 
   <Application.Styles>

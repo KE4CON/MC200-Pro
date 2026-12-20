@@ -323,3 +323,15 @@ First C# source (D05): solution MC200.slnx, engine src/MC200.Engine, tests tests
 - ☐ On the Pi 5 Touch Display 2: finger and glove use, on-screen keyboard over the text boxes, readability outdoors. Not yet tried.
 - Not covered: Help menu with User Manual, What's new and About, and the hands-on pull-the-plug test (S1c); screens on Windows and Linux were built and tested by CI but not looked at.
 
+## 2026-12-19 | S1c part 1: Help menu and pull-the-plug test, PR #53 (Claude, MacBook Pro, macOS, .NET SDK 10.0.301, Avalonia 12.1.0)
+
+- ☑ Help ▾ in the taskbar with User Manual (online), What's new, About, in order and wired to their commands; addresses are the published ones; the reader template's Change Log anchor is cl-1. Test: HelpMenuTests.Taskbar_has_help_with_the_three_entries_in_order_and_wired, HelpMenuTests.Addresses_are_the_published_web_manual. Checked the checker: renaming "What's new" made the test fail; restored, it passes.
+- ☑ Each entry opens its address through a fake opener; no browser or internet gives a message and the screen is unchanged. Test: HelpMenuTests.Each_entry_opens_its_address, HelpMenuTests.No_browser_or_no_internet_says_so_and_nothing_else_stops.
+- ☑ About shows name, version without the build suffix, copyright, AGPL notice, source address and the data folder, and Back returns to the same screen. Test: HelpMenuTests.About_shows_name_version_copyright_licence_and_returns_where_it_was.
+- ☑ The Help button sits at the right end of the taskbar rather than at the top right of the window: the taskbar is this program's only bar, and the top right of the set-up screens is the per-question Help button. Recorded here as a reading of DOCUMENTATION.md, "Help menu".
+- ☑ The Mac start file builds and starts the program; it is listed as "MC200" in Force Quit (started through `dotnet MC200.dll` it is listed as "dotnet", so the start file runs the program's own launcher). Checked 2026-12-19.
+- ☑ Reader template copied unchanged from KE4CON/Engineering-Standards templates/build_reader.py (standard 1.5.3, aa3f29c); not run or published yet.
+- ☐ The Help ▾ menu opening on screen: not seen (the program is not a Mac app bundle, so the screen tools could not reach it); covered by step D1–D3 of Jim's test.
+- ☐ Jim's pull-the-plug test (docs/internal/testing/S1-Pull-The-Plug-Test.pdf). Then on the Pi 5 with a real power cut.
+- Not covered: Windows start file not run (no Windows computer here); the web manual (next PR).
+

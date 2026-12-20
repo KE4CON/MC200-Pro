@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MC200.App.ViewModels"
+             x:Class="MC200.App.Views.AboutView"
+             x:DataType="vm:AboutViewModel">
+  <Grid RowDefinitions="Auto,*,Auto">
+    <TextBlock Classes="title" Text="{x:Static vm:AboutViewModel.NameAndVersion}"/>
+    <Border Grid.Row="1" Classes="panel" Margin="0,16,0,16" VerticalAlignment="Top">
+      <StackPanel Spacing="14">
+        <TextBlock Text="{x:Static vm:AboutViewModel.Copyright}" FontWeight="SemiBold"/>
+        <TextBlock Text="{x:Static vm:AboutViewModel.LicenseNotice}"/>
+        <TextBlock Classes="muted" Text="{Binding DataFolder}"/>
+      </StackPanel>
+    </Border>
+    <Button Grid.Row="2" Classes="quiet" Content="Back" Command="{Binding BackCommand}" HorizontalAlignment="Left"/>
+  </Grid>
+</UserControl>

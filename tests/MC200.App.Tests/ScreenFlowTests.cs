@@ -27,7 +27,7 @@ public sealed class ScreenFlowTests : IDisposable
 
     private async Task<ShellViewModel> OpenAsync()
     {
-        var shell = new ShellViewModel(new DeploymentStore(_folder, _clock), _clock, new SimulatedDeviceStatus());
+        var shell = new ShellViewModel(new DeploymentStore(_folder, _clock), _clock, new SimulatedDeviceStatus(), new NoLinks());
         await shell.InitializeAsync(CancellationToken.None);
         return shell;
     }
@@ -266,6 +266,11 @@ public sealed class ScreenFlowTests : IDisposable
         Assert.Equal("PRACTICE", ShellViewModel.PracticeBadge);
         Assert.Equal("Start", shell.ScreenName);
         Assert.Equal(DisplayFormats.DateAndTime(_clock.Now), shell.ClockText);
+    }
+
+    private sealed class NoLinks : ILinkOpener
+    {
+        public Task<bool> OpenAsync(Uri address) => Task.FromResult(false);
     }
 
     private sealed class Clock(DateTimeOffset now) : TimeProvider
