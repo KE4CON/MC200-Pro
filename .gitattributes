@@ -8,6 +8,7 @@
 
 # Treat binary assets as binary so end-of-line normalization never touches them.
 *.pdf  binary
+*.docx binary
 *.png  binary
 *.jpg  binary
 *.jpeg binary

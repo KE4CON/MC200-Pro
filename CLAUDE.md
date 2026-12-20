@@ -84,6 +84,7 @@ Jim's answers, 2026-12-19, to [H1 Layout B](Hardware/H1-Layout-B/README.md), the
 ## Decisions | 2026-12-19 | S1 practice Command Center
 
 - D32. What a practice deployment holds (Jim, 2026-12-19, answering the one-page S1 plan). A PRACTICE marker that is always on, and the incident name always shown as "PRACTICE - …". Operator callsign required: a missing callsign blocks saving; one that looks unusual only warns and never blocks. Operator name optional. Assignment chosen from Net control, EOC radio room, Shelter, Hospital, Field team and Relay, plus **Custom**, where the operator types an assignment nobody could list in advance. Location typed (GPS fills it later). Shift start set automatically; shift end set at End deployment. Radio and GPS states simulated in S1. An activity log (time, text, operator, like an ICS-214) saved the moment an entry is added. Times shown in 24-hour local time (18:42). No other fields in S1. End deployment saves and closes; a printable handover sheet comes later. Every change is saved at once, after a backup copy of the previous save, as a readable file in the per-user app-data folder. Reopen when a team exercise shows a missing field or list entry.
+- D33. Publish the user manual on the web (Jim, 2026-12-19/20: "Yes, publish it"; he set Settings → Pages → Source: GitHub Actions). The manuals and the change log are built from `docs/<guide>/chapters/*.json` and `docs/CHANGELOG.md` by the standard's `docs/build_reader.py` and `.github/workflows/pages.yml` on every merge to main, and served at https://ke4con.github.io/MC200-Pro/, the address the program's Help menu opens. Only those sources are published; nothing under `docs/internal/` is. The Word and PDF copies stay in `docs/published/` as downloads. Reopen if the repository goes private, or Jim asks for the manual to come down.
 
 ## Packages
 Application (shipped) packages, all fully managed except Avalonia's own native drawing library (SkiaSharp, which ships linux-arm64), same versions as Jim's IcomRigControl project (12.2.2 is the newest 12.x on 2026-12-19; move up together with IcomRigControl):
@@ -97,10 +98,16 @@ Test-only packages, never shipped, same versions as Jim's IcomRigControl project
 - xunit 2.9.3 — the test framework.
 - xunit.runner.visualstudio 3.1.4 — lets `dotnet test` find and report xunit tests (TRX results in CI).
 
+Document-build packages (Python, never shipped; DOCUMENTATION.md house pipeline):
+- python-docx 1.2.0 — writes the Look B Word manual (`docs/user-manual/build.py`); pinned in CI.
+- reportlab 5.0.0 — the printed hardware sheets and test checklists (already used by `checks/`).
+
 ## Unverified on hardware
 D08 • [Grepow cell catalog](https://www.grepow.com/lifepo4-battery/high-capacity-lifepo4-battery.html). Availability of one protected assembly, delivered cost, final dimensions, fit, charging, current limits and runtime remain unverified. Grepow distribution and a repeatable replacement process are open; check alternatives including Bioenno (Record H). A chemistry change needs a new charger and protection review.
 
 D32 • S1 engine and screens tested on Windows, macOS and Linux CI hosts only (screens looked at on macOS only); not run on the Pi 5 or its touchscreen; on-screen keyboard, glove use and a real power cut during a save untested.
+
+D33 • The user manual's Word file is built on macOS only (Segoe UI replaced by another font there); its PDF is not built yet: build both on Windows with Word before calling them final. The picture retake command (`docs/screenshots/capture.py`) runs only in Linux CI; this PR's pictures came from the program's picture mode on macOS. The published page not yet seen on a phone or tablet.
 
 D31 • Winlink Express and VARA under Wine/Box64 on the Pi 5: not tested on any Pi 5 (Record H: "No Pi 5 Wine test recorded"); speed, VARA timing, licensing for each unit — unverified.
 
