@@ -269,7 +269,7 @@ text_block(36, 50, 720, 490, [
     Paragraph('<b>4. Cooling.</b> The Pi 5 runs hot. Keep the Active Cooler, and allow up to two case fans in addition to it, not just one. '
               'Where the second fan goes is drawn once the fans are chosen. The back fan inlet sits right over the Pi and DigiRig.', B),
     Paragraph('<b>5. Printing the case.</b> Dark gray ASA for the case, black TPU for the rubber parts. The same dark gray ASA is loaded for both '
-              'nozzles, with the same nozzle size, so the left nozzle covers what the right cannot reach (which AMS feeds which nozzle: check against D23). '
+              'nozzles, with the same nozzle size, so the left nozzle covers what the right cannot reach. Your second AMS HT feeds the left nozzle; the first stays dedicated to TPU on the right (D23). '
               'The full shell also fits the left nozzle by itself (322 of 325 mm with brim). Check by slicing the shell in Bambu Studio before printing. '
               'Print a complete test case first in light gray PETG or PLA (H4), then the final case in ASA. ASA shrinks more, so tight spots get a small ASA test piece first.', B),
     Paragraph('Still to measure or check (H3, when the parts arrive)', BB),

@@ -262,7 +262,7 @@ Work Plan A H1: one dimensioned layout from Packaging E, Handle L, Records A–H
 - ☑ NVMe Base is 87.6 mm long (Pimoroni drawing and STEP), not 85 as Packaging E assumed. Pi stack shifted 2.6 mm left so it stays clear of the right port bay. Test: geom.py.
 - ☑ DigiRig Zero on the Pi header did not fit at 60 mm deep (1.5 mm into the rear lid, also the right stand hinge pocket and fan inlet). Jim chose a deeper case (D25). At 65 it clears by 1.0 / 2.0 / 3.5 mm on estimated heights. Packaging E's stand sweep re-run in FreeCAD at 60 and with the back moved to 65: PASS both. Test: geom.py, cad65.py.
 - ☑ Bambu H2C bed taken from two sources that agree (Bambu Studio profile extruder_printable_area; Bambu announcement): left 325 × 320, right 305 × 320, both 300 × 320. Full shell and lid (316 × 236 + brim) fit the left nozzle only. Test: geom.py fits().
-- ☐ Which AMS feeds which nozzle for the two-nozzle ASA plan (D29) vs D23 (AMS HT to the right hotend for TPU): check on the printer.
+- ☑ Which AMS feeds which nozzle for the two-nozzle ASA plan (D29) vs D23: no conflict. Jim has two AMS HT units (one dedicated to TPU on the right hotend, one feeding the left nozzle) and two AMS 2 Pro. Recorded in D29. Test: Jim's statement, 2026-12-19.
 - ☐ DigiRig Zero is not on DigiRig's public site; size from one source. Measure on arrival (H3), with the Pi 5 + Active Cooler + NVMe Base stack height; then fix the final depth (65–70).
 - ☐ Grepow GRPA988188 and GRP95C0200 (D22 backups) not found on Grepow's site.
 - ☐ Whether Bambu Studio splits one part between both nozzles is unverified (Bambu wiki unreadable to automated fetch; forum reports conflict). Check by slicing.
