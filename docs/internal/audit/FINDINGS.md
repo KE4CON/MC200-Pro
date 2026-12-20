@@ -253,3 +253,18 @@ Correction (P12) to the PR #43 entry, which called the two `MC200-Packaging-D.pd
 - ☑ Both copies have the same four pages: every decoded page drawing has the same SHA-256, and the extracted text matches, same creation date (16 December 2026). The handoff copy (33.8 KB) adds one embedded file, "Content Credentials": a C2PA provenance label signed by OpenAI, naming ChatGPT as the creator (2026-12-17 00:36 UTC). No personal data in it. Test: test_project.test_packaging_d_copies_match.
 - ☑ No decision needed from Jim: Packaging-D is a superseded layout study (Packaging-E, Record H, D16–D24). Both copies kept.
 - Not covered: the drawings were compared as decoded page streams, not rendered and viewed; other ChatGPT-made PDFs may carry the same credential attachment (not surveyed).
+
+## 2026-12-19 | H1 layout B, PR #47 (Claude, MacBook Pro, macOS, Python 3.13, FreeCAD, reportlab 5.1.3)
+
+Work Plan A H1: one dimensioned layout from Packaging E, Handle L, Records A–H and D16–D24, with official part sizes. Jim's printed-parts checklist answers are in the layout README.
+
+- ☑ Packaging E put the keys in two side banks; D17 puts eight controls and the dial in one row below the screen. Redrawn; the stylus moved to the freed left margin. Test: Hardware/H1-Layout-B/geom.py (overlap and gap check, no unplanned overlaps).
+- ☑ NVMe Base is 87.6 mm long (Pimoroni drawing and STEP), not 85 as Packaging E assumed. Pi stack shifted 2.6 mm left so it stays clear of the right port bay. Test: geom.py.
+- ☑ DigiRig Zero on the Pi header did not fit at 60 mm deep (1.5 mm into the rear lid, also the right stand hinge pocket and fan inlet). Jim chose a deeper case (D25). At 65 it clears by 1.0 / 2.0 / 3.5 mm on estimated heights. Packaging E's stand sweep re-run in FreeCAD at 60 and with the back moved to 65: PASS both. Test: geom.py, cad65.py.
+- ☑ Bambu H2C bed taken from two sources that agree (Bambu Studio profile extruder_printable_area; Bambu announcement): left 325 × 320, right 305 × 320, both 300 × 320. Full shell and lid (316 × 236 + brim) fit the left nozzle only. Test: geom.py fits().
+- ☑ Which AMS feeds which nozzle for the two-nozzle ASA plan (D29) vs D23: no conflict. Jim has two AMS HT units (one dedicated to TPU on the right hotend, one feeding the left nozzle) and two AMS 2 Pro. Recorded in D29. Test: Jim's statement, 2026-12-19.
+- ☐ DigiRig Zero is not on DigiRig's public site; size from one source. Measure on arrival (H3), with the Pi 5 + Active Cooler + NVMe Base stack height; then fix the final depth (65–70).
+- ☐ Grepow GRPA988188 and GRP95C0200 (D22 backups) not found on Grepow's site.
+- ☐ Whether Bambu Studio splits one part between both nozzles is unverified (Bambu wiki unreadable to automated fetch; forum reports conflict). Check by slicing.
+- Candidate for the standard: model every part as a box tagged official / reserved / estimate and run a pairwise gap check before drawing; it found the NVMe length and DigiRig conflicts in minutes.
+- Not covered: wall thickness, bosses, ribs, cable bends, plug reach, fastener access, tolerance stack-up and the Side W panel position. All four PDF pages were rendered and checked by eye; text completeness checked by extraction.
