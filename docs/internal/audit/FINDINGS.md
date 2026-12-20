@@ -291,3 +291,12 @@ D17 needs a dial and eight keys. Candidates from makers' datasheets; stock and p
 - ☐ PEC16 is IP40 and Bourns says hand soldering is not recommended: plan a panel seal and buy spares; check on the first build.
 - ☐ B32-2000 fit on B3W-4055S, key guides in the printed case, feel through gloves: check on the first test print.
 - Not covered: DigiKey and Mouser stock; Storm and EAO direct quotes (Jim's email to Storm optional now); Omron cold rating and 3,000,000-press figure come from the Arrow listing and Omron datasheet only.
+
+## 2026-12-19 | Winlink clients and IMS server, PR #50 (Claude, MacBook Pro, macOS)
+
+Review of Project Record H against Jim's account of a ChatGPT decision missing from the record (the full ChatGPT export has not arrived).
+
+- ☑ Record H already scopes the no-Wine rule to the IMS server and plans VARA and Express under Wine on the tablet only, as an optional trial (Record H, Winlink and VARA on the Pi 5; network drawing "Pat + optional Wine trials"). Jim states this was meant as the intended setup when not running IMS: recorded as D31. Test: Record H text, Jim's statement.
+- ☑ IMS server on its own separate Linux machine: confirmed by Jim, matches Record H. Test: Jim's statement.
+- ☐ Express and VARA under Wine/Box64 on a Pi 5: no test recorded anywhere; S3 trial on a spare system card.
+- Not covered: the ChatGPT chats themselves; re-check D31 when the export arrives.
