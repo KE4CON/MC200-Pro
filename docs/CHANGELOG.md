@@ -1,5 +1,10 @@
 # MC-200 Pro change log
 
+## 2026-12-19 — H1: the case closed on paper (PR #47)
+
+- First single dimensioned layout of the whole case (Hardware/H1-Layout-B): front view, side cut with the stand and handle swings, every clearance measured, and the printer bed checked for each large piece. Part sizes come from the makers' drawings, each checked two ways where published.
+- Record Jim's decisions D25–D29: the case grows to about 65 mm deep so the DigiRig Zero plugs straight onto the Pi; the buttons sit in one row below the screen with the stylus moved to the left side; the screen cover gets a pocket over the dial; the unit tilts toward the operator when lying flat; up to two case fans besides the Pi's own cooler; dark gray ASA case with black TPU, printed first as a full test case in light gray PETG or PLA.
+
 ## 2026-12-19 — Packaging-D copies are the same document (PR #46)
 
 - Correct the record: the two Packaging-D PDFs are identical drawings; the larger one only adds ChatGPT's Content Credentials label. Closes the open question from PR #43. No design change.
