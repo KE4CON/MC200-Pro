@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MC200.App.ViewModels"
+             x:Class="MC200.App.Views.StartView"
+             x:DataType="vm:StartViewModel">
+  <Grid RowDefinitions="Auto,Auto,*" >
+    <TextBlock Grid.Row="0" Classes="title" Text="Command Center"/>
+    <Border Grid.Row="1" Classes="panel" Margin="0,16,0,0" IsVisible="{Binding HasNotice}">
+      <TextBlock Text="{Binding Notice}"/>
+    </Border>
+    <Grid Grid.Row="2" ColumnDefinitions="*,24,*,24,*" Margin="0,24,0,0">
+      <Border Grid.Column="0" Classes="panel">
+        <StackPanel Spacing="16">
+          <Button Classes="primary" HorizontalAlignment="Stretch" MinHeight="120" FontSize="28"
+                  Content="Start practice" Command="{Binding StartPracticeCommand}" IsEnabled="{Binding CanStart}"/>
+          <TextBlock Classes="muted" Text="{Binding StartHint}"/>
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="2" Classes="panel">
+        <StackPanel Spacing="16">
+          <Button HorizontalAlignment="Stretch" MinHeight="120" FontSize="28"
+                  Content="Resume" Command="{Binding ResumeCommand}" IsEnabled="{Binding CanResume}"/>
+          <TextBlock Text="{Binding ResumeSummary}"/>
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="4" Classes="panel">
+        <StackPanel Spacing="16">
+          <Button HorizontalAlignment="Stretch" MinHeight="120" FontSize="28"
+                  Content="End deployment" Command="{Binding EndDeploymentCommand}" IsEnabled="{Binding CanResume}"/>
+          <TextBlock Classes="muted" Text="Review the open deployment, then save and close it."/>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>

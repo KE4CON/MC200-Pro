@@ -27,7 +27,7 @@ Full adoption; the pinned version is in `standards/VERSION` (1.5.0). Work offlin
 
 1. Current phase: planning, with S1 (the practice Command Center) started 2026-12-19: S1a engine first, then S1b screens, then S1c Help (D32). Define interfaces and test the USB companion with a known peer. Define the first screen. Jim moved day-to-day work from ChatGPT/Codex to Claude on 2026-12-19; Claude and Codex still share this one decision log (AGENTS.md). Work order: [Work Plan A](Hardware/Handoff-2026-12-18/MC200-Work-Plan-A.pdf) tasks H1–H4, S1–S4, I1–I4, tracked in [the progress sheet](Hardware/Handoff-2026-12-18/MC200-Progress-A.csv). The current design record is [Project Record H](Hardware/Handoff-2026-12-18/MC200-Project-Record-H.md); records A–H are cumulative, so H supersedes A–G.
 2. Prove individual interfaces, display and storage recovery. Then test concurrent loads and measure power before sizing the battery or freezing the case.
-3. Build the engine and replaceable device adapters before the touchscreen. Keep position and radio services independent of the UI. Test with fakes first. No application packages approved; test-only packages are listed under Packages. Approved C# and .NET for development and operation on Windows, Linux, macOS and Raspberry Pi OS (64-bit ARM). Use .NET 10 LTS and Avalonia 12 per the standard. Keep one shared engine and UI, with OS adapters behind factories. Check STACK-DOTNET.md first.
+3. Build the engine and replaceable device adapters before the touchscreen. Keep position and radio services independent of the UI. Test with fakes first. Application and test-only packages are listed under Packages. Approved C# and .NET for development and operation on Windows, Linux, macOS and Raspberry Pi OS (64-bit ARM). Use .NET 10 LTS and Avalonia 12 per the standard. Keep one shared engine and UI, with OS adapters behind factories. Check STACK-DOTNET.md first.
 4. Fit prototype, retest closed case and conduct a field trial before release. Use QA.md and DISTRIBUTION.md gates. Keep agency-specific manuals and settings local (D24). Supply printable PDF alongside editable documents.
 
 ## Decisions | 2026-12-14
@@ -86,7 +86,13 @@ Jim's answers, 2026-12-19, to [H1 Layout B](Hardware/H1-Layout-B/README.md), the
 - D32. What a practice deployment holds (Jim, 2026-12-19, answering the one-page S1 plan). A PRACTICE marker that is always on, and the incident name always shown as "PRACTICE - …". Operator callsign required: a missing callsign blocks saving; one that looks unusual only warns and never blocks. Operator name optional. Assignment chosen from Net control, EOC radio room, Shelter, Hospital, Field team and Relay, plus **Custom**, where the operator types an assignment nobody could list in advance. Location typed (GPS fills it later). Shift start set automatically; shift end set at End deployment. Radio and GPS states simulated in S1. An activity log (time, text, operator, like an ICS-214) saved the moment an entry is added. Times shown in 24-hour local time (18:42). No other fields in S1. End deployment saves and closes; a printable handover sheet comes later. Every change is saved at once, after a backup copy of the previous save, as a readable file in the per-user app-data folder. Reopen when a team exercise shows a missing field or list entry.
 
 ## Packages
-Application (shipped) packages: none. Test-only packages, never shipped, same versions as Jim's IcomRigControl project:
+Application (shipped) packages, all fully managed except Avalonia's own native drawing library (SkiaSharp, which ships linux-arm64), same versions as Jim's IcomRigControl project (12.2.2 is the newest 12.x on 2026-12-19; move up together with IcomRigControl):
+- Avalonia 12.1.0 — the screen toolkit (STACK-DOTNET.md, decided).
+- Avalonia.Desktop 12.1.0 — runs Avalonia on Windows, macOS, Linux and Pi OS.
+- Avalonia.Themes.Fluent 12.1.0 — the base look the MC-200 colours are drawn over.
+- Avalonia.Fonts.Inter 12.1.0 — one font built in, so text looks the same on every computer and the Pi.
+
+Test-only packages, never shipped, same versions as Jim's IcomRigControl project:
 - Microsoft.NET.Test.Sdk 17.14.1 — runs the tests under `dotnet test`.
 - xunit 2.9.3 — the test framework.
 - xunit.runner.visualstudio 3.1.4 — lets `dotnet test` find and report xunit tests (TRX results in CI).
@@ -94,7 +100,7 @@ Application (shipped) packages: none. Test-only packages, never shipped, same ve
 ## Unverified on hardware
 D08 • [Grepow cell catalog](https://www.grepow.com/lifepo4-battery/high-capacity-lifepo4-battery.html). Availability of one protected assembly, delivered cost, final dimensions, fit, charging, current limits and runtime remain unverified. Grepow distribution and a repeatable replacement process are open; check alternatives including Bioenno (Record H). A chemistry change needs a new charger and protection review.
 
-D32 • S1 engine tested on Windows, macOS and Linux CI hosts only; not run on the Pi 5; behaviour of a real power cut during a save untested.
+D32 • S1 engine and screens tested on Windows, macOS and Linux CI hosts only (screens looked at on macOS only); not run on the Pi 5 or its touchscreen; on-screen keyboard, glove use and a real power cut during a save untested.
 
 D31 • Winlink Express and VARA under Wine/Box64 on the Pi 5: not tested on any Pi 5 (Record H: "No Pi 5 Wine test recorded"); speed, VARA timing, licensing for each unit — unverified.
 

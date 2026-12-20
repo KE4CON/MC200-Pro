@@ -313,3 +313,13 @@ First C# source (D05): solution MC200.slnx, engine src/MC200.Engine, tests tests
 - ☐ Real power cut during a save on the Pi 5 and its card or SSD: the pull-the-plug test in S1c, then on the Pi.
 - Not covered: screens (S1b), Help (S1c); running on the Pi 5 itself (D06); the callsign shape check is a loose warning based on the ITU call sign structure, not a full list of national formats.
 
+## 2026-12-19 | S1b Command Center screens, PR #52 (Claude, MacBook Pro, macOS, .NET SDK 10.0.301, Avalonia 12.1.0)
+
+- ☑ S1 pass test through the screens: callsign, practice assignment, Start shift, a log entry, a new window over the same folder offers Resume and shows the identical record. Test: ScreenFlowTests.Pass_test_through_the_screens_callsign_assignment_save_restart_resume.
+- ☑ Back, Cancel and Help on every set-up step; Cancel saves nothing; Next with a missing callsign or assignment stays and says what is needed; an unusual callsign warns and goes on. Test: ScreenFlowTests (Back_keeps_answers…, Cancel_saves_nothing, Next_without_a_callsign…, Unusual_callsign_warns…, Assignment_must_be_chosen…, Custom_needs_typed_text…, Help_shows_and_hides…).
+- ☑ A failed save keeps the typed log entry and says so. Test: ScreenFlowTests.Failed_save_keeps_the_typed_entry_and_says_so.
+- ☑ Found while looking at the pictures: the orange buttons showed their lighter hover colour where the pointer last rested; on a touchscreen that would stick after a tap. The orange button no longer changes on hover (pressed still darkens). Checked in the retaken pictures.
+- ☑ All 15 screens drawn by the developer switch (`--screenshot <folder>`) and checked by eye: text fits at 1280 × 720, PRACTICE always visible, choice marked by a tick as well as colour.
+- ☐ On the Pi 5 Touch Display 2: finger and glove use, on-screen keyboard over the text boxes, readability outdoors. Not yet tried.
+- Not covered: Help menu with User Manual, What's new and About, and the hands-on pull-the-plug test (S1c); screens on Windows and Linux were built and tested by CI but not looked at.
+

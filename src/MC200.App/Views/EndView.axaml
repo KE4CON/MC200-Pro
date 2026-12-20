@@ -1,0 +1,34 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MC200.App.ViewModels"
+             x:Class="MC200.App.Views.EndView"
+             x:DataType="vm:EndViewModel">
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <StackPanel>
+      <TextBlock Classes="muted" Text="End deployment"/>
+      <TextBlock Classes="title" Text="{Binding Title}"/>
+    </StackPanel>
+    <Border Grid.Row="1" Classes="panel" Margin="0,16,0,0">
+      <ItemsControl ItemsSource="{Binding Summary}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:ReviewLine">
+            <Grid ColumnDefinitions="220,*" Margin="0,4">
+              <TextBlock Classes="muted" Text="{Binding Label}"/>
+              <TextBlock Grid.Column="1" Text="{Binding Value}" FontWeight="SemiBold"/>
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </Border>
+    <StackPanel Grid.Row="2" Margin="0,16,0,0" Spacing="12">
+      <TextBlock Text="{x:Static vm:EndViewModel.Explanation}"/>
+      <Border Classes="problem" IsVisible="{Binding HasProblem}">
+        <TextBlock Text="{Binding Problem, StringFormat='Not saved: {0}'}"/>
+      </Border>
+    </StackPanel>
+    <Grid Grid.Row="3" ColumnDefinitions="Auto,*,Auto">
+      <Button Classes="quiet" Content="Back" Command="{Binding BackCommand}"/>
+      <Button Grid.Column="2" Classes="primary" Content="Save and close" MinWidth="280" Command="{Binding SaveAndCloseCommand}"/>
+    </Grid>
+  </Grid>
+</UserControl>

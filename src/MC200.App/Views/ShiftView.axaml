@@ -1,0 +1,65 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MC200.App.ViewModels"
+             x:Class="MC200.App.Views.ShiftView"
+             x:DataType="vm:ShiftViewModel">
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+      <StackPanel>
+        <TextBlock Classes="title" Text="{Binding Title}"/>
+        <TextBlock Text="{Binding Who}" FontSize="22" FontWeight="SemiBold"/>
+        <TextBlock Text="{Binding Where}" FontSize="22"/>
+        <TextBlock Classes="muted" Text="{Binding Since}"/>
+      </StackPanel>
+      <Button Grid.Column="1" Classes="quiet" Content="End deployment" Command="{Binding EndDeploymentCommand}" VerticalAlignment="Top"/>
+    </Grid>
+
+    <!-- Device tiles in fixed positions (D18); the words give the state. -->
+    <ItemsControl Grid.Row="1" ItemsSource="{Binding Tiles}" Margin="0,16,0,0">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:DeviceTile">
+          <Border Classes="panel" Margin="0,0,12,0" Padding="16,10">
+            <StackPanel>
+              <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
+              <TextBlock Text="{Binding StateText}"/>
+              <TextBlock Classes="muted" Text="{Binding Note}" FontSize="16"/>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <Border Grid.Row="2" Classes="panel" Margin="0,16,0,0">
+      <Grid RowDefinitions="Auto,*">
+        <TextBlock Text="Activity log (newest first)" FontWeight="Bold"/>
+        <TextBlock Grid.Row="1" Classes="muted" Margin="0,8,0,0" IsVisible="{Binding LogIsEmpty}"
+                   Text="Nothing logged yet. Type what happened below and tap Add entry."/>
+        <ScrollViewer Grid.Row="1" Margin="0,8,0,0">
+          <ItemsControl ItemsSource="{Binding Log}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:LogLine">
+                <Grid ColumnDefinitions="90,*" Margin="0,3">
+                  <TextBlock Text="{Binding Time}" FontWeight="Bold" Foreground="{StaticResource Orange}"/>
+                  <TextBlock Grid.Column="1" Text="{Binding Text}"/>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Grid>
+    </Border>
+
+    <StackPanel Grid.Row="3" Margin="0,16,0,0" Spacing="10">
+      <Border Classes="problem" IsVisible="{Binding HasProblem}">
+        <TextBlock Text="{Binding Problem, StringFormat='Not saved: {0}'}"/>
+      </Border>
+      <Grid ColumnDefinitions="*,16,Auto">
+        <TextBox Text="{Binding EntryText}" PlaceholderText="What happened?" FontSize="24"/>
+        <Button Grid.Column="2" Classes="primary" Content="Add entry" MinWidth="240" Command="{Binding AddEntryCommand}"/>
+      </Grid>
+    </StackPanel>
+  </Grid>
+</UserControl>

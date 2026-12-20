@@ -1,0 +1,76 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MC200.App.ViewModels"
+             x:Class="MC200.App.Views.SetupView"
+             x:DataType="vm:SetupViewModel">
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+      <StackPanel>
+        <TextBlock Classes="muted" Text="{Binding StepText}"/>
+        <TextBlock Classes="title" Text="{Binding Question}" Margin="0,4,0,0"/>
+      </StackPanel>
+      <Button Grid.Column="1" Classes="quiet" Content="{Binding HelpButtonText}" Command="{Binding HelpCommand}" VerticalAlignment="Top"/>
+    </Grid>
+
+    <Border Grid.Row="1" Classes="panel" Margin="0,16,0,0" IsVisible="{Binding ShowHelp}">
+      <TextBlock Text="{Binding HelpText}"/>
+    </Border>
+
+    <ScrollViewer Grid.Row="2" Margin="0,20,0,0">
+      <StackPanel Spacing="16">
+        <TextBox IsVisible="{Binding IsCallsignStep}" Text="{Binding Callsign}" PlaceholderText="For example KE4CON" MaxWidth="560" HorizontalAlignment="Left" Width="560"/>
+        <TextBox IsVisible="{Binding IsOperatorNameStep}" Text="{Binding OperatorName}" PlaceholderText="First and last name" MaxWidth="760" HorizontalAlignment="Left" Width="760"/>
+
+        <ItemsControl IsVisible="{Binding IsAssignmentStep}" ItemsSource="{Binding Assignments}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><UniformGrid Columns="4"/></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:AssignmentChoice">
+              <Button Classes="choice" Classes.selected="{Binding IsSelected}" Content="{Binding Label}"
+                      Command="{Binding $parent[ItemsControl].((vm:SetupViewModel)DataContext).ChooseCommand}"
+                      CommandParameter="{Binding}"/>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <StackPanel IsVisible="{Binding IsAssignmentStep}">
+          <TextBox IsVisible="{Binding IsCustomChosen}" Text="{Binding CustomAssignment}" PlaceholderText="Type the assignment" Width="760" HorizontalAlignment="Left"/>
+        </StackPanel>
+
+        <TextBox IsVisible="{Binding IsLocationStep}" Text="{Binding Location}" PlaceholderText="Building, street or place" Width="760" HorizontalAlignment="Left"/>
+        <TextBox IsVisible="{Binding IsIncidentNameStep}" Text="{Binding IncidentName}" PlaceholderText="Drill" Width="760" HorizontalAlignment="Left"/>
+
+        <Border IsVisible="{Binding IsReviewStep}" Classes="panel">
+          <ItemsControl ItemsSource="{Binding Review}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:ReviewLine">
+                <Grid ColumnDefinitions="220,*" Margin="0,4">
+                  <TextBlock Classes="muted" Text="{Binding Label}"/>
+                  <TextBlock Grid.Column="1" Text="{Binding Value}" FontWeight="SemiBold"/>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Border>
+
+        <Border Classes="warning" IsVisible="{Binding HasWarning}">
+          <TextBlock Text="{Binding Warning, StringFormat='Warning: {0}'}"/>
+        </Border>
+        <Border Classes="problem" IsVisible="{Binding HasBlocker}">
+          <TextBlock Text="{Binding Blocker, StringFormat='Needed: {0}'}"/>
+        </Border>
+        <Border Classes="problem" IsVisible="{Binding HasProblem}">
+          <TextBlock Text="{Binding Problem, StringFormat='Not saved: {0}'}"/>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- Back and Cancel on the left, the way forward on the right, on every step. -->
+    <Grid Grid.Row="3" ColumnDefinitions="Auto,16,Auto,*,Auto" Margin="0,16,0,0">
+      <Button Grid.Column="0" Classes="quiet" Content="Back" Command="{Binding BackCommand}"/>
+      <Button Grid.Column="2" Classes="quiet" Content="Cancel" Command="{Binding CancelCommand}"/>
+      <Button Grid.Column="4" Classes="primary" Content="Next" MinWidth="240" Command="{Binding NextCommand}" IsVisible="{Binding ShowNext}"/>
+      <Button Grid.Column="4" Classes="primary" Content="Start shift" MinWidth="240" Command="{Binding StartShiftCommand}" IsVisible="{Binding IsReviewStep}"/>
+    </Grid>
+  </Grid>
+</UserControl>

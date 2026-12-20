@@ -1,5 +1,12 @@
 # MC-200 Pro change log
 
+## 2026-12-19 — S1b: the first Command Center screens (PR #52)
+
+- The Command Center now has screens. Start offers Start practice, Resume and End deployment; only one deployment can be open at a time. Set-up asks one question per screen (callsign, name, assignment, location, incident name, then a review), each with Back, Cancel and a Help button that explains the question. Next always works: if something is missing it says what. The shift screen shows who and where, four simulated device tiles (Radio A, Radio B, MeshCore, GPS), the activity log with newest first in 24-hour time, and a large Add entry button that saves at once. End deployment shows a summary, then saves and closes. The taskbar along the bottom always shows PRACTICE, the screen name and the time.
+- Colours from Project Record H: charcoal and navy, white text, orange for the main button on each screen. A chosen assignment has an orange border and a tick, so it does not depend on colour alone. Buttons are at least 72 pixels tall.
+- 14 new tests drive the screens the way an operator would, including the S1 pass test through the screens. A developer-only switch draws every screen into pictures from practice data.
+- First shipped add-ons, listed before use: Avalonia 12.1.0 (screens), the same version as IcomRigControl.
+
 ## 2026-12-19 — S1a: the practice deployment engine (PR #51)
 
 - First program code: the part of the Command Center that holds a practice deployment, with no screens yet. It keeps the operator's callsign, assignment (from the practice list, or Custom typed by the operator), location, shift times and activity log, always marked PRACTICE. Every change is saved at once, after a backup copy of the previous save, so a power cut loses at most the entry being typed; if the last save is damaged, the backup is used and the damaged file is kept. End deployment saves and closes. 49 automatic tests, run on Windows, macOS and Linux for every change, including the S1 pass test: enter a callsign, pick an assignment, save, restart, and the same record comes back.

@@ -1,0 +1,141 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MC200.App.ViewModels"
+             xmlns:views="using:MC200.App.Views"
+             x:Class="MC200.App.App"
+             RequestedThemeVariant="Dark">
+  <!-- Colours from Project Record H: navy and charcoal, white text, orange accents; never colour alone. -->
+  <Application.Resources>
+    <SolidColorBrush x:Key="Charcoal" Color="#1E2228"/>
+    <SolidColorBrush x:Key="Panel" Color="#2B2F36"/>
+    <SolidColorBrush x:Key="PanelEdge" Color="#3C424B"/>
+    <SolidColorBrush x:Key="Navy" Color="#1F3A5F"/>
+    <SolidColorBrush x:Key="NavyLight" Color="#2C5282"/>
+    <SolidColorBrush x:Key="Orange" Color="#F28C28"/>
+    <SolidColorBrush x:Key="OrangeDark" Color="#C96F17"/>
+    <SolidColorBrush x:Key="OnOrange" Color="#111111"/>
+    <SolidColorBrush x:Key="Text" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Muted" Color="#C9CED6"/>
+    <SolidColorBrush x:Key="Problem" Color="#9B1C1C"/>
+  </Application.Resources>
+
+  <Application.DataTemplates>
+    <DataTemplate DataType="vm:StartViewModel"><views:StartView/></DataTemplate>
+    <DataTemplate DataType="vm:SetupViewModel"><views:SetupView/></DataTemplate>
+    <DataTemplate DataType="vm:ShiftViewModel"><views:ShiftView/></DataTemplate>
+    <DataTemplate DataType="vm:EndViewModel"><views:EndView/></DataTemplate>
+  </Application.DataTemplates>
+
+  <Application.Styles>
+    <FluentTheme />
+
+    <Style Selector="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+      <Setter Property="FontSize" Value="20"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="TextBlock.title">
+      <Setter Property="FontSize" Value="30"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+    </Style>
+
+    <!-- Large touch buttons: at least 72 pixels tall, glove-sized. -->
+    <Style Selector="Button">
+      <Setter Property="MinHeight" Value="72"/>
+      <Setter Property="MinWidth" Value="160"/>
+      <Setter Property="Padding" Value="24,12"/>
+      <Setter Property="FontSize" Value="24"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+      <Setter Property="Background" Value="{StaticResource Navy}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource NavyLight}"/>
+      <Setter Property="BorderThickness" Value="2"/>
+    </Style>
+    <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource NavyLight}"/>
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource NavyLight}"/>
+    </Style>
+    <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource Navy}"/>
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+    </Style>
+    <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource Panel}"/>
+      <Setter Property="Foreground" Value="#80FFFFFF"/>
+      <Setter Property="BorderBrush" Value="{StaticResource PanelEdge}"/>
+    </Style>
+
+    <!-- The main action on a screen: orange with dark text. -->
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="{StaticResource Orange}"/>
+      <Setter Property="Foreground" Value="{StaticResource OnOrange}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Orange}"/>
+    </Style>
+    <!-- No hover change: on a touchscreen the last tap can leave a button looking "hovered". Pressed darkens it. -->
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource Orange}"/>
+      <Setter Property="Foreground" Value="{StaticResource OnOrange}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Orange}"/>
+    </Style>
+    <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource OrangeDark}"/>
+      <Setter Property="Foreground" Value="{StaticResource OnOrange}"/>
+    </Style>
+
+    <!-- Quiet buttons: Back, Cancel, Help. -->
+    <Style Selector="Button.quiet">
+      <Setter Property="Background" Value="{StaticResource Panel}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource PanelEdge}"/>
+    </Style>
+    <Style Selector="Button.quiet:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource PanelEdge}"/>
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+    </Style>
+
+    <!-- A chosen list item: thick orange border plus a tick in its label (not colour alone). -->
+    <Style Selector="Button.choice">
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="Margin" Value="0,0,12,12"/>
+    </Style>
+    <Style Selector="Button.choice.selected">
+      <Setter Property="BorderBrush" Value="{StaticResource Orange}"/>
+      <Setter Property="BorderThickness" Value="5"/>
+    </Style>
+    <Style Selector="Button.choice.selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="BorderBrush" Value="{StaticResource Orange}"/>
+    </Style>
+
+    <Style Selector="TextBox">
+      <Setter Property="FontSize" Value="28"/>
+      <Setter Property="MinHeight" Value="72"/>
+      <Setter Property="Padding" Value="16,12"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+
+    <Style Selector="Border.panel">
+      <Setter Property="Background" Value="{StaticResource Panel}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource PanelEdge}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Padding" Value="20"/>
+    </Style>
+    <Style Selector="Border.warning">
+      <Setter Property="BorderBrush" Value="{StaticResource Orange}"/>
+      <Setter Property="BorderThickness" Value="3"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="16,10"/>
+    </Style>
+    <Style Selector="Border.problem">
+      <Setter Property="Background" Value="{StaticResource Problem}"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="16,10"/>
+    </Style>
+  </Application.Styles>
+</Application>
