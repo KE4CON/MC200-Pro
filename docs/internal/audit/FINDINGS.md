@@ -278,3 +278,14 @@ D28 asks for quiet case fans. Six 5 V 4-wire PWM fans compared from makers' page
 - ☐ Case-fan PWM source (Pi GPIO or power board) open; the Pi fan header is used by the Active Cooler.
 - ☐ Real airflow and noise in the closed case: closed-case thermal test.
 - Not covered: prices and stock; Sunon, Delta, Sanyo Denki, Nidec and Orion (distributor sites refused automated reads); Noctua's measuring method for noise is not published.
+
+## 2026-12-19 | Front control parts, PR #49 (Claude, MacBook Pro, macOS, Python 3.13)
+
+D17 needs a dial and eight keys. Candidates from makers' datasheets; stock and price read on Arrow and Newark (DigiKey and Mouser refused automated reading, including through the browser panel).
+
+- ☑ The Grayhill 62V pin style is 20.8 mm deep behind the panel (Grayhill drawing, read rendered) against 17 mm to the battery tray: does not fit. The cable style is 13.3 mm: fits with under 1 mm, so the tray corner gets a notch. Test: Grayhill 62A/V/D drawing, cross-checked with Hardware/H1-Layout-B/geom.py spaces.
+- ☑ Bought keypads with custom symbols (Storm 720 GFX, EAO Series 82) are not stocked by Arrow; Jim chose Omron B3W-4055S + B32-2000 (Arrow, sold singly). Test: arrow.com search, 2026-12-19.
+- ☑ The Omron's −13 °F (−25 °C) rating is acceptable: Jim's operating rule keeps volunteers out of that cold (D30). Test: Jim's statement.
+- ☐ Grayhill 62V price is about $72–74 each with a two-piece minimum (Newark), far above the earlier assumption; recheck before buying. Bourns PEC16 (about $1.56, Arrow) is the low-cost alternative.
+- ☐ B32-2000 fit on B3W-4055S, key guides in the printed case, feel through gloves: check on the first test print.
+- Not covered: DigiKey and Mouser stock; Storm and EAO direct quotes (Jim's email to Storm optional now); Omron cold rating and 3,000,000-press figure come from the Arrow listing and Omron datasheet only.
