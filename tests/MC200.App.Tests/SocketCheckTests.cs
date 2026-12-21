@@ -95,7 +95,7 @@ public sealed class SocketCheckTests : IDisposable
 
         _usb.Listing = PracticeUsb.Nothing;
         await shell.CheckBoxesAsync(None);
-        Assert.Equal("Radio A: the Radio's own USB was unplugged. Plug it back into the socket marked Radio A.", shell.BoxAlert);
+        Assert.Equal("Radio A: the Icom IC-7300's USB cable was unplugged. Plug it back into the socket marked Radio A.", shell.BoxAlert);
         Assert.Equal(1, _beeper.Count);
         Assert.Equal(1, shell.Beeps);
 

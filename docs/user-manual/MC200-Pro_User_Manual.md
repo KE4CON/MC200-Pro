@@ -310,7 +310,7 @@ Two of the tablet's <mark class="acro">**Universal Serial Bus (USB)**</mark> soc
 - **Detected: cannot tell yet.** The sockets have not been set up on this tablet. See "Set up the sockets" below.
 - **Detected: not checked.** On a computer that is not the tablet (for example while practicing on a Mac or Windows computer), the sockets are not looked at.
 
-If a box that was found is unplugged, an orange note appears at the top of **every** screen, for example "Radio A: the SignaLink USB was unplugged. Plug it back into the socket marked Radio A.", and the tablet beeps once. The note goes away by itself when the box is plugged back in, or when you tap **OK**.
+If a box that was found is unplugged, an orange note appears at the top of **every** screen, for example "Radio A: the SignaLink USB was unplugged. Plug it back into the socket marked Radio A.", and the tablet beeps once. For a radio with its own USB cable the note names the radio, for example "Radio A: the Icom IC-7300's USB cable was unplugged." The note goes away by itself when the box is plugged back in, or when you tap **OK**.
 
 ![Radio A's box was unplugged: the note at the top, and what to check on the card. STOP TRANSMIT is always there.](images/2010-38-radios-unplugged.png)
 
