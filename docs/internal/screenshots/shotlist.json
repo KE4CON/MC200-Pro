@@ -120,6 +120,70 @@
    "shows": "Radios page after STOP ALL: the message that nothing is transmitting.",
    "kind": "AUTO",
    "source": "23-radios-stop-message.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/2010-24-wizard-place.png",
+   "used_by": "2010-radio-setups.json",
+   "shows": "Radio Setup Wizard step 1 with Radio A already used: Radio B (the free place) chosen.",
+   "kind": "AUTO",
+   "source": "24-wizard-place.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/2010-26-wizard-search.png",
+   "used_by": "2010-radio-setups.json",
+   "shows": "Wizard step 2: Other: search Hamlib's radio list chosen, 710 typed, Kenwood TM-D710(G) chosen with its rating (practice list).",
+   "kind": "AUTO",
+   "source": "26-wizard-search.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/2010-27-wizard-interface.png",
+   "used_by": "2010-radio-setups.json",
+   "shows": "Wizard step 3: the interface boxes with SignaLink USB chosen.",
+   "kind": "AUTO",
+   "source": "27-wizard-interface.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/2010-28-wizard-speed.png",
+   "used_by": "2010-radio-setups.json",
+   "shows": "Wizard step 5: 1200 baud chosen, 9600 baud offered.",
+   "kind": "AUTO",
+   "source": "28-wizard-speed.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/2010-30-wizard-notes.png",
+   "used_by": "2010-radio-setups.json",
+   "shows": "Wizard step 7: SignaLink TX, RX and Delay knobs as clock positions, cable and data port filled in.",
+   "kind": "AUTO",
+   "source": "30-wizard-notes.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/2010-31-wizard-review.png",
+   "used_by": "2010-radio-setups.json",
+   "shows": "Wizard step 9: every answer listed, with Save setup.",
+   "kind": "AUTO",
+   "source": "31-wizard-review.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/2010-32-radios-saved.png",
+   "used_by": "2010-radio-setups.json",
+   "shows": "Radios page after saving: Radio B shows VHF packet, and the Saved message.",
+   "kind": "AUTO",
+   "source": "32-radios-saved.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/2010-33-switch-ask.png",
+   "used_by": "2010-radio-setups.json",
+   "shows": "Switch setup asking before putting VHF packet in Radio A, which has HF Winlink: Replace or Keep it.",
+   "kind": "AUTO",
+   "source": "33-switch-ask.png"
   }
  ]
 }

@@ -109,7 +109,7 @@
     ]},
     {"p": "The dark red **STOP TRANSMIT** button on each card, and **STOP ALL** at the top, are always there and always the same color in the same place. In this version no radio is connected, so tapping one only shows a message that nothing is transmitting. Tap **OK** to close it."},
     {"image": {"path": "images/1010-23-radios-stop-message.png", "caption": "STOP ALL tapped: nothing is transmitting."}},
-    {"callout": {"kind": "note", "label": "Coming next.", "text": "The **Radio Setup Wizard** and **Switch setup** buttons are gray in this version. The next version adds the wizard, which saves a radio setup and puts it in Radio A or Radio B."}},
+    {"p": "Below the cards, **Radio Setup Wizard** saves a new radio setup and **Switch setup** chooses which saved setup is in Radio A and Radio B. Both are explained in the chapter \"Radio Setups\". The other buttons are gray and say \"Coming in a later step.\""},
 
     {"h1": "Troubleshooting"},
     {"table": {

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 using System.Text.Json;
+using MC200.App.Capture;
 using MC200.App.ViewModels;
 using MC200.Engine.Deployments;
 using MC200.Engine.Devices;
@@ -28,7 +29,7 @@ public sealed class ScreenFlowTests : IDisposable
 
     private async Task<ShellViewModel> OpenAsync()
     {
-        var shell = new ShellViewModel(new DeploymentStore(_folder, _clock), new RadioLibraryStore(Path.Combine(_folder, "radios"), _clock),
+        var shell = new ShellViewModel(new DeploymentStore(_folder, _clock), new RadioLibraryStore(Path.Combine(_folder, "radios"), _clock), new PracticeRigs(),
             _clock, new SimulatedDeviceStatus(), new NoLinks());
         await shell.InitializeAsync(CancellationToken.None);
         return shell;

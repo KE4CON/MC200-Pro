@@ -1,5 +1,17 @@
 # MC-200 Pro change log
 
+## 2026-12-20 — S2b part 2: the Radio Setup Wizard and Switch setup (PR #58)
+
+- **Radio Setup Wizard** on the Radios page (decision D34). It asks nine questions, one per screen, with Back, Cancel and Help in the same places as the deployment set-up: the place (Radio A or Radio B, with the free one chosen for you), the radio, the interface box, the program (Pat with Dire Wolf), the speed (1200 or 9600 baud), who sets the frequency, notes, a name, then a review. Save setup keeps it on the unit at once and shows it on its Radio A or Radio B card.
+- A radio that is not listed can be found in the Hamlib radio list on the unit (type part of its name, for example 710; each radio shows Hamlib's own rating in plain words) or typed in by hand. A typed radio is set by hand, so "the tablet sets the radio" is gray for it. An interface box not listed can be named, with how it keys the transmitter. Radios and boxes added this way are remembered, marked "(added by you)".
+- Notes for the next operator: SignaLink TX, RX and Delay knobs as clock positions (asked only for a SignaLink), the cable, the radio's data port, and anything else.
+- Choosing a place that already has a setup says so before saving; the other setup is kept and can be put back.
+- **Switch setup** chooses which saved setup is in Radio A and Radio B. Putting a setup in a place that has another one asks first (Replace or Keep it); a place can also be emptied. Each change is saved at once.
+- If the saved radio setups cannot be read, both buttons stay gray, so nothing new is saved over them.
+- A new manual chapter, "Radio Setups", with eight pictures. The Radios page buttons now scroll instead of overlapping when a message shows.
+- Nothing in this version connects to a radio or transmits. Changing, renaming or deleting a setup, and renaming or removing a remembered radio or box, come in the next part.
+- 9 new tests (app tests 28 → 37).
+
 ## 2026-12-20 — S2b part 1: the Home screen and the Radios page (PR #57)
 
 - The Command Center now opens on a **Home** screen of six large tiles, always in the same order: Deployment, Radios, Winlink, APRS, MeshCore and Help (decision D34). Winlink, APRS and MeshCore are gray and say "Coming in a later step." When a deployment is open, the Deployment tile has a thick orange border and says OPEN with its name, callsign and assignment.

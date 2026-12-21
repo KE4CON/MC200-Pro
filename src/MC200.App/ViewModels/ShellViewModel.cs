@@ -17,11 +17,12 @@ public sealed class ShellViewModel : ViewModelBase
     private string? _message;
     private readonly ILinkOpener _links;
 
-    public ShellViewModel(DeploymentStore store, RadioLibraryStore radios, TimeProvider clock, IDeviceStatusSource devices, ILinkOpener links)
+    public ShellViewModel(DeploymentStore store, RadioLibraryStore radios, IHamlibRigSource rigs, TimeProvider clock, IDeviceStatusSource devices, ILinkOpener links)
     {
         _links = links;
         Store = store;
         Radios = radios;
+        Rigs = rigs;
         Clock = clock;
         Devices = devices;
         _screen = new HomeViewModel(this, null, null);
@@ -36,6 +37,9 @@ public sealed class ShellViewModel : ViewModelBase
     internal DeploymentStore Store { get; }
 
     internal RadioLibraryStore Radios { get; }
+
+    /// <summary>Hamlib's radio list on this unit, read only when the wizard's search is used (D34).</summary>
+    internal IHamlibRigSource Rigs { get; }
 
     internal TimeProvider Clock { get; }
 
@@ -61,6 +65,8 @@ public sealed class ShellViewModel : ViewModelBase
         HomeViewModel => "Home",
         StartViewModel => "Deployment",
         RadioStatusViewModel => "Radios",
+        RadioWizardViewModel => "Radio Setup Wizard",
+        SwitchSetupViewModel => "Switch setup",
         HelpViewModel => "Help",
         SetupViewModel => "Set up",
         ShiftViewModel => "Shift",
@@ -85,7 +91,8 @@ public sealed class ShellViewModel : ViewModelBase
     /// </summary>
     public AsyncCommand GoHomeCommand { get; }
 
-    public bool CanGoHome => Screen is not SetupViewModel;
+    /// <summary>Home is gray while answering set-up questions, so the answers are not lost by a stray tap; Cancel is the way out.</summary>
+    public bool CanGoHome => Screen is not (SetupViewModel or RadioWizardViewModel);
 
     /// <summary>Help ▾, first entry: the web manual.</summary>
     public AsyncCommand OpenManualCommand { get; }
@@ -153,7 +160,35 @@ public sealed class ShellViewModel : ViewModelBase
     internal async Task ShowRadiosAsync(CancellationToken cancellationToken)
     {
         var load = await Radios.LoadAsync(cancellationToken).ConfigureAwait(true);
-        Screen = new RadioStatusViewModel(this, load.Library, load.Problem);
+        Screen = new RadioStatusViewModel(this, load.Library, load.Problem, canChange: load.Outcome != LoadOutcome.Unreadable);
+    }
+
+    /// <summary>
+    /// The Radio Setup Wizard. Not opened while the saved setups cannot be read, so a new save never hides them (P4).
+    /// </summary>
+    internal async Task ShowRadioWizardAsync(CancellationToken cancellationToken)
+    {
+        var load = await Radios.LoadAsync(cancellationToken).ConfigureAwait(true);
+        if (load.Outcome == LoadOutcome.Unreadable)
+        {
+            Tell(load.Problem ?? "The saved radio setups could not be read.");
+            return;
+        }
+
+        Screen = new RadioWizardViewModel(this, load.Library, Rigs);
+    }
+
+    /// <summary>Switch setup: which saved setup is in Radio A and Radio B.</summary>
+    internal async Task ShowSwitchSetupAsync(CancellationToken cancellationToken)
+    {
+        var load = await Radios.LoadAsync(cancellationToken).ConfigureAwait(true);
+        if (load.Outcome == LoadOutcome.Unreadable)
+        {
+            Tell(load.Problem ?? "The saved radio setups could not be read.");
+            return;
+        }
+
+        Screen = new SwitchSetupViewModel(this, load.Library);
     }
 
     internal void ShowHelp() => Screen = new HelpViewModel(this);

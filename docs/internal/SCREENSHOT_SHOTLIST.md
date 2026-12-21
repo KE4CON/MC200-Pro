@@ -21,3 +21,11 @@ The owner's LIVE and PHOTO pictures come first; AUTO pictures are retaken by `ca
 | AUTO | user-manual | images/1010-18-home-deployment-open.png | Home screen after a restart with a deployment open: the Deployment tile has an orange border and says OPEN. | 1010-getting-started.json |
 | AUTO | user-manual | images/1010-22-radios-setup-in-a.png | Radios page: a practice setup "HF Winlink" (Icom IC-7300, SignaLink USB) in Radio A; Radio B and MeshCore not connected; STOP ALL and the STOP TRANSMIT buttons. | 1010-getting-started.json |
 | AUTO | user-manual | images/1010-23-radios-stop-message.png | Radios page after STOP ALL: the message that nothing is transmitting. | 1010-getting-started.json |
+| AUTO | user-manual | images/2010-24-wizard-place.png | Radio Setup Wizard step 1 with Radio A already used: Radio B (the free place) chosen. | 2010-radio-setups.json |
+| AUTO | user-manual | images/2010-26-wizard-search.png | Wizard step 2: Other: search Hamlib's radio list chosen, 710 typed, Kenwood TM-D710(G) chosen with its rating (practice list). | 2010-radio-setups.json |
+| AUTO | user-manual | images/2010-27-wizard-interface.png | Wizard step 3: the interface boxes with SignaLink USB chosen. | 2010-radio-setups.json |
+| AUTO | user-manual | images/2010-28-wizard-speed.png | Wizard step 5: 1200 baud chosen, 9600 baud offered. | 2010-radio-setups.json |
+| AUTO | user-manual | images/2010-30-wizard-notes.png | Wizard step 7: SignaLink TX, RX and Delay knobs as clock positions, cable and data port filled in. | 2010-radio-setups.json |
+| AUTO | user-manual | images/2010-31-wizard-review.png | Wizard step 9: every answer listed, with Save setup. | 2010-radio-setups.json |
+| AUTO | user-manual | images/2010-32-radios-saved.png | Radios page after saving: Radio B shows VHF packet, and the Saved message. | 2010-radio-setups.json |
+| AUTO | user-manual | images/2010-33-switch-ask.png | Switch setup asking before putting VHF packet in Radio A, which has HF Winlink: Replace or Keep it. | 2010-radio-setups.json |

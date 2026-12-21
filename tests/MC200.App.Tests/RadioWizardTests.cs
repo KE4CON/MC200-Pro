@@ -1,0 +1,339 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+using MC200.App.Capture;
+using MC200.App.ViewModels;
+using MC200.Engine.Devices;
+using MC200.Engine.Radios;
+using MC200.Engine.Storage;
+
+namespace MC200.App.Tests;
+
+/// <summary>The Radio Setup Wizard and Switch setup (D34, S2 plan), driven the way an operator would.</summary>
+public sealed class RadioWizardTests : IDisposable
+{
+    private static readonly CancellationToken None = CancellationToken.None;
+    private readonly string _folder = Path.Combine(Path.GetTempPath(), "mc200-app-tests", Guid.NewGuid().ToString("N"));
+
+    public void Dispose()
+    {
+        try
+        {
+            Directory.Delete(_folder, recursive: true);
+        }
+        catch (IOException)
+        {
+            // Leftover temp files are harmless.
+        }
+    }
+
+    private string RadiosFolder => Path.Combine(_folder, "radios");
+
+    private async Task<ShellViewModel> OpenAsync(IHamlibRigSource? rigs = null)
+    {
+        var shell = new ShellViewModel(new DeploymentStore(_folder), new RadioLibraryStore(RadiosFolder), rigs ?? new PracticeRigs(),
+            TimeProvider.System, new SimulatedDeviceStatus(), new NoLinks());
+        await shell.InitializeAsync(None);
+        return shell;
+    }
+
+    /// <summary>Home → Radios → Radio Setup Wizard.</summary>
+    private static async Task<RadioWizardViewModel> WizardAsync(ShellViewModel shell)
+    {
+        await shell.GoHomeCommand.RunAsync(None);
+        await Assert.IsType<HomeViewModel>(shell.Screen).RadiosCommand.RunAsync(None);
+        var wizard = Assert.IsType<RadioStatusViewModel>(shell.Screen).Buttons[0];
+        Assert.True(wizard.IsAvailable);
+        await ((AsyncCommand)wizard.Command!).RunAsync(None);
+        return Assert.IsType<RadioWizardViewModel>(shell.Screen);
+    }
+
+    private static void Pick(RadioWizardViewModel w, IEnumerable<WizardChoice> list, string title) =>
+        w.ChooseCommand.Execute(list.Single(c => c.Title == title));
+
+    private static void Next(RadioWizardViewModel w, RadioWizardStep expected)
+    {
+        w.NextCommand.Execute(null);
+        Assert.Equal(expected, w.Step);
+    }
+
+    /// <summary>The D710-style example from the plan, but with an IC-7300 and a SignaLink, all the way to Save.</summary>
+    private static async Task SaveIc7300Async(RadioWizardViewModel w, string name, string? slot = null)
+    {
+        if (slot is not null)
+        {
+            Pick(w, w.SlotChoices, slot);
+        }
+
+        Next(w, RadioWizardStep.Radio);
+        Pick(w, w.RadioChoices, "Icom IC-7300");
+        Next(w, RadioWizardStep.Interface);
+        Pick(w, w.InterfaceChoices, "SignaLink USB");
+        Next(w, RadioWizardStep.Program);
+        Next(w, RadioWizardStep.Speed);
+        Next(w, RadioWizardStep.FrequencyControl);
+        Next(w, RadioWizardStep.Notes);
+        w.SignaLinkTx = "10 o'clock";
+        w.Cable = "Mini-DIN data cable";
+        Next(w, RadioWizardStep.Name);
+        w.SetupName = name;
+        Next(w, RadioWizardStep.Review);
+        await w.SaveCommand.RunAsync(None);
+    }
+
+    private async Task<RadioLibrary> SavedAsync() => (await new RadioLibraryStore(RadiosFolder).LoadAsync(None)).Library;
+
+    [Fact]
+    public async Task The_wizard_asks_nine_questions_in_order_and_saves_the_setup_in_its_place()
+    {
+        var shell = await OpenAsync();
+        var w = await WizardAsync(shell);
+        Assert.Equal("Radio Setup Wizard", shell.ScreenName);
+        Assert.Equal("Step 1 of 9", w.StepText);
+        Assert.Equal(RadioSlot.A, w.ChosenSlot);
+        Assert.Equal(["Icom IC-705", "Icom IC-7300", "Icom IC-7300MK2", RadioWizardViewModel.SearchHamlib, RadioWizardViewModel.TypeRadio],
+            w.RadioChoices.Select(c => c.Title));
+        Assert.Equal(["SignaLink USB", "DigiRig Mobile", "DigiRig Zero", "Radio's own USB", "Other"], w.InterfaceChoices.Select(c => c.Title));
+
+        await SaveIc7300Async(w, "HF Winlink");
+
+        var page = Assert.IsType<RadioStatusViewModel>(shell.Screen);
+        Assert.Equal("Saved \"HF Winlink\" in Radio A. Nothing was transmitted.", shell.Message);
+        Assert.Equal("HF Winlink", page.Cards[0].Setup);
+        Assert.Equal("Yes: Icom IC-7300, SignaLink USB", page.Cards[0].Configured);
+        Assert.True(page.Buttons[1].IsAvailable);
+
+        // The S2 pass test: the setup survives a restart.
+        var saved = await SavedAsync();
+        var setup = Assert.Single(saved.Setups);
+        Assert.Equal(setup.Id, saved.SlotA);
+        Assert.Equal(3073, setup.Radio.HamlibModel);
+        Assert.Equal("10 o'clock", setup.Notes.SignaLinkTx);
+        Assert.Equal("Mini-DIN data cable", setup.Notes.Cable);
+        Assert.Equal(PacketSpeed.Baud1200, setup.Speed);
+        Assert.Equal(FrequencyControl.Manual, setup.FrequencyControl);
+    }
+
+    [Fact]
+    public async Task Next_says_what_is_missing_and_stays_on_the_question()
+    {
+        var w = await WizardAsync(await OpenAsync());
+        Next(w, RadioWizardStep.Radio);
+        w.NextCommand.Execute(null);
+        Assert.Equal(RadioWizardStep.Radio, w.Step);
+        Assert.True(w.HasBlocker);
+        Assert.Equal(RadioWizardViewModel.ChooseRadio, w.Blocker);
+
+        Pick(w, w.RadioChoices, RadioWizardViewModel.TypeRadio);
+        w.NextCommand.Execute(null);
+        Assert.Equal(RadioSetupRules.MissingRadio, w.Blocker);
+        w.TypedMaker = "Yaesu";
+        w.TypedModel = "FT-857D";
+        Next(w, RadioWizardStep.Interface);
+        w.NextCommand.Execute(null);
+        Assert.Equal(RadioWizardViewModel.ChooseBox, w.Blocker);
+    }
+
+    [Fact]
+    public async Task A_radio_found_in_Hamlibs_list_is_saved_and_remembered_for_next_time()
+    {
+        var rigs = new PracticeRigs();
+        var shell = await OpenAsync(rigs);
+        var w = await WizardAsync(shell);
+        Assert.Equal(0, rigs.Reads);
+        Pick(w, w.SlotChoices, "Radio B");
+        Next(w, RadioWizardStep.Radio);
+        Pick(w, w.RadioChoices, RadioWizardViewModel.SearchHamlib);
+        await w.PendingRead!;
+        Assert.Equal(1, rigs.Reads);
+        w.SearchText = "d710";
+        var found = Assert.Single(w.SearchResults);
+        Assert.Equal("Kenwood TM-D710(G)", found.Title);
+        Assert.Equal("Hamlib says: well tested", found.Detail);
+        w.NextCommand.Execute(null);
+        Assert.Equal(RadioWizardViewModel.PickSearchResult, w.Blocker);
+        w.ChooseCommand.Execute(found);
+        Next(w, RadioWizardStep.Interface);
+
+        // An interface box not on the list: named, with its keying, and remembered.
+        Pick(w, w.InterfaceChoices, "Other");
+        w.NextCommand.Execute(null);
+        Assert.Equal(RadioSetupRules.MissingBoxName, w.Blocker);
+        w.OtherBoxName = "RigBlaster Advantage";
+        Assert.Equal(RadioSetupRules.MissingKeying, w.Blocker);
+        Pick(w, w.KeyingChoices, RadioCatalog.KeyingName(KeyingMethod.UsbSignal));
+        Next(w, RadioWizardStep.Program);
+        Next(w, RadioWizardStep.Speed);
+        Next(w, RadioWizardStep.FrequencyControl);
+        Pick(w, w.TuningChoices, "The tablet sets the radio (Hamlib)");
+        Assert.Equal(RadioWizardViewModel.NotYetTried, w.Warning);
+        Next(w, RadioWizardStep.Notes);
+        Assert.False(w.IsSignaLinkChosen);
+        Next(w, RadioWizardStep.Name);
+        w.SetupName = "VHF packet";
+        Next(w, RadioWizardStep.Review);
+        Assert.Contains(w.Review, l => l is { Label: "Keys the transmitter", Value: "By a signal on the USB cable" });
+        await w.SaveCommand.RunAsync(None);
+        Assert.IsType<RadioStatusViewModel>(shell.Screen);
+
+        var saved = await SavedAsync();
+        Assert.Equal(saved.Setups[0].Id, saved.SlotB);
+        Assert.Equal(2034, Assert.Single(saved.AddedRadios).HamlibModel);
+        Assert.Equal("RigBlaster Advantage", Assert.Single(saved.AddedInterfaces).OtherName);
+
+        var again = await WizardAsync(shell);
+        Assert.Contains(again.RadioChoices, c => c.Title == "Kenwood TM-D710(G) " + RadioWizardViewModel.AddedByYou);
+        Assert.Contains(again.InterfaceChoices, c => c.Title == "RigBlaster Advantage " + RadioWizardViewModel.AddedByYou);
+    }
+
+    [Fact]
+    public async Task Without_Hamlib_the_search_says_so_and_typing_a_radio_still_works()
+    {
+        var w = await WizardAsync(await OpenAsync(new PracticeRigs(RigctlRigSource.NotInstalled)));
+        Next(w, RadioWizardStep.Radio);
+        Pick(w, w.RadioChoices, RadioWizardViewModel.SearchHamlib);
+        await w.PendingRead!;
+        Assert.True(w.HasHamlibProblem);
+        Assert.Equal(RigctlRigSource.NotInstalled, w.HamlibProblem);
+        w.SearchText = "991";
+        Assert.Empty(w.SearchResults);
+
+        Pick(w, w.RadioChoices, RadioWizardViewModel.TypeRadio);
+        w.TypedMaker = "Yaesu";
+        w.TypedModel = "FT-857D";
+        Next(w, RadioWizardStep.Interface);
+    }
+
+    [Fact]
+    public async Task A_typed_radio_cannot_be_set_by_the_tablet()
+    {
+        var w = await WizardAsync(await OpenAsync());
+        Next(w, RadioWizardStep.Radio);
+        Pick(w, w.RadioChoices, RadioWizardViewModel.TypeRadio);
+        w.TypedMaker = "Yaesu";
+        w.TypedModel = "FT-857D";
+        Assert.False(w.TuningChoices[1].IsAvailable);
+        Assert.True(w.TuningChoices[0].IsSelected);
+        w.ChooseCommand.Execute(w.TuningChoices[1]);
+        Assert.True(w.TuningChoices[0].IsSelected);
+
+        // Back to a listed Icom: the tablet choice is offered again.
+        Pick(w, w.RadioChoices, "Icom IC-705");
+        Assert.True(w.TuningChoices[1].IsAvailable);
+    }
+
+    [Fact]
+    public async Task SignaLink_knobs_are_asked_only_for_a_SignaLink_and_9600_warns_but_saves()
+    {
+        var shell = await OpenAsync();
+        var w = await WizardAsync(shell);
+        Next(w, RadioWizardStep.Radio);
+        Pick(w, w.RadioChoices, "Icom IC-705");
+        Next(w, RadioWizardStep.Interface);
+        Pick(w, w.InterfaceChoices, "Radio's own USB");
+        Next(w, RadioWizardStep.Program);
+        Next(w, RadioWizardStep.Speed);
+        Pick(w, w.SpeedChoices, "9600 baud");
+        Assert.Equal(RadioSetupRules.FastSpeed, w.Warning);
+        Next(w, RadioWizardStep.FrequencyControl);
+        Next(w, RadioWizardStep.Notes);
+        Assert.False(w.IsSignaLinkChosen);
+        w.SignaLinkTx = "left over from an earlier choice";
+        Next(w, RadioWizardStep.Name);
+        w.SetupName = "Portable";
+        Next(w, RadioWizardStep.Review);
+        Assert.DoesNotContain(w.Review, l => l.Label == "SignaLink knobs");
+        await w.SaveCommand.RunAsync(None);
+
+        var setup = Assert.Single((await SavedAsync()).Setups);
+        Assert.Equal(PacketSpeed.Baud9600, setup.Speed);
+        Assert.Null(setup.Notes.SignaLinkTx);
+    }
+
+    [Fact]
+    public async Task A_taken_place_is_named_before_saving_and_the_old_setup_stays_saved()
+    {
+        var shell = await OpenAsync();
+        await SaveIc7300Async(await WizardAsync(shell), "HF Winlink");
+        await SaveIc7300Async(await WizardAsync(shell), "Second HF", slot: null);
+        // Radio A was taken, so the free Radio B was offered; now choose Radio A on purpose.
+        var w = await WizardAsync(shell);
+        Assert.Equal(RadioSlot.A, w.ChosenSlot); // both taken: Radio A is offered
+        Assert.Contains("\"HF Winlink\"", w.Warning, StringComparison.Ordinal);
+        Assert.Contains("stays saved", w.Warning, StringComparison.Ordinal);
+        await SaveIc7300Async(w, "Replacement");
+
+        var saved = await SavedAsync();
+        Assert.Equal(3, saved.Setups.Count);
+        Assert.Equal("Replacement", saved.Find(saved.SlotA!.Value)!.Name);
+        Assert.Equal("Second HF", saved.Find(saved.SlotB!.Value)!.Name);
+        Assert.Contains(saved.Setups, s => s.Name == "HF Winlink" && saved.SlotOf(s.Id) is null);
+    }
+
+    [Fact]
+    public async Task Cancel_and_Back_from_the_first_question_save_nothing()
+    {
+        var shell = await OpenAsync();
+        var w = await WizardAsync(shell);
+        Assert.False(shell.CanGoHome);
+        Next(w, RadioWizardStep.Radio);
+        Pick(w, w.RadioChoices, "Icom IC-705");
+        await w.CancelCommand.RunAsync(None);
+        Assert.IsType<RadioStatusViewModel>(shell.Screen);
+        Assert.True(shell.CanGoHome);
+        Assert.False(File.Exists(Path.Combine(RadiosFolder, RadioLibraryStore.CurrentFileName)));
+
+        w = await WizardAsync(shell);
+        w.BackCommand.Execute(null);
+        await w.CancelCommand.RunAsync(None); // Back on step 1 runs the same Cancel; wait for it here.
+        Assert.IsType<RadioStatusViewModel>(shell.Screen);
+    }
+
+    [Fact]
+    public async Task Switch_setup_asks_before_replacing_and_saves_each_change_at_once()
+    {
+        var shell = await OpenAsync();
+        await SaveIc7300Async(await WizardAsync(shell), "HF Winlink");
+        await SaveIc7300Async(await WizardAsync(shell), "VHF packet");
+        await ((AsyncCommand)Assert.IsType<RadioStatusViewModel>(shell.Screen).Buttons[1].Command!).RunAsync(None);
+        var s = Assert.IsType<SwitchSetupViewModel>(shell.Screen);
+        Assert.Equal("Switch setup", shell.ScreenName);
+        Assert.Equal("HF Winlink", s.InA);
+        Assert.Equal("VHF packet", s.InB);
+
+        // Putting VHF packet in Radio A asks first; Keep it changes nothing.
+        s.Rows.Single(r => r.Name == "VHF packet").PutInACommand.Execute(null);
+        Assert.True(s.IsAsking);
+        Assert.Contains("\"HF Winlink\"", s.Question, StringComparison.Ordinal);
+        s.KeepCommand.Execute(null);
+        Assert.False(s.IsAsking);
+        Assert.Equal("HF Winlink", (await SavedAsync()).Find((await SavedAsync()).SlotA!.Value)!.Name);
+
+        // Replace: it moves to Radio A, and is never in both places.
+        s.Rows.Single(r => r.Name == "VHF packet").PutInACommand.Execute(null);
+        await s.ReplaceCommand.RunAsync(None);
+        Assert.Equal("VHF packet", s.InA);
+        Assert.Equal("Empty", s.InB);
+        Assert.Equal("\"VHF packet\" is now in Radio A.", s.Notice);
+        var saved = await SavedAsync();
+        Assert.Equal("VHF packet", saved.Find(saved.SlotA!.Value)!.Name);
+        Assert.Null(saved.SlotB);
+
+        // An empty place takes a setup without asking.
+        s.Rows.Single(r => r.Name == "HF Winlink").PutInBCommand.Execute(null);
+        await s.LastChange;
+        Assert.False(s.IsAsking);
+        Assert.Equal("HF Winlink", s.InB);
+
+        await s.EmptyACommand.RunAsync(None);
+        Assert.Equal("Empty", s.InA);
+        Assert.Null((await SavedAsync()).SlotA);
+        Assert.Equal(2, (await SavedAsync()).Setups.Count);
+
+        await s.BackCommand.RunAsync(None);
+        Assert.IsType<RadioStatusViewModel>(shell.Screen);
+    }
+
+    private sealed class NoLinks : ILinkOpener
+    {
+        public Task<bool> OpenAsync(Uri address) => Task.FromResult(false);
+    }
+}

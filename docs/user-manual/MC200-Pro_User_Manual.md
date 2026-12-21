@@ -146,7 +146,7 @@ The dark red **STOP TRANSMIT** button on each card, and **STOP ALL** at the top,
 
 ![STOP ALL tapped: nothing is transmitting.](images/1010-23-radios-stop-message.png)
 
-> **Coming next.** — The **Radio Setup Wizard** and **Switch setup** buttons are gray in this version. The next version adds the wizard, which saves a radio setup and puts it in Radio A or Radio B.
+Below the cards, **Radio Setup Wizard** saves a new radio setup and **Switch setup** chooses which saved setup is in Radio A and Radio B. Both are explained in the chapter "Radio Setups". The other buttons are gray and say "Coming in a later step."
 
 
 ## Troubleshooting
@@ -162,3 +162,124 @@ The dark red **STOP TRANSMIT** button on each card, and **STOP ALL** at the top,
 | After a restart, **Resume** is not lit. | The last deployment was ended with **Save and close**, so there was nothing to resume. Its record is kept in the "ended" folder (see the About screen). |
 | **Home** on the bottom bar is gray. | You are answering the set-up questions for a new deployment. Tap **Cancel** to leave them, or finish and tap **Start shift**. |
 | The Radios page shows a message about the radio setups not being read. | The saved radio setups were damaged, for example by a power cut while saving. The program used the backup copy if it could, and kept the damaged file. Tell the person who looks after the unit; the message names the folder. |
+
+
+# 2. Radio Setups
+
+*Save which radio, interface box and settings you use, with notes for the next operator, and choose which setup is in Radio A and Radio B.*
+
+> **In a nutshell** — On the Home screen tap **Radios**, then **Radio Setup Wizard**. Answer nine short questions: the place (Radio A or Radio B), the radio, the interface box, the program, the speed, who sets the frequency, notes, and a name. Check everything and tap **Save setup**. The setup is saved on the unit at once and shows on its Radio A or Radio B card. **Switch setup** moves saved setups between Radio A and Radio B. Nothing is transmitted.
+
+
+## What a Radio Setup Is
+
+A **radio setup** is a saved recipe for one radio station: which radio, which <mark class="acro">**interface box**</mark> (the box or cable between the radio and the tablet), which program and speed, who sets the frequency, and notes so that a second operator can make it match. Each setup has a short name, such as "HF Winlink".
+
+The tablet has two radio places, labeled on the panel: **Radio A**, normally the <mark class="acro">**high frequency (HF)**</mark> radio, and **Radio B**, normally the <mark class="acro">**very high and ultra high frequency (VHF/UHF)**</mark> radio. One saved setup can be in each place. You can save more setups than places, and switch between them.
+
+> **Nothing is transmitted.** — Saving a setup only writes it on the unit. In this version the tablet does not connect to any radio, so it can never key a transmitter.
+
+
+## Save a Setup with the Radio Setup Wizard
+
+1. On the Home screen, tap **Radios**. On the Radios page, tap **Radio Setup Wizard**.
+2. **Which place is this setup for?** Tap **Radio A** or **Radio B**. The free place is already chosen for you. Tap **Next**.
+3. **Which radio?** Tap your radio. The Icom IC-705, IC-7300 and IC-7300MK2 are always at the top; radios you added before follow, marked "(added by you)". If yours is not listed, see "A Radio That Is Not Listed" below. Tap **Next**.
+4. **Which interface box connects the radio to the tablet?** Tap SignaLink USB, DigiRig Mobile, DigiRig Zero or Radio's own USB (the single <mark class="acro">**Universal Serial Bus (USB)**</mark> cable of a radio with a built-in sound card, such as the three Icoms). For any other box, see "An Interface Box That Is Not Listed". Tap **Next**.
+5. **What is this setup for?** Pat with Dire Wolf (Winlink email over packet radio) is already chosen; it is the only program for now. Tap **Next**.
+6. **Which packet speed?** 1200 baud is already chosen. Choose 9600 baud only if the radio, the box and the station you will connect to all support it. Tap **Next**.
+7. **Who sets the radio's frequency?** "I set the radio myself" is already chosen and always works. Tap **Next**.
+8. **Notes for the next operator.** Fill in what helps, or leave them blank; see "Notes for the Next Operator". Tap **Next**.
+9. **Name this setup.** Type a short name, for example HF Winlink. Tap **Next**.
+10. **Check everything, then save.** Every answer is listed. Tap **Back** to change one, or tap **Save setup**.
+
+![The first question. Radio A already has a setup, so the free Radio B is chosen.](images/2010-24-wizard-place.png)
+
+As in the deployment set-up, each question shows "Step 1 of 9" and so on, a **Help** button at the top right explains it, and **Back** and **Cancel** are at the bottom left. **Cancel** goes back to the Radios page and saves nothing. While you are in the wizard, **Home** on the bottom bar is gray, so a stray tap cannot lose your answers.
+
+If you tap **Next** without answering, a dark red box says what is needed, and you stay on that question.
+
+![Choosing the interface box. The chosen one has an orange border and a check mark.](images/2010-27-wizard-interface.png)
+
+![The speed question, with 1200 baud chosen.](images/2010-28-wizard-speed.png)
+
+![The last step: check everything, then Save setup.](images/2010-31-wizard-review.png)
+
+After **Save setup** you are back on the Radios page. A message says "Saved" with the setup's name and place, and the card for that place shows the setup. Tap **OK** to close the message.
+
+![Saved: Radio B now shows the new setup.](images/2010-32-radios-saved.png)
+
+> **A place that is already used.** — If you choose a place that already has a setup, an orange-edged note names that setup and says that saving puts the new one there instead. The other setup is not deleted: it stays saved and can be put back with Switch setup.
+
+
+## A Radio That Is Not Listed
+
+The tablet uses <mark class="acro">**Hamlib**</mark>, free radio control software that knows many more radios than the three Icoms. Its list comes from the Hamlib installed on the unit, so it is the list that unit can really use.
+
+1. On the radio question, tap **Other: search Hamlib's radio list**.
+2. In the box, type part of the radio's name or model, for example 991 or TM-D710. Spaces, dashes and capital letters do not matter.
+3. The radios found appear on the right, each with Hamlib's own rating in plain words, for example "Hamlib says: well tested". Tap yours. Tap **Next**.
+
+![Searching Hamlib's list for 710 finds the Kenwood TM-D710(G).](images/2010-26-wizard-search.png)
+
+If Hamlib does not know the radio either, tap **Type it in** and type the make (for example Yaesu) and the model (for example FT-857D). A typed radio is set by hand: the tablet cannot set its frequency, so that choice is gray later on.
+
+A radio you find or type is remembered. Next time it is in the list, marked "(added by you)".
+
+
+## An Interface Box That Is Not Listed
+
+1. On the interface question, tap **Other**.
+2. Type the box's name, for example RigBlaster Advantage.
+3. If you know it, type the box's sound card as the tablet names it. You can leave this blank.
+4. Tap how the box keys the transmitter: by the sound itself (<mark class="acro">**voice-operated transmit (VOX)**</mark>), by a signal on the USB cable, or by the radio's control cable. Tap **Next**.
+
+The box is remembered like a radio, marked "(added by you)", with how it keys the transmitter.
+
+
+## Notes for the Next Operator
+
+Notes let someone else set up the station the same way. All of them are optional.
+
+- **SignaLink TX, RX and Delay knobs** (only when the box is a SignaLink USB). Write each as a clock position, for example "10 o'clock".
+- **Cable**, for example 6-pin mini-DIN data cable.
+- **Radio's data port**, for example the DATA jack on the back.
+- **Anything else**: menu settings, power level, anything the next operator needs.
+
+![Notes for a SignaLink setup.](images/2010-30-wizard-notes.png)
+
+
+## Switch Setup
+
+Use Switch setup to choose which saved setup is in Radio A and Radio B, for example when you swap radios between incidents.
+
+1. On the Radios page, tap **Switch setup**. (It is gray until a setup has been saved.)
+2. At the top you see what is in Radio A and Radio B now. Below is every saved setup, with where it is now.
+3. Tap **Put in Radio A** or **Put in Radio B** on the setup you want there. If that place is empty, the change is made and saved at once.
+4. If that place already has a setup, an orange-edged question names it. Tap **Replace** to put the new one there, or **Keep it** to change nothing. A setup is never in both places at once.
+5. To leave a place empty, tap **Empty Radio A** or **Empty Radio B**. The setup stays saved.
+6. Tap **Back** to return to the Radios page.
+
+![Putting VHF packet in Radio A asks first, because Radio A has HF Winlink.](images/2010-33-switch-ask.png)
+
+
+## What This Version Does Not Do Yet
+
+- It does not connect to a radio or check that the cable is plugged in: every card says "Detected: Not checked yet" and "Tested: Not yet".
+- "The tablet sets the radio (Hamlib)" can be chosen and saved, but it is not yet tried on this tablet. Until a later version tries it, set the frequency on the radio. The IC-7300MK2 also needs Hamlib 4.7 or newer for the tablet to set it.
+- A saved setup cannot yet be changed, renamed or deleted, and a remembered radio or box cannot yet be renamed or removed. This comes in the next version.
+
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| "Choose a radio, search Hamlib's list for one, or type one in." | Tap one of the radios, or one of the two ways below them, then tap **Next**. |
+| "Type part of the radio's name, then tap the radio in the list." | You chose the search but have not tapped a radio on the right. Type part of its name and tap it. |
+| "Hamlib is not installed on this unit…" | The search cannot work on this unit. Go back to the list and tap **Type it in**, or choose one of the listed radios. |
+| "No radio in Hamlib's list matches." | Type fewer letters, for example only the numbers of the model. If it still is not found, tap **Type it in**. |
+| "The tablet sets the radio" is gray. | The radio was typed in, so Hamlib does not know it. Choose "I set the radio myself". |
+| "Choose how the interface box keys the transmitter." | You chose Other for the box. Tap one of the three ways it keys the transmitter. |
+| "Give the setup a name…" | Type a short name on the name question, then tap **Next**. |
+| **Switch setup** is gray. | No setup has been saved yet. Save one with the Radio Setup Wizard first. |
+| **Radio Setup Wizard** and **Switch setup** are gray and say the saved setups cannot be read. | The saved radio setups and their backup copy were damaged. Nothing new is saved over them. Tell the person who looks after the unit; the message on the Radios page names the folder. |

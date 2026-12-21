@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+using MC200.App.Capture;
 using MC200.App.ViewModels;
 using MC200.Engine.Devices;
 using MC200.Engine.Storage;
@@ -89,7 +90,7 @@ public class HelpMenuTests
     private static ShellViewModel Shell(ILinkOpener links)
     {
         var folder = Path.Combine(Path.GetTempPath(), "mc200-help-tests", Guid.NewGuid().ToString("N"));
-        return new(new DeploymentStore(folder), new RadioLibraryStore(Path.Combine(folder, "radios")),
+        return new(new DeploymentStore(folder), new RadioLibraryStore(Path.Combine(folder, "radios")), new PracticeRigs(),
             TimeProvider.System, new SimulatedDeviceStatus(), links);
     }
 
