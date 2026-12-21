@@ -33,7 +33,8 @@ public sealed class App : Application
                 var links = new SystemLinkOpener(() => window);
                 var radios = DataFolder.Radios()
                              ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".mc200-pro", DataFolder.RadiosFolderName);
-                var shell = new ShellViewModel(new DeploymentStore(folder), new RadioLibraryStore(radios), new RigctlRigSource(), TimeProvider.System, new SimulatedDeviceStatus(), links);
+                var shell = new ShellViewModel(new DeploymentStore(folder), new RadioLibraryStore(radios), new RigctlRigSource(), TimeProvider.System, new SimulatedDeviceStatus(), links,
+                    new LinuxUsbDeviceSource(), OperatingSystem.IsLinux() ? new LinuxBeeper() : new SilentBeeper());
                 window = new ShellWindow { DataContext = shell };
                 desktop.MainWindow = window;
                 _ = shell.InitializeAsync(CancellationToken.None);

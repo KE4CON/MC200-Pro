@@ -1,5 +1,15 @@
 # MC-200 Pro change log
 
+## 2026-12-20 — S2c part 2a: is the box plugged in? (PR #62)
+
+- On the tablet, the **Radio A** and **Radio B** cards now say every two seconds whether the saved setup's box is in the USB socket marked for it: "a sound card is in the Radio A socket (…)", "nothing in the Radio B socket; a sound card is plugged into the Radio A socket", or "not found", with short orange lines saying what to check. It only looks; nothing is sent to a radio.
+- If a box that was found is unplugged during a shift, an orange note shows at the top of every screen ("Radio A: the SignaLink USB was unplugged. Plug it back into the socket marked Radio A.") and the tablet beeps once (decision D35). The note goes away when the box is back, or with OK.
+- New page **Set up sockets** (Radios page): teaches the tablet once which socket is Radio A and which is Radio B, by plugging one radio's cable in after saying the socket is empty. One socket can never be both; **Forget it** clears one.
+- Each card's **STOP TRANSMIT** button now sits right under the card's title, with "Now" (what the radio is doing) next, so the extra lines can never push it off the 10-inch screen.
+- On the Mac and Windows the cards say "not checked" because it is not the tablet.
+- Manual chapter "Radio Setups": two new sections, troubleshooting and two new pictures; three Radios-page pictures retaken.
+- 8 new tests (app tests 43 → 51).
+
 ## 2026-12-20 — S2c part 1: the box finder (PR #61)
 
 - The program can now list the USB sound cards and serial ports plugged into the tablet, and which socket each is in, by reading Linux's own device list. It only reads: it never opens a sound card or a port, so nothing can reach a radio.

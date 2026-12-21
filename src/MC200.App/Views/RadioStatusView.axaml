@@ -24,21 +24,22 @@
       <ItemsControl.ItemTemplate>
         <DataTemplate x:DataType="vm:RadioCard">
           <Border Classes="panel" Margin="0,0,16,0" Padding="16,12">
-            <!-- Stop transmit pinned to the bottom, so the three buttons line up whatever the card says. -->
-            <DockPanel>
-              <Button DockPanel.Dock="Bottom" Classes="stop" Content="STOP TRANSMIT" HorizontalAlignment="Stretch" Margin="0,8,0,0" Command="{Binding StopCommand}"/>
+            <!-- STOP TRANSMIT right under the title, so no amount of text below can push it off the screen (D18, P17).
+                 "Now" follows it: what the radio is doing matters most in an emergency. -->
             <StackPanel Spacing="4">
               <Grid ColumnDefinitions="*,Auto">
                 <TextBlock Text="{Binding Title}" FontSize="26" FontWeight="Bold"/>
                 <TextBlock Grid.Column="1" Classes="muted" Text="{Binding Band}" VerticalAlignment="Center"/>
               </Grid>
               <TextBlock Text="{Binding Setup}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-              <TextBlock FontSize="18" Text="{Binding Detected, StringFormat='Detected: {0}'}" TextWrapping="Wrap"/>
+              <Button Classes="stop" Content="STOP TRANSMIT" HorizontalAlignment="Stretch" Margin="0,4,0,4" Command="{Binding StopCommand}"/>
+              <TextBlock FontSize="18" Text="{Binding Activity, StringFormat='Now: {0}'}"/>
+              <TextBlock FontSize="18" Text="{Binding Detected}" TextWrapping="Wrap"/>
+              <!-- What to check when the box is not found (D35), in the orange of the warnings. -->
+              <TextBlock FontSize="16" Text="{Binding Checks}" TextWrapping="Wrap" IsVisible="{Binding HasChecks}" Foreground="{StaticResource Orange}"/>
               <TextBlock FontSize="18" Text="{Binding Configured, StringFormat='Configured: {0}'}" TextWrapping="Wrap"/>
               <TextBlock FontSize="18" Text="{Binding Tested, StringFormat='Tested: {0}'}"/>
-              <TextBlock FontSize="18" Text="{Binding Activity, StringFormat='Now: {0}'}"/>
             </StackPanel>
-            </DockPanel>
           </Border>
         </DataTemplate>
       </ItemsControl.ItemTemplate>

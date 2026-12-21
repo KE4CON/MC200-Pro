@@ -157,7 +157,7 @@ public class BoxFinderTests
         var check = BoxFinder.Check(RadioSlot.A, Setup(InterfaceKind.SignaLinkUsb), UsbDeviceList.Read(WithIcomIn("1-1.4")), ["1-1.3"], ["1-1.4"]);
         Assert.Equal(BoxOutcome.InAnotherSocket, check.Outcome);
         Assert.Equal("Detected: nothing in the Radio A socket. A sound card is plugged into the Radio B socket.", check.Words);
-        Assert.Equal("If that is the SignaLink USB for Radio A, move it to the socket marked Radio A.", check.WhatToCheck[0]);
+        Assert.Equal("If it is this radio's box, move it to the Radio A socket.", check.WhatToCheck[0]);
     }
 
     [Fact]
@@ -171,11 +171,11 @@ public class BoxFinderTests
         var icom = BoxFinder.Check(RadioSlot.A, Setup(InterfaceKind.RadioOwnUsb), listing, ["1-1.3"], []);
         Assert.Equal(BoxOutcome.Missing, icom.Outcome);
         Assert.Equal("Detected: Radio's own USB not found in the Radio A socket.", icom.Words);
-        Assert.Contains("Is the Icom IC-7300 switched on?", icom.WhatToCheck);
+        Assert.Contains("Icom IC-7300 switched on?", icom.WhatToCheck);
 
         var signaLink = BoxFinder.Check(RadioSlot.B, Setup(InterfaceKind.SignaLinkUsb), listing, ["1-2"], []);
-        Assert.Contains("Is the cable from the SignaLink USB to the radio plugged in?", signaLink.WhatToCheck);
-        Assert.Equal("Is the USB cable plugged into the socket marked Radio B?", signaLink.WhatToCheck[0]);
+        Assert.Contains("Cable to the radio plugged in?", signaLink.WhatToCheck);
+        Assert.Equal("In the socket marked Radio B?", signaLink.WhatToCheck[0]);
     }
 
     [Fact]

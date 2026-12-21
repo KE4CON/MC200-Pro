@@ -26,6 +26,7 @@
     <DataTemplate DataType="vm:RadioWizardViewModel"><views:RadioWizardView/></DataTemplate>
     <DataTemplate DataType="vm:SwitchSetupViewModel"><views:SwitchSetupView/></DataTemplate>
     <DataTemplate DataType="vm:AddedItemsViewModel"><views:AddedItemsView/></DataTemplate>
+    <DataTemplate DataType="vm:SocketsViewModel"><views:SocketsView/></DataTemplate>
     <DataTemplate DataType="vm:StartViewModel"><views:StartView/></DataTemplate>
     <DataTemplate DataType="vm:SetupViewModel"><views:SetupView/></DataTemplate>
     <DataTemplate DataType="vm:ShiftViewModel"><views:ShiftView/></DataTemplate>

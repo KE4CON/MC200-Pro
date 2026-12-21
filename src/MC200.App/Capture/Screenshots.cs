@@ -111,8 +111,10 @@ internal static class Screenshots
             shift.EntryText = "";
 
             // Restart: a new shell over the same folder resumes the same record.
+            // From here the tablet "sees" a plain sound card in the Radio A socket (practice list; no real box implied).
+            var usb = new PracticeUsb(PracticeUsb.PlainCardIn("1-1.3"));
             var restarted = new ShellViewModel(new DeploymentStore(data, clock), new RadioLibraryStore(Path.Combine(data, "radios"), clock), new PracticeRigs(), clock,
-                new SimulatedDeviceStatus(), new NoLinks());
+                new SimulatedDeviceStatus(), new NoLinks(), usb);
             window.DataContext = restarted;
             await restarted.InitializeAsync(none).ConfigureAwait(true);
             await ShotAsync(window, outFolder, "18-home-deployment-open", log).ConfigureAwait(true);
@@ -125,7 +127,8 @@ internal static class Screenshots
                 Radio = RadioCatalog.FixedRadios[1],
                 Interface = new InterfaceChoice(InterfaceKind.SignaLinkUsb),
             };
-            var library = RadioLibrary.Empty.SaveSetup(radioSetup).Library.AssignSlot(radioSetup.Id, RadioSlot.A).Library;
+            var library = RadioLibrary.Empty.SaveSetup(radioSetup).Library.AssignSlot(radioSetup.Id, RadioSlot.A).Library
+                .SetSocketPorts(RadioSlot.A, ["1-1.3"]).Library.SetSocketPorts(RadioSlot.B, ["1-1.4"]).Library;
             await restarted.Radios.SaveAsync(library, none).ConfigureAwait(true);
             await ((HomeViewModel)restarted.Screen).RadiosCommand.RunAsync(none).ConfigureAwait(true);
             await ShotAsync(window, outFolder, "22-radios-setup-in-a", log).ConfigureAwait(true);
@@ -197,6 +200,23 @@ internal static class Screenshots
             added.Radios[0].RemoveCommand.Execute(null);
             await ShotAsync(window, outFolder, "37-added-remove-ask", log).ConfigureAwait(true);
             added.KeepCommand.Execute(null);
+
+            // The Radio A box is unplugged during a shift: the card says what to check and the note shows at the top (D35).
+            await restarted.ShowRadiosAsync(none).ConfigureAwait(true);
+            usb.Listing = PracticeUsb.Nothing;
+            await restarted.CheckBoxesAsync(none).ConfigureAwait(true);
+            await ShotAsync(window, outFolder, "38-radios-unplugged", log).ConfigureAwait(true);
+            restarted.DismissBoxAlertCommand.Execute(null);
+
+            // Set up sockets: the list, then one step of teaching Radio B.
+            await restarted.ShowSocketsAsync(none).ConfigureAwait(true);
+            var sockets = (SocketsViewModel)restarted.Screen;
+            await ShotAsync(window, outFolder, "39-sockets", log).ConfigureAwait(true);
+            sockets.TeachBCommand.Execute(null);
+            await sockets.StepCommand.RunAsync(none).ConfigureAwait(true);
+            await ShotAsync(window, outFolder, "40-sockets-plug", log).ConfigureAwait(true);
+            sockets.CancelCommand.Execute(null);
+            usb.Listing = PracticeUsb.PlainCardIn("1-1.3");
 
             await restarted.GoHomeCommand.RunAsync(none).ConfigureAwait(true);
             await ((HomeViewModel)restarted.Screen).DeploymentCommand.RunAsync(none).ConfigureAwait(true);

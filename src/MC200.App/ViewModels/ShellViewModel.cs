@@ -16,10 +16,24 @@ public sealed class ShellViewModel : ViewModelBase
     private string _clock = "";
     private string? _message;
     private readonly ILinkOpener _links;
+    private readonly Dictionary<RadioSlot, (Guid? SetupId, BoxCheck Check)> _checks = [];
+    private readonly SortedDictionary<RadioSlot, string> _unplugged = [];
+    private bool _checking;
+    private string? _boxAlert;
 
-    public ShellViewModel(DeploymentStore store, RadioLibraryStore radios, IHamlibRigSource rigs, TimeProvider clock, IDeviceStatusSource devices, ILinkOpener links)
+    public ShellViewModel(
+        DeploymentStore store,
+        RadioLibraryStore radios,
+        IHamlibRigSource rigs,
+        TimeProvider clock,
+        IDeviceStatusSource devices,
+        ILinkOpener links,
+        IUsbDeviceSource? usb = null,
+        IBeeper? beeper = null)
     {
         _links = links;
+        Usb = usb ?? new NotTheTablet();
+        Beeper = beeper ?? new SilentBeeper();
         Store = store;
         Radios = radios;
         Rigs = rigs;
@@ -31,6 +45,11 @@ public sealed class ShellViewModel : ViewModelBase
         OpenWhatsNewCommand = new AsyncCommand(_ => OpenAsync(AppInfo.WhatsNewUrl), null, p => Message = p);
         OpenAboutCommand = new RelayCommand(() => { if (Screen is not AboutViewModel) { Screen = new AboutViewModel(this, Screen); } });
         DismissMessageCommand = new RelayCommand(() => Message = null);
+        DismissBoxAlertCommand = new RelayCommand(() =>
+        {
+            _unplugged.Clear();
+            BoxAlert = null;
+        });
         Tick();
     }
 
@@ -44,6 +63,37 @@ public sealed class ShellViewModel : ViewModelBase
     internal TimeProvider Clock { get; }
 
     internal IDeviceStatusSource Devices { get; }
+
+    /// <summary>What is plugged into the tablet's USB sockets (D35); "not the tablet" on the Mac and Windows.</summary>
+    internal IUsbDeviceSource Usb { get; }
+
+    internal IBeeper Beeper { get; }
+
+    /// <summary>The last Detected check of Radio A and Radio B, empty until the first check.</summary>
+    internal IReadOnlyDictionary<RadioSlot, BoxCheck> Checks => _checks.ToDictionary(c => c.Key, c => c.Value.Check);
+
+    /// <summary>How many times the unplugged beep was asked for (for tests).</summary>
+    internal int Beeps { get; private set; }
+
+    /// <summary>
+    /// The orange note at the top of every screen when a box is unplugged during a shift (D35). It stays until the box
+    /// is back or the operator taps OK.
+    /// </summary>
+    public string? BoxAlert
+    {
+        get => _boxAlert;
+        private set
+        {
+            if (Set(ref _boxAlert, value))
+            {
+                Raise(nameof(HasBoxAlert));
+            }
+        }
+    }
+
+    public bool HasBoxAlert => BoxAlert is not null;
+
+    public RelayCommand DismissBoxAlertCommand { get; }
 
     public ViewModelBase Screen
     {
@@ -65,6 +115,7 @@ public sealed class ShellViewModel : ViewModelBase
         HomeViewModel => "Home",
         StartViewModel => "Deployment",
         RadioStatusViewModel => "Radios",
+        SocketsViewModel => "Set up sockets",
         RadioWizardViewModel { IsChanging: true } => "Change setup",
         RadioWizardViewModel => "Radio Setup Wizard",
         AddedItemsViewModel => "Added radios and boxes",
@@ -162,7 +213,97 @@ public sealed class ShellViewModel : ViewModelBase
     internal async Task ShowRadiosAsync(CancellationToken cancellationToken)
     {
         var load = await Radios.LoadAsync(cancellationToken).ConfigureAwait(true);
-        Screen = new RadioStatusViewModel(this, load.Library, load.Problem, canChange: load.Outcome != LoadOutcome.Unreadable);
+        Screen = new RadioStatusViewModel(this, load.Library, load.Problem, canChange: load.Outcome != LoadOutcome.Unreadable, Checks);
+        await CheckBoxesAsync(cancellationToken).ConfigureAwait(true);
+    }
+
+    /// <summary>Set up sockets: which USB socket is Radio A and which is Radio B on this tablet (D35).</summary>
+    internal async Task ShowSocketsAsync(CancellationToken cancellationToken)
+    {
+        var load = await Radios.LoadAsync(cancellationToken).ConfigureAwait(true);
+        if (load.Outcome == LoadOutcome.Unreadable)
+        {
+            Tell(load.Problem ?? "The saved radio setups could not be read.");
+            return;
+        }
+
+        Screen = new SocketsViewModel(this, load.Library);
+    }
+
+    /// <summary>
+    /// Looks at the USB sockets (every 2 seconds, from the window's timer, and when the Radios page opens). Updates the
+    /// Radios page, and when a box that was found in its socket is gone, shows the orange note on every screen and
+    /// beeps once (D35). Reads only. Never throws: a failure shows as "not checked" on the cards (P6).
+    /// </summary>
+    public async Task CheckBoxesAsync(CancellationToken cancellationToken)
+    {
+        if (_checking)
+        {
+            return;
+        }
+
+        _checking = true;
+        try
+        {
+            var load = await Radios.LoadAsync(cancellationToken).ConfigureAwait(true);
+            if (load.Outcome == LoadOutcome.Unreadable)
+            {
+                return;
+            }
+
+            var listing = await Usb.ReadAsync(cancellationToken).ConfigureAwait(true);
+            var library = load.Library;
+            var newlyGone = false;
+            foreach (var slot in new[] { RadioSlot.A, RadioSlot.B })
+            {
+                var setup = library.InSlot(slot) is { } id ? library.Find(id) : null;
+                var other = slot == RadioSlot.A ? RadioSlot.B : RadioSlot.A;
+                var check = BoxFinder.Check(slot, setup, listing, library.SocketPorts(slot), library.SocketPorts(other));
+                var was = _checks.TryGetValue(slot, out var before) ? before : default;
+                if (was.Check is { IsFound: true } && was.SetupId == setup?.Id
+                    && check.Outcome is BoxOutcome.Missing or BoxOutcome.InAnotherSocket
+                    && _unplugged.TryAdd(slot, $"{BoxFinder.PlaceName(slot)}: the {setup!.Interface.DisplayName} was unplugged. Plug it back into the socket marked {BoxFinder.PlaceName(slot)}."))
+                {
+                    newlyGone = true;
+                }
+
+                if (check.IsFound || setup is null || setup.Id != was.SetupId)
+                {
+                    _unplugged.Remove(slot);
+                }
+
+                _checks[slot] = (setup?.Id, check);
+            }
+
+            if (newlyGone)
+            {
+                Beeps++;
+                Beeper.Beep();
+            }
+
+            BoxAlert = _unplugged.Count == 0 ? null : string.Join(" ", _unplugged.Values);
+            (Screen as RadioStatusViewModel)?.ShowChecks(Checks);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            // Last guard: the cards say why, the program carries on (P6).
+            foreach (var slot in new[] { RadioSlot.A, RadioSlot.B })
+            {
+                _checks[slot] = (null, new BoxCheck(BoxOutcome.NotChecked, "Detected: not checked. " + ex.Message, [], []));
+            }
+
+            (Screen as RadioStatusViewModel)?.ShowChecks(Checks);
+        }
+        finally
+        {
+            _checking = false;
+        }
+    }
+
+    /// <summary>Used when no device list is given: says it is not the tablet.</summary>
+    private sealed class NotTheTablet : IUsbDeviceSource
+    {
+        public Task<UsbListing> ReadAsync(CancellationToken cancellationToken) => Task.FromResult(UsbListing.NotOnThisComputer);
     }
 
     /// <summary>

@@ -39,6 +39,13 @@
         <Button Grid.Column="2" Classes="quiet" Content="OK" MinHeight="56" MinWidth="120" Command="{Binding DismissMessageCommand}"/>
       </Grid>
     </Border>
+    <!-- A radio box unplugged during a shift (D35): at the top of every screen until it is back or OK is tapped. -->
+    <Border DockPanel.Dock="Top" Classes="warning" Margin="32,16,32,0" IsVisible="{Binding HasBoxAlert}">
+      <Grid ColumnDefinitions="*,16,Auto">
+        <TextBlock Text="{Binding BoxAlert}" TextWrapping="Wrap" FontWeight="Bold" VerticalAlignment="Center"/>
+        <Button Grid.Column="2" Classes="quiet" Content="OK" MinHeight="56" MinWidth="120" Command="{Binding DismissBoxAlertCommand}"/>
+      </Grid>
+    </Border>
     <ContentControl Content="{Binding Screen}" Margin="32,24,32,20"/>
   </DockPanel>
 </Window>

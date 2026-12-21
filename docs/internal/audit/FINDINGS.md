@@ -430,3 +430,17 @@ First C# source (D05): solution MC200.slnx, engine src/MC200.Engine, tests tests
 - ☑ The real reader answers on every computer and never throws (P6): on the Linux CI host it reads the real /sys. Tests: `The_real_reader_reads_this_computer_without_failing`, `A_missing_sys_folder_gives_an_empty_list`.
 - ☐ Run on the Pi with Jim's IC-7300, IC-7300MK2 and IC-705 plugged in; record verbatim what each reports (S2c-3).
 - Not covered: the screens (S2c-2); the beep; the offer to switch setups.
+
+## 2026-12-20 | S2c-2a: Detected on the cards, unplugged note and beep, Set up sockets, PR #62 (Claude, MacBook Pro, macOS, .NET SDK 10.0.301)
+
+- ☑ The card says found, then not found with what to check when the box goes. Test: `SocketCheckTests.The_card_says_found_and_then_what_to_check_when_the_box_is_gone`.
+- ☑ Unplugging a found box shows the note on every screen and beeps exactly once; plugging back clears it; OK dismisses it (D35). Test: `SocketCheckTests.Unplugging_during_a_shift_shows_the_note_and_beeps_once_and_plugging_back_clears_it`. Checked the test by making it beep on every check: the test failed.
+- ☑ No note or beep for a box never found, or after the setup was switched. Test: `SocketCheckTests.No_note_or_beep_when_the_box_was_never_found_or_the_setup_was_switched`.
+- ☑ An untaught socket says so; a reader that throws is recorded on the card and never stops the program (P6). Test: `SocketCheckTests.An_untaught_socket_says_so_and_a_failing_reader_never_stops_the_program`.
+- ☑ Set up sockets: learns the socket from the box plugged in, refuses the Radio A socket for Radio B, Forget it clears, saved through a reloaded store (P4). Tests: `SocketCheckTests.Set_up_sockets_learns_a_socket_from_the_box_plugged_in_and_saves_it`, `Set_up_sockets_on_a_computer_that_is_not_the_tablet_says_so_and_changes_nothing`.
+- ☑ The beep file is a valid short WAV. Test: `SocketCheckTests.The_beep_is_a_valid_short_wave_file`.
+- ☑ Found in the 10-inch pictures: four what-to-check lines pushed the cards' STOP TRANSMIT below the bottom edge (D18). Fixed by shortening the checks to one line each and putting STOP TRANSMIT right under each card's title. Test: `SocketCheckTests.Each_card_puts_STOP_TRANSMIT_above_the_lines_that_can_grow`; checked by moving the button back to the bottom: the test failed.
+- ☑ Pictures looked at for the 10-inch screen: Radios page with a box found, the unplugged note, the saved message, Set up sockets and its plug-in step.
+- ☐ The beep on the unit's speaker (pw-play, then aplay); the two-second check on the Pi; the Detected words with Jim's IC-7300, IC-7300MK2 and IC-705 (S2c-3).
+- ☐ Pictures made on macOS, not by `capture.py` on Linux.
+- Not covered: the wizard's plug-in step and the offer to switch setups (S2c-2b); no hands-on test sheet for S2 yet.
