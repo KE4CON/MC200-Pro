@@ -6,12 +6,19 @@ namespace MC200.Engine.Tests;
 
 public class HamlibTests(ITestOutputHelper output)
 {
-    // Lines laid out exactly as Hamlib's rigctl -l prints them (tests/rigctl_parse.c, 4.5.4 to 4.7.2):
-    // printf("%6d  %-23s%-24s%-16s%-12s%s\n", id, maker, model, version, macro, status).
-    // Values from Hamlib 4.7.2: include/hamlib/riglist.h, rigs/icom/ic7300.c, rigs/kenwood/tmd710.c,
+    // Lines laid out exactly as Hamlib's rigctl -l prints them: number, maker, model, version, rating (12 wide),
+    // macro (tests/rigctl_parse.c, 4.5.4 to 4.7.2; confirmed against Ubuntu's Hamlib 4.6.5 on the Linux CI host,
+    // see RealLines). Values from Hamlib 4.7.2: include/hamlib/riglist.h, rigs/icom/ic7300.c, rigs/kenwood/tmd710.c,
     // rigs/yaesu/ft991.c, rigs/dummy/dummy.c.
     private static string Line(int id, string maker, string model, string version, string macro, string status) =>
-        $"{id,6}  {maker,-23}{model,-24}{version,-16}{macro,-12}{status}";
+        $"{id,6}  {maker,-23}{model,-24}{version,-16}{status,-12}{macro}";
+
+    // Copied verbatim from "rigctl -l" of Ubuntu's libhamlib-utils 4.6.5 in the CI log of PR #56, 2026-12-21.
+    private static readonly string RealLines = string.Join('\n',
+        "  1035  Yaesu                  FT-991                  20241118.18     Stable      RIG_MODEL_FT991",
+        "  2034  Kenwood                TM-D710(G)              20250515.6      Stable      RIG_MODEL_TMD710",
+        "  3073  Icom                   IC-7300                 20250517.14     Stable      RIG_MODEL_IC7300",
+        "  3085  Icom                   IC-705                  20250517.11     Stable      RIG_MODEL_IC705");
 
     private const string Header = " Rig #  Mfg                    Model                   Version         Status      Macro";
 
@@ -63,12 +70,20 @@ public class HamlibTests(ITestOutputHelper output)
         Assert.Equal(words, rig.StatusInWords);
     }
 
+    /// <summary>Regression (P10): the first reader expected the rating after the macro and read every real rating as unknown.</summary>
     [Fact]
-    public void A_long_macro_runs_into_the_rating_and_the_rating_is_still_read()
+    public void Real_rigctl_lines_are_read_with_their_ratings()
     {
-        var line = Line(3073, "Icom", "IC-7300", "20250517.14", "RIG_MODEL_IC7300", "Stable");
-        Assert.EndsWith("RIG_MODEL_IC7300Stable", line, StringComparison.Ordinal);
-        Assert.Equal(HamlibStatus.Stable, Assert.Single(HamlibRigList.Parse(line)).Status);
+        Assert.Equal(
+            [new HamlibRig(1035, "Yaesu", "FT-991", HamlibStatus.Stable), new HamlibRig(2034, "Kenwood", "TM-D710(G)", HamlibStatus.Stable),
+             new HamlibRig(3073, "Icom", "IC-7300", HamlibStatus.Stable), new HamlibRig(3085, "Icom", "IC-705", HamlibStatus.Stable)],
+            HamlibRigList.Parse(RealLines));
+    }
+
+    [Fact]
+    public void The_sample_helper_lays_lines_out_like_the_real_rigctl()
+    {
+        Assert.Equal(RealLines.Split('\n')[2], Line(3073, "Icom", "IC-7300", "20250517.14", "RIG_MODEL_IC7300", "Stable"));
     }
 
     [Theory]

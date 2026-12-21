@@ -38,11 +38,12 @@ public interface IHamlibRigSource
 
 /// <summary>
 /// Reads and searches Hamlib's radio list, as printed by "rigctl -l" (D34: read from the Hamlib installed on the
-/// unit, never copied into the project). Format from Hamlib tests/rigctl_parse.c, list_models and print_model_list,
-/// identical in 4.5.4, 4.6.2 and 4.7.2: a header line, then for each radio
-/// printf("%6d  %-23s%-24s%-16s%-12s%s\n", id, maker, model, version, macro, status). The header names the last two
-/// columns "Status  Macro", but the lines print the macro first and the status last, and a macro longer than
-/// 12 letters runs into the status with no space.
+/// unit, never copied into the project). Format from Hamlib tests/rigctl_parse.c (list_models, print_model_list and
+/// hash_add_model, the same in 4.5.4, 4.6.2 and 4.7.2): a header line, then for each radio
+/// printf("%6d  %-23s%-24s%-16s%-12s%s\n", ...). hash_add_model stores the rating and the macro in each other's
+/// fields, so the columns come out as the header says: number, maker, model, version, rating (12 wide), macro.
+/// Confirmed against the real rigctl -l of Ubuntu's Hamlib 4.6.5 on 2026-12-21, for example
+/// "  3073  Icom                   IC-7300                 20250517.14     Stable      RIG_MODEL_IC7300".
 /// </summary>
 public static class HamlibRigList
 {
@@ -95,24 +96,32 @@ public static class HamlibRigList
                 continue;
             }
 
-            rigs.Add(new HamlibRig(model, maker, name, StatusAtEnd(line)));
+            rigs.Add(new HamlibRig(model, maker, name, StatusAfterModel(line)));
         }
 
         return rigs;
     }
 
     /// <summary>
-    /// The rating is the last thing on the line. The macro before it is padded to only 12 letters, so a longer macro
-    /// runs straight into it ("RIG_MODEL_IC7300Stable"): look for a rating word at the end, not a separate word.
+    /// The rating is a word of its own after the model column (before the macro). Look for it as a whole word, so a
+    /// version number or a macro such as RIG_MODEL_... is never mistaken for it, whichever order the columns are in.
     /// </summary>
-    private static HamlibStatus StatusAtEnd(string line)
+    private static HamlibStatus StatusAfterModel(string line)
     {
-        var end = line.TrimEnd();
-        foreach (var status in RatedStatuses)
+        var after = MakerStart + MakerWidth + NameWidth;
+        if (line.Length <= after)
         {
-            if (end.EndsWith(status.ToString(), StringComparison.Ordinal))
+            return HamlibStatus.Unknown;
+        }
+
+        foreach (var word in line[after..].Split(' ', StringSplitOptions.RemoveEmptyEntries))
+        {
+            foreach (var status in RatedStatuses)
             {
-                return status;
+                if (string.Equals(word, status.ToString(), StringComparison.Ordinal))
+                {
+                    return status;
+                }
             }
         }
 

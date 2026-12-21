@@ -6,7 +6,7 @@
 - The radio list starts with the Icom IC-705, IC-7300 and IC-7300MK2. Any other radio can be found in Hamlib's own list on the unit (search ignores spaces, dashes and capitals, so "991" finds the Yaesu FT-991) or typed by hand; either way it is remembered for next time. Boxes added under Other are remembered too. The fixed radios and boxes cannot be removed; removing one that a setup uses asks first.
 - A typed radio cannot be set to be tuned by the tablet, because Hamlib does not know it. 9600 baud warns but still saves.
 - Saved at once to a readable file beside the deployments, with a backup copy, the same way as deployments, so a power cut loses at most the change being made. Saving or loading never touches a radio and never transmits.
-- 58 new tests (engine tests 49 → 107). On the Linux test machine one of them reads the real Hamlib radio list; that found that Hamlib runs its model code straight into its rating word ("RIG_MODEL_IC7300Stable"), which the reader now handles.
+- 59 new tests (engine tests 49 → 108). On the Linux test machine one of them reads the real Hamlib radio list. It caught a mistake before it reached anyone: the first version looked for Hamlib's rating in the wrong column and would have shown every radio's rating as unknown. Fixed, and the real lines are now part of the tests.
 
 ## 2026-12-20 — Radio setup plan answered, and parts ordered (PR #55)
 
