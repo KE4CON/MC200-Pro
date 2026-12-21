@@ -357,3 +357,13 @@ First C# source (D05): solution MC200.slnx, engine src/MC200.Engine, tests tests
 - ☐ Ordered parts arrive and are checked against the part numbers; booting from the 990 EVO Plus on the NVMe Base.
 - Correction recorded: on 2026-12-20 Claude first reported the Crucial P3 Plus "in stock" from data hidden in crucial.com's page code, not the visible page, which showed it end of life. Purchase checks now read the visible page.
 - Candidate for the standard: when checking price and stock on a seller's page, read what the page shows a buyer (badge, buy button, stock line), not structured data in the page source, which can be stale.
+
+## 2026-12-20 | S2a radio setup engine, PR #56 (Claude, MacBook Pro, macOS, .NET SDK 10.0.301)
+
+- ☑ Radio library rules (D18, D34): remembered radios and boxes, fixed entries not removable, ask before removing an entry in use, rename everywhere, slot replace only when agreed, never one setup in both slots. Tests: `RadioLibraryTests` (15).
+- ☑ Setup checks: missing or long names, Other box needs a name and keying, typed radio cannot be tuned by Hamlib, 9600 warns but saves, SignaLink knobs kept only for a SignaLink. Tests: `RadioSetupRulesTests` (9).
+- ☑ Store: survives restart (the S2 pass test), backup copy, damaged save falls back and is kept, both damaged reports the folder and deletes nothing, newer file not trusted. Tests: `RadioStoreTests` (7).
+- ☑ Hamlib list format read from Hamlib's source: tests/rigctl_parse.c `list_models`/`print_model_list`, the same printf in 4.5.4, 4.6.2 and 4.7.2; model numbers from include/hamlib/riglist.h; names and ratings from rigs/icom/ic7300.c, rigs/kenwood/tmd710.c, rigs/yaesu/ft991.c. Tests: `HamlibTests`.
+- ☑ Found by a test: the macro column is padded to 12 letters, so longer macros run into the rating ("RIG_MODEL_IC7300Stable"); the first reader looked for the rating as a separate word and read every rating as unknown. Fixed; regression test `A_long_macro_runs_into_the_rating_and_the_rating_is_still_read` (P10).
+- ☑ Second check against a real `rigctl -l`: CI installs Ubuntu's libhamlib-utils on the Linux host and `The_real_rigctl_list_is_read_where_Hamlib_is_installed` must read it (IC-7300 stable, IC-705, TM-D710(G), more than 100 radios). On a computer without Hamlib the plain "not installed" message is checked instead.
+- ☐ Hamlib's list on the Pi itself; S2b screens; S2c device detection.

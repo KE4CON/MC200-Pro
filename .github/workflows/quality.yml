@@ -32,6 +32,13 @@ jobs:
         if: hashFiles('**/*.cs', '**/*.csproj', '**/*.sln*') != ''
         with:
           dotnet-version: '10.0.x'
+      - name: Install Hamlib on Linux, so the radio-list test reads a real rigctl (D34)
+        if: runner.os == 'Linux' && hashFiles('**/*.csproj') != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libhamlib-utils
+          rigctl --version
+          rigctl -l | grep -E "^ +(1035|2034|3073|3085|3094) " || true
+          echo "MC200_EXPECT_RIGCTL=1" >> "$GITHUB_ENV"
       - name: Require a solution and passing tests when software exists
         if: hashFiles('**/*.cs', '**/*.csproj', '**/*.sln*') != ''
         shell: bash
