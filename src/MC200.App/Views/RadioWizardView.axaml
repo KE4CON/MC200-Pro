@@ -1,0 +1,257 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MC200.App.ViewModels"
+             x:Class="MC200.App.Views.RadioWizardView"
+             x:DataType="vm:RadioWizardViewModel">
+  <!-- The Radio Setup Wizard: the same layout as the deployment set-up, so hands find Back, Cancel, Help and Next in the same places. -->
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+      <StackPanel>
+        <TextBlock Classes="muted" Text="{Binding StepText}"/>
+        <TextBlock Classes="title" Text="{Binding Question}" Margin="0,4,0,0"/>
+      </StackPanel>
+      <Button Grid.Column="1" Classes="quiet" Content="{Binding HelpButtonText}" Command="{Binding HelpCommand}" VerticalAlignment="Top"/>
+    </Grid>
+
+    <Border Grid.Row="1" Classes="panel" Margin="0,16,0,0" IsVisible="{Binding ShowHelp}">
+      <TextBlock Text="{Binding HelpText}" TextWrapping="Wrap"/>
+    </Border>
+
+    <ScrollViewer Grid.Row="2" Margin="0,20,0,0">
+      <StackPanel Spacing="12">
+        <ItemsControl ItemsSource="{Binding SlotChoices}" IsVisible="{Binding IsSlotStep}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:WizardChoice">
+              <Button Classes="choice" Classes.selected="{Binding IsSelected}" IsEnabled="{Binding IsAvailable}"
+                      HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left"
+                      Command="{Binding $parent[UserControl].((vm:RadioWizardViewModel)DataContext).ChooseCommand}"
+                      CommandParameter="{Binding}">
+                <StackPanel Spacing="2">
+                  <TextBlock Text="{Binding Label}" TextWrapping="Wrap"/>
+                  <TextBlock Text="{Binding Detail}" IsVisible="{Binding HasDetail}" FontSize="16" FontWeight="Normal" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <StackPanel IsVisible="{Binding IsRadioStep}" Spacing="12">
+          <ItemsControl ItemsSource="{Binding RadioChoices}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:WizardChoice">
+              <Button Classes="choice" Classes.selected="{Binding IsSelected}" IsEnabled="{Binding IsAvailable}"
+                      HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left"
+                      Command="{Binding $parent[UserControl].((vm:RadioWizardViewModel)DataContext).ChooseCommand}"
+                      CommandParameter="{Binding}">
+                <StackPanel Spacing="2">
+                  <TextBlock Text="{Binding Label}" TextWrapping="Wrap"/>
+                  <TextBlock Text="{Binding Detail}" IsVisible="{Binding HasDetail}" FontSize="16" FontWeight="Normal" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+          <!-- Search: the box on the left, what Hamlib found on the right, so both fit on the 10-inch screen. -->
+          <Grid IsVisible="{Binding IsSearchChosen}" ColumnDefinitions="*,24,*">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="muted" Text="Type part of the radio's name or model, then tap it on the right." TextWrapping="Wrap"/>
+              <TextBox Text="{Binding SearchText}" PlaceholderText="For example 991 or TM-D710"/>
+              <TextBlock Classes="muted" Text="{Binding SearchSummary}" TextWrapping="Wrap"/>
+              <Border Classes="warning" IsVisible="{Binding HasHamlibProblem}">
+                <TextBlock Text="{Binding HamlibProblem}" TextWrapping="Wrap"/>
+              </Border>
+            </StackPanel>
+            <ScrollViewer Grid.Column="2" MaxHeight="330">
+              <ItemsControl ItemsSource="{Binding SearchResults}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><UniformGrid Columns="1"/></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:WizardChoice">
+              <Button Classes="choice" Classes.selected="{Binding IsSelected}" IsEnabled="{Binding IsAvailable}"
+                      HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left"
+                      Command="{Binding $parent[UserControl].((vm:RadioWizardViewModel)DataContext).ChooseCommand}"
+                      CommandParameter="{Binding}">
+                <StackPanel Spacing="2">
+                  <TextBlock Text="{Binding Label}" TextWrapping="Wrap"/>
+                  <TextBlock Text="{Binding Detail}" IsVisible="{Binding HasDetail}" FontSize="16" FontWeight="Normal" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+            </ScrollViewer>
+          </Grid>
+          <Grid IsVisible="{Binding IsTypeChosen}" ColumnDefinitions="*,24,*">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="muted" Text="Make, for example Yaesu"/>
+              <TextBox Text="{Binding TypedMaker}" PlaceholderText="Make"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="8">
+              <TextBlock Classes="muted" Text="Model, for example FT-857D"/>
+              <TextBox Text="{Binding TypedModel}" PlaceholderText="Model"/>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+        <StackPanel IsVisible="{Binding IsInterfaceStep}" Spacing="12">
+        <ItemsControl ItemsSource="{Binding InterfaceChoices}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:WizardChoice">
+              <Button Classes="choice" Classes.selected="{Binding IsSelected}" IsEnabled="{Binding IsAvailable}"
+                      HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left"
+                      Command="{Binding $parent[UserControl].((vm:RadioWizardViewModel)DataContext).ChooseCommand}"
+                      CommandParameter="{Binding}">
+                <StackPanel Spacing="2">
+                  <TextBlock Text="{Binding Label}" TextWrapping="Wrap"/>
+                  <TextBlock Text="{Binding Detail}" IsVisible="{Binding HasDetail}" FontSize="16" FontWeight="Normal" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+          <Grid IsVisible="{Binding IsNewOtherBoxChosen}" ColumnDefinitions="*,24,*">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="muted" Text="The box's name"/>
+              <TextBox Text="{Binding OtherBoxName}" PlaceholderText="For example RigBlaster Advantage"/>
+              <TextBlock Classes="muted" Text="Its sound card, as the tablet names it (optional)"/>
+              <TextBox Text="{Binding OtherSoundCard}" PlaceholderText="For example USB Audio CODEC"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="8">
+              <TextBlock Classes="muted" Text="How does it key the transmitter?"/>
+              <ItemsControl ItemsSource="{Binding KeyingChoices}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><UniformGrid Columns="1"/></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:WizardChoice">
+              <Button Classes="choice" Classes.selected="{Binding IsSelected}" IsEnabled="{Binding IsAvailable}"
+                      HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left"
+                      Command="{Binding $parent[UserControl].((vm:RadioWizardViewModel)DataContext).ChooseCommand}"
+                      CommandParameter="{Binding}">
+                <StackPanel Spacing="2">
+                  <TextBlock Text="{Binding Label}" TextWrapping="Wrap"/>
+                  <TextBlock Text="{Binding Detail}" IsVisible="{Binding HasDetail}" FontSize="16" FontWeight="Normal" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+        <ItemsControl ItemsSource="{Binding ProgramChoices}" IsVisible="{Binding IsProgramStep}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:WizardChoice">
+              <Button Classes="choice" Classes.selected="{Binding IsSelected}" IsEnabled="{Binding IsAvailable}"
+                      HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left"
+                      Command="{Binding $parent[UserControl].((vm:RadioWizardViewModel)DataContext).ChooseCommand}"
+                      CommandParameter="{Binding}">
+                <StackPanel Spacing="2">
+                  <TextBlock Text="{Binding Label}" TextWrapping="Wrap"/>
+                  <TextBlock Text="{Binding Detail}" IsVisible="{Binding HasDetail}" FontSize="16" FontWeight="Normal" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ItemsControl ItemsSource="{Binding SpeedChoices}" IsVisible="{Binding IsSpeedStep}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:WizardChoice">
+              <Button Classes="choice" Classes.selected="{Binding IsSelected}" IsEnabled="{Binding IsAvailable}"
+                      HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left"
+                      Command="{Binding $parent[UserControl].((vm:RadioWizardViewModel)DataContext).ChooseCommand}"
+                      CommandParameter="{Binding}">
+                <StackPanel Spacing="2">
+                  <TextBlock Text="{Binding Label}" TextWrapping="Wrap"/>
+                  <TextBlock Text="{Binding Detail}" IsVisible="{Binding HasDetail}" FontSize="16" FontWeight="Normal" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ItemsControl ItemsSource="{Binding TuningChoices}" IsVisible="{Binding IsFrequencyStep}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:WizardChoice">
+              <Button Classes="choice" Classes.selected="{Binding IsSelected}" IsEnabled="{Binding IsAvailable}"
+                      HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left"
+                      Command="{Binding $parent[UserControl].((vm:RadioWizardViewModel)DataContext).ChooseCommand}"
+                      CommandParameter="{Binding}">
+                <StackPanel Spacing="2">
+                  <TextBlock Text="{Binding Label}" TextWrapping="Wrap"/>
+                  <TextBlock Text="{Binding Detail}" IsVisible="{Binding HasDetail}" FontSize="16" FontWeight="Normal" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <!-- Notes in two columns so all of them fit without scrolling: SignaLink knobs left (only for a SignaLink), the rest right. -->
+        <Grid IsVisible="{Binding IsNotesStep}" ColumnDefinitions="2*,24,3*">
+          <StackPanel IsVisible="{Binding IsSignaLinkChosen}" Spacing="2">
+            <TextBlock Classes="muted" Text="SignaLink TX knob" Margin="0,6,0,0"/>
+            <TextBox Text="{Binding SignaLinkTx}" PlaceholderText="Clock position, for example 10 o'clock"/>
+            <TextBlock Classes="muted" Text="SignaLink RX knob" Margin="0,6,0,0"/>
+            <TextBox Text="{Binding SignaLinkRx}" PlaceholderText="For example 2 o'clock"/>
+            <TextBlock Classes="muted" Text="SignaLink Delay knob" Margin="0,6,0,0"/>
+            <TextBox Text="{Binding SignaLinkDelay}" PlaceholderText="For example 9 o'clock"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2" Spacing="2">
+            <TextBlock Classes="muted" Text="Cable" Margin="0,6,0,0"/>
+            <TextBox Text="{Binding Cable}" PlaceholderText="For example 6-pin mini-DIN data cable"/>
+            <TextBlock Classes="muted" Text="Radio's data port" Margin="0,6,0,0"/>
+            <TextBox Text="{Binding DataPort}" PlaceholderText="For example DATA jack on the back"/>
+            <TextBlock Classes="muted" Text="Anything else" Margin="0,6,0,0"/>
+            <TextBox Text="{Binding OtherNote}" PlaceholderText="Menu settings, power level, anything else"/>
+          </StackPanel>
+        </Grid>
+        <TextBox IsVisible="{Binding IsNameStep}" Text="{Binding SetupName}" PlaceholderText="For example HF Winlink" Width="760" HorizontalAlignment="Left"/>
+
+        <Border IsVisible="{Binding IsReviewStep}" Classes="panel">
+          <ItemsControl ItemsSource="{Binding Review}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:ReviewLine">
+                <Grid ColumnDefinitions="260,*" Margin="0,3">
+                  <TextBlock Classes="muted" Text="{Binding Label}"/>
+                  <TextBlock Grid.Column="1" Text="{Binding Value}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Border>
+
+        <Border Classes="warning" IsVisible="{Binding HasWarning}">
+          <TextBlock Text="{Binding Warning, StringFormat='Note: {0}'}" TextWrapping="Wrap"/>
+        </Border>
+        <Border Classes="problem" IsVisible="{Binding HasBlocker}">
+          <TextBlock Text="{Binding Blocker, StringFormat='Needed: {0}'}" TextWrapping="Wrap"/>
+        </Border>
+        <Border Classes="problem" IsVisible="{Binding HasProblem}">
+          <TextBlock Text="{Binding Problem, StringFormat='Not saved: {0}'}" TextWrapping="Wrap"/>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <Grid Grid.Row="3" ColumnDefinitions="Auto,16,Auto,*,Auto" Margin="0,16,0,0">
+      <Button Grid.Column="0" Classes="quiet" Content="Back" Command="{Binding BackCommand}"/>
+      <Button Grid.Column="2" Classes="quiet" Content="Cancel" Command="{Binding CancelCommand}"/>
+      <Button Grid.Column="4" Classes="primary" Content="Next" MinWidth="240" Command="{Binding NextCommand}" IsVisible="{Binding ShowNext}"/>
+      <Button Grid.Column="4" Classes="primary" Content="Save setup" MinWidth="240" Command="{Binding SaveCommand}" IsVisible="{Binding IsReviewStep}"/>
+    </Grid>
+  </Grid>
+</UserControl>

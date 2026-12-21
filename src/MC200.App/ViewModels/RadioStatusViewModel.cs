@@ -18,11 +18,11 @@ public sealed record RadioCard(
     RelayCommand StopCommand);
 
 /// <summary>A button on the Radio status page and whether it works yet.</summary>
-public sealed record RadioPageButton(string Title, string Detail, bool IsAvailable);
+public sealed record RadioPageButton(string Title, string Detail, bool IsAvailable, System.Windows.Input.ICommand? Command = null);
 
 /// <summary>
 /// The Radio status page (D18, D34): cards for Radio A, Radio B and the built-in MeshCore in fixed places, Stop all at
-/// the top, and buttons to the radio programs. In S2b part 1 it shows what is saved; nothing here can transmit.
+/// the top, the Radio Setup Wizard and Switch setup, and buttons to the radio programs. Nothing here can transmit.
 /// </summary>
 public sealed class RadioStatusViewModel : ViewModelBase
 {
@@ -30,7 +30,12 @@ public sealed class RadioStatusViewModel : ViewModelBase
     public const string NothingTransmitting =
         "Nothing is transmitting. No radio is connected to the tablet in this version, so there is nothing to stop.";
 
-    public RadioStatusViewModel(ShellViewModel shell, RadioLibrary library, string? notice)
+    public const string WizardDetail = "Save a new radio setup.";
+    public const string SwitchDetail = "Which setup is in Radio A and B.";
+    public const string SaveOneFirst = "Save a setup with the wizard first.";
+    public const string CannotReadSetups = "Not while the saved setups cannot be read.";
+
+    public RadioStatusViewModel(ShellViewModel shell, RadioLibrary library, string? notice, bool canChange = true)
     {
         ArgumentNullException.ThrowIfNull(shell);
         ArgumentNullException.ThrowIfNull(library);
@@ -45,8 +50,10 @@ public sealed class RadioStatusViewModel : ViewModelBase
         ];
         Buttons =
         [
-            new("Radio Setup Wizard", "Coming in the next update.", false),
-            new("Switch setup", "Coming in the next update.", false),
+            new("Radio Setup Wizard", canChange ? WizardDetail : CannotReadSetups, canChange,
+                new AsyncCommand(shell.ShowRadioWizardAsync, null, shell.Tell)),
+            new("Switch setup", !canChange ? CannotReadSetups : library.Setups.Count == 0 ? SaveOneFirst : SwitchDetail,
+                canChange && library.Setups.Count > 0, new AsyncCommand(shell.ShowSwitchSetupAsync, null, shell.Tell)),
             new("Winlink (Pat)", HomeViewModel.ComingLater, false),
             new("APRS", HomeViewModel.ComingLater, false),
             new("MeshCore", HomeViewModel.ComingLater, false),

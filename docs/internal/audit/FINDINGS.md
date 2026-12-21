@@ -380,3 +380,21 @@ First C# source (D05): solution MC200.slnx, engine src/MC200.Engine, tests tests
 - ☐ The new screens on the Pi touchscreen with a gloved finger; Jim's pull-the-plug test (sheet updated for the Home screen).
 - ☐ Pictures made on macOS, not by `capture.py` on Linux (as in PR #54).
 - Not covered: Radio Setup Wizard and Switch setup (S2b part 2); real device detection (S2c).
+
+## 2026-12-20 | S2b part 2: Radio Setup Wizard and Switch setup, PR #58 (Claude, MacBook Pro, macOS, .NET SDK 10.0.301)
+
+- ☑ Wizard order from the approved S2 plan (place, radio, interface, program, speed, frequency control, name, review) with D34's notes step added before the name: nine steps. Free place offered first; the three Icoms, then radios added by the operator, then search and type-in. A saved setup survives a restart (the S2 pass test, through the screens). Test: `RadioWizardTests.The_wizard_asks_nine_questions_in_order_and_saves_the_setup_in_its_place`.
+- ☑ Next always works and says what is missing (no radio, search with nothing tapped, typed radio without a model, no box). Test: `RadioWizardTests.Next_says_what_is_missing_and_stays_on_the_question`.
+- ☑ Hamlib search, read only when the search is chosen; the found radio and an Other box (name and keying) are saved and offered next time "(added by you)". Test: `RadioWizardTests.A_radio_found_in_Hamlibs_list_is_saved_and_remembered_for_next_time`.
+- ☑ No Hamlib on the unit: the plain "not installed" message shows and typing a radio still works. Test: `RadioWizardTests.Without_Hamlib_the_search_says_so_and_typing_a_radio_still_works`.
+- ☑ A typed radio cannot be set by the tablet: the choice is gray, cannot be chosen, and comes back for a listed radio. Test: `RadioWizardTests.A_typed_radio_cannot_be_set_by_the_tablet`. Checked the test by breaking the rule on purpose: it failed, then passed again when restored.
+- ☑ SignaLink knobs only for a SignaLink (a stray knob note is dropped on save); 9600 warns but saves (P4). Test: `RadioWizardTests.SignaLink_knobs_are_asked_only_for_a_SignaLink_and_9600_warns_but_saves`.
+- ☑ A used place is named before saving; the old setup stays saved, out of the place. Reading of D18/S2 plan "asks before replacing one": the place step and the review both name the setup that moves out, and Save is the agreement; Switch setup asks with Replace / Keep it. Test: `RadioWizardTests.A_taken_place_is_named_before_saving_and_the_old_setup_stays_saved`.
+- ☑ Cancel and Back on the first question save nothing; Home is gray in the wizard. Test: `RadioWizardTests.Cancel_and_Back_from_the_first_question_save_nothing`.
+- ☑ Switch setup: asks before replacing, Keep it changes nothing, Replace moves the setup and it is never in both places, an empty place takes a setup without asking, Empty keeps the setup saved; each change saved at once. Test: `RadioWizardTests.Switch_setup_asks_before_replacing_and_saves_each_change_at_once`.
+- ☑ Unreadable radio save: wizard and Switch setup gray with the reason, and the wizard refuses to open, so nothing new hides the damaged files (P4). Test: `HomeAndRadiosTests.A_damaged_radio_save_is_reported_on_the_Radios_page`.
+- ☑ Save reads the library again before changing it, so a change made since the screen opened is not overwritten by an older copy (P4), as on the Home screen in PR #57.
+- ☑ Pictures looked at for the 10-inch screen: the search results and the notes first fell below the bottom edge and were rearranged in two columns; the Radios page buttons overlapped when a message showed and now scroll.
+- ☐ The wizard on the Pi touchscreen with a gloved finger and the on-screen keyboard; the search against the unit's own `rigctl -l`.
+- ☐ Pictures made on macOS, not by `capture.py` on Linux.
+- Not covered: changing, renaming and deleting setups; renaming and removing remembered radios and boxes (S2b part 3); device detection (S2c).

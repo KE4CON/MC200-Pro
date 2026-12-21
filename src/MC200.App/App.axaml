@@ -23,6 +23,8 @@
     <DataTemplate DataType="vm:HomeViewModel"><views:HomeView/></DataTemplate>
     <DataTemplate DataType="vm:HelpViewModel"><views:HelpView/></DataTemplate>
     <DataTemplate DataType="vm:RadioStatusViewModel"><views:RadioStatusView/></DataTemplate>
+    <DataTemplate DataType="vm:RadioWizardViewModel"><views:RadioWizardView/></DataTemplate>
+    <DataTemplate DataType="vm:SwitchSetupViewModel"><views:SwitchSetupView/></DataTemplate>
     <DataTemplate DataType="vm:StartViewModel"><views:StartView/></DataTemplate>
     <DataTemplate DataType="vm:SetupViewModel"><views:SetupView/></DataTemplate>
     <DataTemplate DataType="vm:ShiftViewModel"><views:ShiftView/></DataTemplate>

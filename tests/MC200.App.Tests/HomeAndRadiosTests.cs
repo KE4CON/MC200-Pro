@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+using MC200.App.Capture;
 using MC200.App.ViewModels;
 using MC200.Engine.Devices;
 using MC200.Engine.Radios;
@@ -26,7 +27,7 @@ public sealed class HomeAndRadiosTests : IDisposable
 
     private async Task<ShellViewModel> OpenAsync()
     {
-        var shell = new ShellViewModel(new DeploymentStore(_folder), new RadioLibraryStore(Path.Combine(_folder, "radios")),
+        var shell = new ShellViewModel(new DeploymentStore(_folder), new RadioLibraryStore(Path.Combine(_folder, "radios")), new PracticeRigs(),
             TimeProvider.System, new SimulatedDeviceStatus(), new NoLinks());
         await shell.InitializeAsync(None);
         return shell;
@@ -123,7 +124,9 @@ public sealed class HomeAndRadiosTests : IDisposable
         Assert.All(radios.Cards, c => Assert.Equal(RadioStatusViewModel.NotConnected, c.Setup));
         Assert.All(radios.Cards, c => Assert.Equal("Not yet", c.Tested));
         Assert.Equal("No radio setups saved yet.", radios.SavedSummary);
-        Assert.All(radios.Buttons, b => Assert.False(b.IsAvailable));
+        Assert.Equal(["Radio Setup Wizard", "Switch setup", "Winlink (Pat)", "APRS", "MeshCore", "Radio log"], radios.Buttons.Select(b => b.Title));
+        Assert.Equal([true, false, false, false, false, false], radios.Buttons.Select(b => b.IsAvailable));
+        Assert.Equal(RadioStatusViewModel.SaveOneFirst, radios.Buttons[1].Detail);
     }
 
     [Fact]
@@ -174,6 +177,14 @@ public sealed class HomeAndRadiosTests : IDisposable
         var page = Assert.IsType<RadioStatusViewModel>(shell.Screen);
         Assert.True(page.HasNotice);
         Assert.Contains(radios, page.Notice, StringComparison.Ordinal);
+
+        // Nothing new is saved over setups that cannot be read (P4): both buttons stay gray and say why.
+        Assert.False(page.Buttons[0].IsAvailable);
+        Assert.False(page.Buttons[1].IsAvailable);
+        Assert.Equal(RadioStatusViewModel.CannotReadSetups, page.Buttons[0].Detail);
+        await shell.ShowRadioWizardAsync(None);
+        Assert.IsType<RadioStatusViewModel>(shell.Screen);
+        Assert.Contains(radios, shell.Message, StringComparison.Ordinal);
     }
 
     [Fact]

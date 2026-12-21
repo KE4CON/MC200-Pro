@@ -1,0 +1,72 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MC200.App.ViewModels"
+             x:Class="MC200.App.Views.SwitchSetupView"
+             x:DataType="vm:SwitchSetupViewModel">
+  <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
+    <StackPanel Grid.Row="0">
+      <TextBlock Classes="title" Text="Switch setup"/>
+      <TextBlock Classes="muted" Text="Tap where each saved setup should go. A change is saved at once. Nothing is transmitted." TextWrapping="Wrap"/>
+    </StackPanel>
+
+    <!-- What is in each place now, with a way to empty it. -->
+    <Grid Grid.Row="1" ColumnDefinitions="*,16,*" Margin="0,16,0,0">
+      <Border Classes="panel" Padding="16,10">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Classes="muted" Text="Radio A (HF)"/>
+            <TextBlock Text="{Binding InA}" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+          </StackPanel>
+          <Button Grid.Column="1" Classes="quiet" Content="Empty Radio A" Command="{Binding EmptyACommand}"/>
+        </Grid>
+      </Border>
+      <Border Grid.Column="2" Classes="panel" Padding="16,10">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Classes="muted" Text="Radio B (VHF/UHF)"/>
+            <TextBlock Text="{Binding InB}" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+          </StackPanel>
+          <Button Grid.Column="1" Classes="quiet" Content="Empty Radio B" Command="{Binding EmptyBCommand}"/>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <StackPanel Grid.Row="2" Spacing="8" Margin="0,12,0,0">
+      <!-- Asked before a place that holds another setup is changed. -->
+      <Border Classes="warning" IsVisible="{Binding IsAsking}">
+        <Grid ColumnDefinitions="*,16,Auto,16,Auto">
+          <TextBlock Text="{Binding Question}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+          <Button Grid.Column="2" Classes="primary" Content="Replace" MinWidth="180" Command="{Binding ReplaceCommand}"/>
+          <Button Grid.Column="4" Classes="quiet" Content="Keep it" MinWidth="180" Command="{Binding KeepCommand}"/>
+        </Grid>
+      </Border>
+      <Border Classes="panel" IsVisible="{Binding HasNotice}">
+        <TextBlock Text="{Binding Notice}" TextWrapping="Wrap"/>
+      </Border>
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="3" Margin="0,12,0,0">
+      <ItemsControl ItemsSource="{Binding Rows}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:SetupRow">
+            <Border Classes="panel" Margin="0,0,0,10" Padding="16,10">
+              <Grid ColumnDefinitions="*,16,Auto,16,Auto">
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="24"/>
+                  <TextBlock Text="{Binding Detail}" FontSize="18"/>
+                  <TextBlock Classes="muted" Text="{Binding Where}" FontSize="18"/>
+                </StackPanel>
+                <Button Grid.Column="2" Content="Put in Radio A" MinWidth="220" Command="{Binding PutInACommand}"/>
+                <Button Grid.Column="4" Content="Put in Radio B" MinWidth="220" Command="{Binding PutInBCommand}"/>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+
+    <Grid Grid.Row="4" ColumnDefinitions="Auto,*" Margin="0,16,0,0">
+      <Button Grid.Column="0" Classes="quiet" Content="Back" Command="{Binding BackCommand}"/>
+    </Grid>
+  </Grid>
+</UserControl>

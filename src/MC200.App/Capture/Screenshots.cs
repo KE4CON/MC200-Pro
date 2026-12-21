@@ -36,7 +36,7 @@ internal static class Screenshots
         var data = Path.Combine(Path.GetTempPath(), "mc200-screenshots", Guid.NewGuid().ToString("N"));
         var links = new NoLinks();
         var clock = new FixedClock(new DateTimeOffset(new DateTime(2026, 12, 19, 18, 42, 0, DateTimeKind.Local)));
-        var shell = new ShellViewModel(new DeploymentStore(data, clock), new RadioLibraryStore(Path.Combine(data, "radios"), clock), clock,
+        var shell = new ShellViewModel(new DeploymentStore(data, clock), new RadioLibraryStore(Path.Combine(data, "radios"), clock), new PracticeRigs(), clock,
             new SimulatedDeviceStatus(), links);
         var window = new ShellWindow { DataContext = shell, Width = Width, Height = Height, CanResize = false };
         desktop.MainWindow = window;
@@ -111,7 +111,7 @@ internal static class Screenshots
             shift.EntryText = "";
 
             // Restart: a new shell over the same folder resumes the same record.
-            var restarted = new ShellViewModel(new DeploymentStore(data, clock), new RadioLibraryStore(Path.Combine(data, "radios"), clock), clock,
+            var restarted = new ShellViewModel(new DeploymentStore(data, clock), new RadioLibraryStore(Path.Combine(data, "radios"), clock), new PracticeRigs(), clock,
                 new SimulatedDeviceStatus(), new NoLinks());
             window.DataContext = restarted;
             await restarted.InitializeAsync(none).ConfigureAwait(true);
@@ -132,6 +132,48 @@ internal static class Screenshots
             ((RadioStatusViewModel)restarted.Screen).StopAllCommand.Execute(null);
             await ShotAsync(window, outFolder, "23-radios-stop-message", log).ConfigureAwait(true);
             restarted.DismissMessageCommand.Execute(null);
+
+            // The Radio Setup Wizard: a second setup, for Radio B, with a radio found in Hamlib's list (practice list).
+            await restarted.ShowRadioWizardAsync(none).ConfigureAwait(true);
+            var w = (RadioWizardViewModel)restarted.Screen;
+            await ShotAsync(window, outFolder, "24-wizard-place", log).ConfigureAwait(true);
+            w.NextCommand.Execute(null);
+            await ShotAsync(window, outFolder, "25-wizard-radio", log).ConfigureAwait(true);
+            w.ChooseCommand.Execute(w.RadioChoices.Single(c => c.Title == RadioWizardViewModel.SearchHamlib));
+            await (w.PendingRead ?? Task.CompletedTask).ConfigureAwait(true);
+            w.SearchText = "710";
+            w.ChooseCommand.Execute(w.SearchResults[0]);
+            await ShotAsync(window, outFolder, "26-wizard-search", log).ConfigureAwait(true);
+            w.NextCommand.Execute(null);
+            w.ChooseCommand.Execute(w.InterfaceChoices.Single(c => c.Title == "SignaLink USB"));
+            await ShotAsync(window, outFolder, "27-wizard-interface", log).ConfigureAwait(true);
+            w.NextCommand.Execute(null);
+            w.NextCommand.Execute(null);
+            await ShotAsync(window, outFolder, "28-wizard-speed", log).ConfigureAwait(true);
+            w.NextCommand.Execute(null);
+            await ShotAsync(window, outFolder, "29-wizard-frequency", log).ConfigureAwait(true);
+            w.NextCommand.Execute(null);
+            w.SignaLinkTx = "10 o'clock";
+            w.SignaLinkRx = "2 o'clock";
+            w.SignaLinkDelay = "9 o'clock";
+            w.Cable = "6-pin mini-DIN data cable";
+            w.DataPort = "DATA jack on the back";
+            await ShotAsync(window, outFolder, "30-wizard-notes", log).ConfigureAwait(true);
+            w.NextCommand.Execute(null);
+            w.SetupName = "VHF packet";
+            w.NextCommand.Execute(null);
+            await ShotAsync(window, outFolder, "31-wizard-review", log).ConfigureAwait(true);
+            await w.SaveCommand.RunAsync(none).ConfigureAwait(true);
+            await ShotAsync(window, outFolder, "32-radios-saved", log).ConfigureAwait(true);
+            restarted.DismissMessageCommand.Execute(null);
+
+            // Switch setup: putting VHF packet in Radio A asks first.
+            await restarted.ShowSwitchSetupAsync(none).ConfigureAwait(true);
+            var sw = (SwitchSetupViewModel)restarted.Screen;
+            sw.Rows.Single(r => r.Name == "VHF packet").PutInACommand.Execute(null);
+            await ShotAsync(window, outFolder, "33-switch-ask", log).ConfigureAwait(true);
+            sw.KeepCommand.Execute(null);
+
             await restarted.GoHomeCommand.RunAsync(none).ConfigureAwait(true);
             await ((HomeViewModel)restarted.Screen).DeploymentCommand.RunAsync(none).ConfigureAwait(true);
             await ShotAsync(window, outFolder, "13-start-resume", log).ConfigureAwait(true);
