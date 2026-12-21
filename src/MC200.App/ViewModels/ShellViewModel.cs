@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 using MC200.Engine.Deployments;
 using MC200.Engine.Devices;
+using MC200.Engine.Radios;
 using MC200.Engine.Storage;
 
 namespace MC200.App.ViewModels;
@@ -16,13 +17,15 @@ public sealed class ShellViewModel : ViewModelBase
     private string? _message;
     private readonly ILinkOpener _links;
 
-    public ShellViewModel(DeploymentStore store, TimeProvider clock, IDeviceStatusSource devices, ILinkOpener links)
+    public ShellViewModel(DeploymentStore store, RadioLibraryStore radios, TimeProvider clock, IDeviceStatusSource devices, ILinkOpener links)
     {
         _links = links;
         Store = store;
+        Radios = radios;
         Clock = clock;
         Devices = devices;
-        _screen = new StartViewModel(this, null, null);
+        _screen = new HomeViewModel(this, null, null);
+        GoHomeCommand = new AsyncCommand(ShowHomeAsync, () => CanGoHome, p => Message = p);
         OpenManualCommand = new AsyncCommand(_ => OpenAsync(AppInfo.ManualUrl), null, p => Message = p);
         OpenWhatsNewCommand = new AsyncCommand(_ => OpenAsync(AppInfo.WhatsNewUrl), null, p => Message = p);
         OpenAboutCommand = new RelayCommand(() => { if (Screen is not AboutViewModel) { Screen = new AboutViewModel(this, Screen); } });
@@ -31,6 +34,8 @@ public sealed class ShellViewModel : ViewModelBase
     }
 
     internal DeploymentStore Store { get; }
+
+    internal RadioLibraryStore Radios { get; }
 
     internal TimeProvider Clock { get; }
 
@@ -44,6 +49,8 @@ public sealed class ShellViewModel : ViewModelBase
             if (Set(ref _screen, value))
             {
                 Raise(nameof(ScreenName));
+                Raise(nameof(CanGoHome));
+                GoHomeCommand.Refresh();
             }
         }
     }
@@ -51,7 +58,10 @@ public sealed class ShellViewModel : ViewModelBase
     /// <summary>Shown in the taskbar so the operator always knows where they are.</summary>
     public string ScreenName => Screen switch
     {
-        StartViewModel => "Start",
+        HomeViewModel => "Home",
+        StartViewModel => "Deployment",
+        RadioStatusViewModel => "Radios",
+        HelpViewModel => "Help",
         SetupViewModel => "Set up",
         ShiftViewModel => "Shift",
         EndViewModel => "End deployment",
@@ -68,6 +78,14 @@ public sealed class ShellViewModel : ViewModelBase
 
     /// <summary>S1 has only practice deployments, so the taskbar always says so (D32).</summary>
     public static string PracticeBadge => "PRACTICE";
+
+    /// <summary>
+    /// The Home button on the taskbar, on every screen except while setting up a deployment, where Cancel is the way
+    /// out so typed answers are never dropped by accident.
+    /// </summary>
+    public AsyncCommand GoHomeCommand { get; }
+
+    public bool CanGoHome => Screen is not SetupViewModel;
 
     /// <summary>Help ▾, first entry: the web manual.</summary>
     public AsyncCommand OpenManualCommand { get; }
@@ -98,7 +116,7 @@ public sealed class ShellViewModel : ViewModelBase
     /// <summary>Called by the window's timer.</summary>
     public void Tick() => ClockText = DisplayFormats.DateAndTime(Clock.GetUtcNow());
 
-    /// <summary>On start-up: look for a deployment to resume, then show the Start screen.</summary>
+    /// <summary>On start-up: look for a deployment to resume, then show the Home screen (D34).</summary>
     public async Task InitializeAsync(CancellationToken cancellationToken)
     {
         var found = await Store.LoadCurrentAsync(cancellationToken).ConfigureAwait(true);
@@ -107,12 +125,41 @@ public sealed class ShellViewModel : ViewModelBase
         {
             // A power cut came between saving the end and filing it: finish filing it now.
             var filed = await Store.EndAsync(ended, cancellationToken).ConfigureAwait(true);
-            ShowStart(filed.Saved ? null : filed.Problem);
+            Screen = new HomeViewModel(this, null, filed.Saved ? null : filed.Problem);
             return;
         }
 
-        ShowStart(found.Problem, resumable);
+        Screen = new HomeViewModel(this, resumable, found.Problem);
     }
+
+    /// <summary>
+    /// Home, from anywhere. The open deployment is read again from its save, so the Home screen and a later
+    /// Resume always show what is on the card, never an older copy held by a screen.
+    /// </summary>
+    internal async Task ShowHomeAsync(CancellationToken cancellationToken)
+    {
+        var found = await Store.LoadCurrentAsync(cancellationToken).ConfigureAwait(true);
+        Screen = new HomeViewModel(this, found.Deployment is { State: DeploymentState.Active } open ? open : null, found.Problem);
+    }
+
+    /// <summary>The Deployment tile: the Start screen, with the open deployment read again from its save.</summary>
+    internal async Task ShowDeploymentAsync(CancellationToken cancellationToken)
+    {
+        var found = await Store.LoadCurrentAsync(cancellationToken).ConfigureAwait(true);
+        ShowStart(found.Problem, found.Deployment is { State: DeploymentState.Active } open ? open : null);
+    }
+
+    /// <summary>The Radios tile: the Radio status page with the saved radio setups (D18).</summary>
+    internal async Task ShowRadiosAsync(CancellationToken cancellationToken)
+    {
+        var load = await Radios.LoadAsync(cancellationToken).ConfigureAwait(true);
+        Screen = new RadioStatusViewModel(this, load.Library, load.Problem);
+    }
+
+    internal void ShowHelp() => Screen = new HelpViewModel(this);
+
+    /// <summary>A short message above the taskbar, from any screen.</summary>
+    internal void Tell(string message) => Message = message;
 
     internal void ShowStart(string? notice = null, Deployment? resumable = null) =>
         Screen = new StartViewModel(this, resumable, notice);

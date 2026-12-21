@@ -30,7 +30,9 @@ public sealed class App : Application
                              ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".mc200-pro", DataFolder.DeploymentsFolderName);
                 ShellWindow? window = null;
                 var links = new SystemLinkOpener(() => window);
-                var shell = new ShellViewModel(new DeploymentStore(folder), TimeProvider.System, new SimulatedDeviceStatus(), links);
+                var radios = DataFolder.Radios()
+                             ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".mc200-pro", DataFolder.RadiosFolderName);
+                var shell = new ShellViewModel(new DeploymentStore(folder), new RadioLibraryStore(radios), TimeProvider.System, new SimulatedDeviceStatus(), links);
                 window = new ShellWindow { DataContext = shell };
                 desktop.MainWindow = window;
                 _ = shell.InitializeAsync(CancellationToken.None);

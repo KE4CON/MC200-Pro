@@ -1,5 +1,15 @@
 # MC-200 Pro change log
 
+## 2026-12-20 — S2b part 1: the Home screen and the Radios page (PR #57)
+
+- The Command Center now opens on a **Home** screen of six large tiles, always in the same order: Deployment, Radios, Winlink, APRS, MeshCore and Help (decision D34). Winlink, APRS and MeshCore are gray and say "Coming in a later step." When a deployment is open, the Deployment tile has a thick orange border and says OPEN with its name, callsign and assignment.
+- **Deployment** leads to the same Start screen as before. After a restart: Home, Deployment, Resume.
+- A **Home** button at the left end of the bottom bar, on every screen. It is gray while the set-up questions are being answered, so answers are not lost by a stray tap; Cancel is the way out there. Going Home in the middle of a shift loses nothing: the deployment is read again from the save each time.
+- **Radios** shows Radio A (HF), Radio B (VHF/UHF) and MeshCore in fixed places (decision D18). Each card says in words what is detected, which saved setup is configured there, whether it has been tested, and what it is doing. Each card has a dark red **STOP TRANSMIT** button, and **STOP ALL** is at the top. Nothing is connected yet, so they only say that nothing is transmitting. The Radio Setup Wizard and Switch setup buttons are gray until the next update.
+- A **Help** tile with the same three choices as the Help button.
+- The user manual's Getting Started chapter now covers the Home screen and the Radios page, with four new pictures; all pictures were retaken because the bottom bar changed. Jim's printed pull-the-plug test was updated to match.
+- 9 new tests (app tests 19 → 28), including one that checks going Home mid-shift and back keeps every log entry.
+
 ## 2026-12-20 — S2a: the radio setup engine (PR #56)
 
 - The part of the Command Center that keeps radio setups, with no screens yet (decision D34). A setup holds the radio, the interface box, the program (Pat with Dire Wolf), the speed, who sets the frequency, and notes: SignaLink knob positions, cable, radio data port and a free note. Setups are put in Radio A or Radio B; a taken slot is only replaced when the operator agrees, and one setup is never in both.

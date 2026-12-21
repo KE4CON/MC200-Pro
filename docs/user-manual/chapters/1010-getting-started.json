@@ -1,29 +1,44 @@
 {
   "order": 1010,
   "title": "Getting Started",
-  "subtitle": "Start a practice deployment, keep the shift log, survive a power cut, and close out — the whole Command Center in one sitting.",
+  "subtitle": "The Home screen, a practice deployment from start to finish, the shift log, a power cut, and a first look at the Radios page.",
   "in_this_chapter": [
     "What the Command Center is",
+    "The Home screen",
     "The bottom bar and the Help button",
     "Start a practice deployment",
     "Keep the shift log",
     "If the power goes out",
     "End the deployment",
+    "The Radios page",
     "Troubleshooting"
   ],
   "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Tap **Start practice**, answer six short questions (only your callsign and your assignment are required), tap **Start shift**, and type what happens in the box at the bottom. Every entry is saved on the unit the moment you tap **Add entry**, so a power cut loses nothing: start the program again and tap **Resume**. When the shift is over, tap **End deployment**, then **Save and close**. Nothing is ever transmitted, and no internet is needed."}},
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "The program opens on the **Home** screen. Tap **Deployment**, then **Start practice**, answer six short questions (only your callsign and your assignment are required), tap **Start shift**, and type what happens in the box at the bottom. Every entry is saved on the unit the moment you tap **Add entry**, so a power cut loses nothing: start the program again, tap **Deployment**, then **Resume**. When the shift is over, tap **End deployment**, then **Save and close**. The **Radios** tile shows what radios are set up and has the **STOP TRANSMIT** buttons. Nothing is ever transmitted, and no internet is needed."}},
 
     {"h1": "What the Command Center Is"},
-    {"p": "The Command Center is the main program of the MC-200 Pro, a rugged tablet for ==**emergency communications (EmComm)**== in the field. Right now it does one job: it keeps a record of a **practice deployment** — who you are, where you were sent, and a time-stamped log of what happened during your shift. Later versions will add the radios, the mesh network and location."},
+    {"p": "The Command Center is the main program of the MC-200 Pro, a rugged tablet for ==**emergency communications (EmComm)**== in the field. Right now its main job is to keep a record of a **practice deployment** — who you are, where you were sent, and a time-stamped log of what happened during your shift. It also shows which radios are set up. Later versions will add radio setup, Winlink, the mesh network and location."},
     {"callout": {"kind": "important", "label": "Practice only.", "text": "Everything in this version is practice. An orange **PRACTICE** badge is always on the bottom bar, and every deployment name starts with the word PRACTICE, so nobody can mistake a drill for a real incident. The program never transmits."}},
     {"p": "The screens are made for a gloved finger on a touchscreen: big buttons, one question at a time, and the same buttons in the same places on every screen."},
 
+    {"h1": "The Home Screen"},
+    {"p": "The program always opens on the **Home** screen: six large tiles that never move, so your hand learns where each one is."},
+    {"image": {"path": "images/1010-00-home.png", "caption": "The Home screen. Gray tiles are parts that come in a later version."}},
+    {"bullets": [
+      "**Deployment** starts, resumes or ends a practice deployment.",
+      "**Radios** shows Radio A, Radio B and the built-in MeshCore radio, and has the **STOP TRANSMIT** buttons.",
+      "**Winlink**, ==**Automatic Packet Reporting System (APRS)**== and **MeshCore** are gray and say \"Coming in a later step.\" Tapping them does nothing yet.",
+      "**Help** opens the user manual, What's new and About."
+    ]},
+    {"p": "When a deployment is open, the **Deployment** tile gets a thick orange border and says **OPEN**, with the deployment's name, your callsign and your assignment, so you cannot miss it."},
+    {"image": {"path": "images/1010-18-home-deployment-open.png", "caption": "A deployment is open: the Deployment tile says so."}},
+    {"p": "To come back to the Home screen from anywhere, tap **Home** at the left end of the bottom bar. While you are answering the set-up questions for a new deployment, **Home** is gray: use **Cancel** instead, so your answers are never lost by accident."},
+
     {"h1": "The Bottom Bar and the Help Button"},
-    {"p": "Every screen has the same navy bar along the bottom. From left to right it shows the program name, the name of the screen you are on, the orange **PRACTICE** badge, the date and time, and the **Help** button (with a small down arrow) at the right end."},
-    {"image": {"path": "images/1010-01-start.png", "caption": "The Start screen. The bottom bar is the same on every screen."}},
+    {"p": "Every screen has the same navy bar along the bottom. From left to right it shows the **Home** button, the program name, the name of the screen you are on, the orange **PRACTICE** badge, the date and time, and the **Help** button (with a small down arrow) at the right end."},
+    {"image": {"path": "images/1010-01-start.png", "caption": "The Start screen, reached from the Deployment tile. The bottom bar is the same on every screen."}},
     {"p": "The time is shown in 24-hour form (18:42 means 6:42 in the evening), the usual practice in emergency communications."},
-    {"p": "Tap **Help** to open a short menu:"},
+    {"p": "Tap **Help** to open a short menu (the **Help** tile on the Home screen has the same three choices as large buttons):"},
     {"bullets": [
       "**User Manual (online)** opens this manual in the web browser.",
       "**What's new** opens the list of changes in each version.",
@@ -34,7 +49,7 @@
 
     {"h1": "Start a Practice Deployment"},
     {"steps": [
-      "On the Start screen, tap **Start practice**. (If it is gray, a deployment is already open: see Troubleshooting.)",
+      "On the Home screen, tap **Deployment**. On the Start screen, tap **Start practice**. (If it is gray, a deployment is already open: see Troubleshooting.)",
       "**Your callsign.** Type your amateur radio callsign, for example KE4CON. Capital letters are added for you. Tap **Next**.",
       "**Your name** (optional). Type your first and last name, as on the unit log, or leave it blank. Tap **Next**.",
       "**Your assignment.** Tap where you have been sent: Net control, EOC radio room, Shelter, Hospital, Field team or Relay. If it is not on the list, tap **Custom** and type it, for example \"Fairground gate 3\". Tap **Next**.",
@@ -65,12 +80,12 @@
     {"h1": "If the Power Goes Out"},
     {"p": "Nothing is lost. The program keeps the open deployment, and a backup copy of it, on the unit itself; it does not need the internet or any other computer."},
     {"steps": [
-      "When power is back, start the program again.",
-      "The Start screen shows **Resume** lit, with the deployment's name, your callsign and your assignment under it.",
+      "When power is back, start the program again. The Home screen opens, and the **Deployment** tile says **OPEN** with the deployment's name.",
+      "Tap **Deployment**. The Start screen shows **Resume** lit, with the deployment's name, your callsign and your assignment under it.",
       "Tap **Resume**. You are back on the shift screen with every entry you added."
     ]},
-    {"image": {"path": "images/1010-13-start-resume.png", "caption": "After a restart: Resume shows the open deployment."}},
-    {"p": "While a deployment is open, **Start practice** is gray: one unit keeps one open deployment at a time, so two shifts never get mixed together."},
+    {"image": {"path": "images/1010-13-start-resume.png", "caption": "After a restart, tap Deployment: Resume shows the open deployment."}},
+    {"p": "While a deployment is open, **Start practice** is gray: one unit keeps one open deployment at a time, so two shifts never get mixed together. You can go to **Home** in the middle of a shift and come back the same way: Deployment, then Resume. Nothing is lost."},
 
     {"h1": "End the Deployment"},
     {"steps": [
@@ -81,6 +96,20 @@
     {"image": {"path": "images/1010-14-end.png", "caption": "The End deployment summary."}},
     {"p": "The Start screen says \"Saved and closed\" with the deployment's name, and **Start practice** is lit again. The finished deployment is kept on the unit, in a folder named \"ended\" inside the folder shown on the About screen."},
     {"image": {"path": "images/1010-15-start-saved-and-closed.png", "caption": "Back on the Start screen after Save and close."}},
+
+    {"h1": "The Radios Page"},
+    {"p": "Tap **Radios** on the Home screen. The page has one card for each radio, always in the same place: **Radio A** (normally the ==**high frequency (HF)**== radio), **Radio B** (normally the ==**very high and ultra high frequency (VHF/UHF)**== radio) and **MeshCore** (the mesh radio built into the tablet)."},
+    {"image": {"path": "images/1010-22-radios-setup-in-a.png", "caption": "The Radios page with a saved setup, \"HF Winlink\", in Radio A."}},
+    {"p": "Each card says in words, never with a colored light alone:"},
+    {"bullets": [
+      "**Detected:** whether the tablet can see the radio's cable. In this version it always says \"Not checked yet\".",
+      "**Configured:** which saved setup is in that place, or \"No setup in this slot\".",
+      "**Tested:** whether the setup has worked on the air. In this version it always says \"Not yet\".",
+      "**Now:** what the radio is doing. In this version it is always \"Idle\"."
+    ]},
+    {"p": "The dark red **STOP TRANSMIT** button on each card, and **STOP ALL** at the top, are always there and always the same color in the same place. In this version no radio is connected, so tapping one only shows a message that nothing is transmitting. Tap **OK** to close it."},
+    {"image": {"path": "images/1010-23-radios-stop-message.png", "caption": "STOP ALL tapped: nothing is transmitting."}},
+    {"callout": {"kind": "note", "label": "Coming next.", "text": "The **Radio Setup Wizard** and **Switch setup** buttons are gray in this version. The next version adds the wizard, which saves a radio setup and puts it in Radio A or Radio B."}},
 
     {"h1": "Troubleshooting"},
     {"table": {
@@ -93,7 +122,9 @@
         ["\"Type the assignment, or choose one from the list.\"", "You chose **Custom** but the box is empty. Type the assignment, or tap one of the listed buttons instead."],
         ["**Add entry** is gray.", "The box is empty. Type what happened first."],
         ["\"The manual could not be opened on this unit…\"", "There is no internet connection or no web browser on the unit. Tap **OK**; everything else keeps working. Read the manual on a phone or another computer, or use the printed copy."],
-        ["After a restart, **Resume** is not lit.", "The last deployment was ended with **Save and close**, so there was nothing to resume. Its record is kept in the \"ended\" folder (see the About screen)."]
+        ["After a restart, **Resume** is not lit.", "The last deployment was ended with **Save and close**, so there was nothing to resume. Its record is kept in the \"ended\" folder (see the About screen)."],
+        ["**Home** on the bottom bar is gray.", "You are answering the set-up questions for a new deployment. Tap **Cancel** to leave them, or finish and tap **Start shift**."],
+        ["The Radios page shows a message about the radio setups not being read.", "The saved radio setups were damaged, for example by a power cut while saving. The program used the backup copy if it could, and kept the damaged file. Tell the person who looks after the unit; the message names the folder."]
       ]
     }}
   ]

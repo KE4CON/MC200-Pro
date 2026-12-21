@@ -3,6 +3,7 @@ using System.Text.Json;
 using MC200.App.ViewModels;
 using MC200.Engine.Deployments;
 using MC200.Engine.Devices;
+using MC200.Engine.Radios;
 using MC200.Engine.Storage;
 
 namespace MC200.App.Tests;
@@ -27,9 +28,25 @@ public sealed class ScreenFlowTests : IDisposable
 
     private async Task<ShellViewModel> OpenAsync()
     {
-        var shell = new ShellViewModel(new DeploymentStore(_folder, _clock), _clock, new SimulatedDeviceStatus(), new NoLinks());
+        var shell = new ShellViewModel(new DeploymentStore(_folder, _clock), new RadioLibraryStore(Path.Combine(_folder, "radios"), _clock),
+            _clock, new SimulatedDeviceStatus(), new NoLinks());
         await shell.InitializeAsync(CancellationToken.None);
         return shell;
+    }
+
+    /// <summary>Opens the program and taps the Deployment tile, which shows the Start screen (D34).</summary>
+    private async Task<ShellViewModel> OpenDeploymentAsync()
+    {
+        var shell = await OpenAsync();
+        await TapDeploymentAsync(shell);
+        return shell;
+    }
+
+    private static async Task TapDeploymentAsync(ShellViewModel shell)
+    {
+        var home = Assert.IsType<HomeViewModel>(shell.Screen);
+        await home.DeploymentCommand.RunAsync(CancellationToken.None);
+        Assert.IsType<StartViewModel>(shell.Screen);
     }
 
     private static SetupViewModel BeginSetup(ShellViewModel shell)
@@ -62,14 +79,14 @@ public sealed class ScreenFlowTests : IDisposable
     [Fact]
     public async Task Pass_test_through_the_screens_callsign_assignment_save_restart_resume()
     {
-        var first = await OpenAsync();
+        var first = await OpenDeploymentAsync();
         var shift = await SetUpAsync(first);
         shift.EntryText = "Checked in with net control";
         await shift.AddEntryCommand.RunAsync(CancellationToken.None);
         var before = JsonSerializer.Serialize(shift.Deployment);
 
         // Restart: a new window over the same folder.
-        var second = await OpenAsync();
+        var second = await OpenDeploymentAsync();
         var start = Assert.IsType<StartViewModel>(second.Screen);
         Assert.True(start.CanResume);
         Assert.False(start.CanStart);
@@ -86,7 +103,7 @@ public sealed class ScreenFlowTests : IDisposable
     [Fact]
     public async Task Nothing_open_offers_only_start()
     {
-        var start = Assert.IsType<StartViewModel>((await OpenAsync()).Screen);
+        var start = Assert.IsType<StartViewModel>((await OpenDeploymentAsync()).Screen);
         Assert.True(start.CanStart);
         Assert.False(start.ResumeCommand.CanExecute(null));
         Assert.False(start.EndDeploymentCommand.CanExecute(null));
@@ -95,7 +112,7 @@ public sealed class ScreenFlowTests : IDisposable
     [Fact]
     public async Task Next_without_a_callsign_says_what_is_needed_and_stays()
     {
-        var setup = BeginSetup(await OpenAsync());
+        var setup = BeginSetup(await OpenDeploymentAsync());
         Assert.False(setup.HasBlocker);
         setup.NextCommand.Execute(null);
         Assert.Equal(SetupStep.Callsign, setup.Step);
@@ -106,7 +123,7 @@ public sealed class ScreenFlowTests : IDisposable
     [Fact]
     public async Task Unusual_callsign_warns_but_lets_the_operator_go_on()
     {
-        var setup = BeginSetup(await OpenAsync());
+        var setup = BeginSetup(await OpenDeploymentAsync());
         setup.Callsign = "JIM";
         Assert.True(setup.HasWarning);
         setup.NextCommand.Execute(null);
@@ -116,7 +133,7 @@ public sealed class ScreenFlowTests : IDisposable
     [Fact]
     public async Task Back_keeps_answers_and_Back_on_the_first_step_returns_to_start()
     {
-        var shell = await OpenAsync();
+        var shell = await OpenDeploymentAsync();
         var setup = BeginSetup(shell);
         setup.Callsign = "KE4CON";
         setup.NextCommand.Execute(null);
@@ -130,7 +147,7 @@ public sealed class ScreenFlowTests : IDisposable
     [Fact]
     public async Task Cancel_saves_nothing()
     {
-        var shell = await OpenAsync();
+        var shell = await OpenDeploymentAsync();
         var setup = BeginSetup(shell);
         setup.Callsign = "KE4CON";
         setup.NextCommand.Execute(null);
@@ -142,7 +159,7 @@ public sealed class ScreenFlowTests : IDisposable
     [Fact]
     public async Task Assignment_must_be_chosen_and_the_choice_is_marked_in_words()
     {
-        var setup = BeginSetup(await OpenAsync());
+        var setup = BeginSetup(await OpenDeploymentAsync());
         setup.Callsign = "KE4CON";
         setup.NextCommand.Execute(null);
         setup.NextCommand.Execute(null);
@@ -160,7 +177,7 @@ public sealed class ScreenFlowTests : IDisposable
     [Fact]
     public async Task Custom_needs_typed_text_and_is_saved_as_custom()
     {
-        var shell = await OpenAsync();
+        var shell = await OpenDeploymentAsync();
         var setup = BeginSetup(shell);
         setup.Callsign = "KE4CON";
         setup.NextCommand.Execute(null);
@@ -171,7 +188,7 @@ public sealed class ScreenFlowTests : IDisposable
         setup.CustomAssignment = "Fairground gate 3";
         Assert.True(setup.CanGoNext);
 
-        var shift = await SetUpAsync(await OpenAsync(), assignment: PracticeAssignments.Choices.Count - 1, custom: "Fairground gate 3");
+        var shift = await SetUpAsync(await OpenDeploymentAsync(), assignment: PracticeAssignments.Choices.Count - 1, custom: "Fairground gate 3");
         Assert.Equal("Fairground gate 3", shift.Deployment.Assignment);
         Assert.True(shift.Deployment.AssignmentIsCustom);
     }
@@ -179,7 +196,7 @@ public sealed class ScreenFlowTests : IDisposable
     [Fact]
     public async Task Help_shows_and_hides_and_closes_on_the_next_step()
     {
-        var setup = BeginSetup(await OpenAsync());
+        var setup = BeginSetup(await OpenDeploymentAsync());
         setup.HelpCommand.Execute(null);
         Assert.True(setup.ShowHelp);
         Assert.Equal("Hide help", setup.HelpButtonText);
@@ -192,7 +209,7 @@ public sealed class ScreenFlowTests : IDisposable
     [Fact]
     public async Task Add_entry_saves_at_once_with_24_hour_time_and_newest_first()
     {
-        var shell = await OpenAsync();
+        var shell = await OpenDeploymentAsync();
         var shift = await SetUpAsync(shell);
         Assert.True(shift.LogIsEmpty);
         Assert.False(shift.AddEntryCommand.CanExecute(null));
@@ -215,7 +232,7 @@ public sealed class ScreenFlowTests : IDisposable
     [Fact]
     public async Task Failed_save_keeps_the_typed_entry_and_says_so()
     {
-        var shell = await OpenAsync();
+        var shell = await OpenDeploymentAsync();
         var shift = await SetUpAsync(shell);
 
         // Make the folder unusable: replace it with a file.
@@ -233,7 +250,7 @@ public sealed class ScreenFlowTests : IDisposable
     [Fact]
     public async Task Tiles_show_every_device_as_simulated_in_words()
     {
-        var shift = await SetUpAsync(await OpenAsync());
+        var shift = await SetUpAsync(await OpenDeploymentAsync());
         Assert.Equal(["Radio A", "Radio B", "MeshCore", "GPS"], shift.Tiles.Select(t => t.Name));
         Assert.All(shift.Tiles, t => Assert.Equal("Not connected", t.StateText));
         Assert.All(shift.Tiles, t => Assert.Contains("Simulated", t.Note, StringComparison.Ordinal));
@@ -242,7 +259,7 @@ public sealed class ScreenFlowTests : IDisposable
     [Fact]
     public async Task End_deployment_saves_and_closes_then_start_is_offered_again()
     {
-        var shell = await OpenAsync();
+        var shell = await OpenDeploymentAsync();
         var shift = await SetUpAsync(shell);
         shift.EndDeploymentCommand.Execute(null);
         var end = Assert.IsType<EndViewModel>(shell.Screen);
@@ -255,16 +272,16 @@ public sealed class ScreenFlowTests : IDisposable
         var start = Assert.IsType<StartViewModel>(shell.Screen);
         Assert.True(start.CanStart);
         Assert.StartsWith("Saved and closed", start.Notice, StringComparison.Ordinal);
-        Assert.False((await OpenAsync()).Screen is StartViewModel { CanResume: true });
+        Assert.False((await OpenDeploymentAsync()).Screen is StartViewModel { CanResume: true });
         Assert.Equal(2, Directory.GetFiles(Path.Combine(_folder, DeploymentStore.EndedFolderName)).Length);
     }
 
     [Fact]
     public async Task Taskbar_always_says_practice_and_shows_24_hour_time()
     {
-        var shell = await OpenAsync();
+        var shell = await OpenDeploymentAsync();
         Assert.Equal("PRACTICE", ShellViewModel.PracticeBadge);
-        Assert.Equal("Start", shell.ScreenName);
+        Assert.Equal("Deployment", shell.ScreenName);
         Assert.Equal(DisplayFormats.DateAndTime(_clock.Now), shell.ClockText);
     }
 

@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MC200.App.ViewModels"
+             x:Class="MC200.App.Views.RadioStatusView"
+             x:DataType="vm:RadioStatusViewModel">
+  <Grid RowDefinitions="Auto,Auto,Auto,*">
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+      <StackPanel>
+        <TextBlock Classes="title" Text="Radios"/>
+        <TextBlock Classes="muted" Text="{Binding SavedSummary}"/>
+      </StackPanel>
+      <!-- Stop all at the top, always there (D18). -->
+      <Button Grid.Column="1" Classes="stop" Content="STOP ALL" MinWidth="220" Command="{Binding StopAllCommand}" VerticalAlignment="Top"/>
+    </Grid>
+    <Border Grid.Row="1" Classes="panel" Margin="0,12,0,0" IsVisible="{Binding HasNotice}">
+      <TextBlock Text="{Binding Notice}" TextWrapping="Wrap"/>
+    </Border>
+
+    <!-- Radio A, Radio B, MeshCore in fixed places; every state in words (D18). -->
+    <ItemsControl Grid.Row="2" ItemsSource="{Binding Cards}" Margin="0,16,0,0">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:RadioCard">
+          <Border Classes="panel" Margin="0,0,16,0" Padding="16,12">
+            <!-- Stop transmit pinned to the bottom, so the three buttons line up whatever the card says. -->
+            <DockPanel>
+              <Button DockPanel.Dock="Bottom" Classes="stop" Content="STOP TRANSMIT" HorizontalAlignment="Stretch" Margin="0,8,0,0" Command="{Binding StopCommand}"/>
+            <StackPanel Spacing="4">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="{Binding Title}" FontSize="26" FontWeight="Bold"/>
+                <TextBlock Grid.Column="1" Classes="muted" Text="{Binding Band}" VerticalAlignment="Center"/>
+              </Grid>
+              <TextBlock Text="{Binding Setup}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+              <TextBlock FontSize="18" Text="{Binding Detected, StringFormat='Detected: {0}'}" TextWrapping="Wrap"/>
+              <TextBlock FontSize="18" Text="{Binding Configured, StringFormat='Configured: {0}'}" TextWrapping="Wrap"/>
+              <TextBlock FontSize="18" Text="{Binding Tested, StringFormat='Tested: {0}'}"/>
+              <TextBlock FontSize="18" Text="{Binding Activity, StringFormat='Now: {0}'}"/>
+            </StackPanel>
+            </DockPanel>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <ItemsControl Grid.Row="3" ItemsSource="{Binding Buttons}" Margin="0,16,0,0" VerticalAlignment="Top">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:RadioPageButton">
+          <Button IsEnabled="{Binding IsAvailable}" HorizontalAlignment="Stretch" Margin="0,0,16,12"
+                  HorizontalContentAlignment="Left">
+            <StackPanel>
+              <TextBlock Text="{Binding Title}" FontSize="22"/>
+              <TextBlock Text="{Binding Detail}" FontSize="16" FontWeight="Normal"/>
+            </StackPanel>
+          </Button>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </Grid>
+</UserControl>

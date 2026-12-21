@@ -5,7 +5,7 @@
    "guide": "user-manual",
    "file": "images/1010-01-start.png",
    "used_by": "1010-getting-started.json",
-   "shows": "Start screen with no deployment open: Start practice lit, Resume gray; the bottom bar with PRACTICE, the time and Help.",
+   "shows": "Start screen (reached from the Deployment tile) with no deployment open: Start practice lit, Resume gray; the bottom bar with Home, PRACTICE, the time and Help.",
    "kind": "AUTO",
    "source": "01-start.png"
   },
@@ -61,7 +61,7 @@
    "guide": "user-manual",
    "file": "images/1010-13-start-resume.png",
    "used_by": "1010-getting-started.json",
-   "shows": "Start screen after a restart: Resume lit with the open deployment's name, callsign and assignment.",
+   "shows": "After a restart, Deployment tapped: the Start screen with Resume lit and the open deployment's name, callsign and assignment.",
    "kind": "AUTO",
    "source": "13-start-resume.png"
   },
@@ -88,6 +88,38 @@
    "shows": "The orange-edged message shown when the manual cannot be opened (no internet).",
    "kind": "AUTO",
    "source": "16-manual-offline-message.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/1010-00-home.png",
+   "used_by": "1010-getting-started.json",
+   "shows": "Home screen: six tiles in order (Deployment, Radios, Winlink, APRS, MeshCore, Help); Winlink, APRS and MeshCore gray, \"Coming in a later step.\"",
+   "kind": "AUTO",
+   "source": "00-home.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/1010-18-home-deployment-open.png",
+   "used_by": "1010-getting-started.json",
+   "shows": "Home screen after a restart with a deployment open: the Deployment tile has an orange border and says OPEN.",
+   "kind": "AUTO",
+   "source": "18-home-deployment-open.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/1010-22-radios-setup-in-a.png",
+   "used_by": "1010-getting-started.json",
+   "shows": "Radios page: a practice setup \"HF Winlink\" (Icom IC-7300, SignaLink USB) in Radio A; Radio B and MeshCore not connected; STOP ALL and the STOP TRANSMIT buttons.",
+   "kind": "AUTO",
+   "source": "22-radios-setup-in-a.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/1010-23-radios-stop-message.png",
+   "used_by": "1010-getting-started.json",
+   "shows": "Radios page after STOP ALL: the message that nothing is transmitting.",
+   "kind": "AUTO",
+   "source": "23-radios-stop-message.png"
   }
  ]
 }

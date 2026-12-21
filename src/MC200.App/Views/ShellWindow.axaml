@@ -9,16 +9,19 @@
   <DockPanel>
     <!-- The taskbar, along the bottom like on a Windows computer. -->
     <Border DockPanel.Dock="Bottom" Background="{StaticResource Navy}" Height="64" Padding="16,0">
-      <Grid ColumnDefinitions="Auto,24,*,Auto,24,Auto,16,Auto" VerticalAlignment="Center">
-        <TextBlock Grid.Column="0" Text="MC-200 Command Center" FontWeight="Bold" FontSize="22" VerticalAlignment="Center"/>
-        <TextBlock Grid.Column="2" Text="{Binding ScreenName}" Classes="muted" FontSize="22" VerticalAlignment="Center"/>
-        <Border Grid.Column="3" Background="{StaticResource Orange}" CornerRadius="6" Padding="14,6" VerticalAlignment="Center">
+      <Grid ColumnDefinitions="Auto,16,Auto,24,*,Auto,24,Auto,16,Auto" VerticalAlignment="Center">
+        <!-- Home at the left end, on every screen except deployment set-up, where Cancel is the way out (D34). -->
+        <Button Grid.Column="0" x:Name="HomeButton" Content="Home" Classes="quiet" MinHeight="48" MinWidth="120" Padding="16,4" FontSize="20"
+                Command="{Binding GoHomeCommand}" IsEnabled="{Binding CanGoHome}"/>
+        <TextBlock Grid.Column="2" Text="MC-200 Command Center" FontWeight="Bold" FontSize="22" VerticalAlignment="Center"/>
+        <TextBlock Grid.Column="4" Text="{Binding ScreenName}" Classes="muted" FontSize="22" VerticalAlignment="Center"/>
+        <Border Grid.Column="5" Background="{StaticResource Orange}" CornerRadius="6" Padding="14,6" VerticalAlignment="Center">
           <TextBlock Text="{x:Static vm:ShellViewModel.PracticeBadge}" Foreground="{StaticResource OnOrange}" FontWeight="Bold" FontSize="22"/>
         </Border>
-        <TextBlock Grid.Column="5" Text="{Binding ClockText}" FontSize="22" VerticalAlignment="Center"/>
+        <TextBlock Grid.Column="7" Text="{Binding ClockText}" FontSize="22" VerticalAlignment="Center"/>
         <!-- Help ▾ at the right end of the taskbar, this program's only bar (DOCUMENTATION.md, "Help menu").
              The three entries and their order are checked by HelpMenuTests. -->
-        <Button Grid.Column="7" x:Name="HelpButton" Content="Help ▾" Classes="quiet" MinHeight="48" MinWidth="120" Padding="16,4" FontSize="20">
+        <Button Grid.Column="9" x:Name="HelpButton" Content="Help ▾" Classes="quiet" MinHeight="48" MinWidth="120" Padding="16,4" FontSize="20">
           <Button.Flyout>
             <MenuFlyout Placement="TopEdgeAlignedRight">
               <MenuItem Header="User Manual (online)" Command="{Binding OpenManualCommand}" FontSize="22" MinHeight="56"/>

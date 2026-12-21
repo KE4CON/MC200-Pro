@@ -10,29 +10,47 @@
 
 # 1. Getting Started
 
-*Start a practice deployment, keep the shift log, survive a power cut, and close out — the whole Command Center in one sitting.*
+*The Home screen, a practice deployment from start to finish, the shift log, a power cut, and a first look at the Radios page.*
 
-> **In a nutshell** — Tap **Start practice**, answer six short questions (only your callsign and your assignment are required), tap **Start shift**, and type what happens in the box at the bottom. Every entry is saved on the unit the moment you tap **Add entry**, so a power cut loses nothing: start the program again and tap **Resume**. When the shift is over, tap **End deployment**, then **Save and close**. Nothing is ever transmitted, and no internet is needed.
+> **In a nutshell** — The program opens on the **Home** screen. Tap **Deployment**, then **Start practice**, answer six short questions (only your callsign and your assignment are required), tap **Start shift**, and type what happens in the box at the bottom. Every entry is saved on the unit the moment you tap **Add entry**, so a power cut loses nothing: start the program again, tap **Deployment**, then **Resume**. When the shift is over, tap **End deployment**, then **Save and close**. The **Radios** tile shows what radios are set up and has the **STOP TRANSMIT** buttons. Nothing is ever transmitted, and no internet is needed.
 
 
 ## What the Command Center Is
 
-The Command Center is the main program of the MC-200 Pro, a rugged tablet for <mark class="acro">**emergency communications (EmComm)**</mark> in the field. Right now it does one job: it keeps a record of a **practice deployment** — who you are, where you were sent, and a time-stamped log of what happened during your shift. Later versions will add the radios, the mesh network and location.
+The Command Center is the main program of the MC-200 Pro, a rugged tablet for <mark class="acro">**emergency communications (EmComm)**</mark> in the field. Right now its main job is to keep a record of a **practice deployment** — who you are, where you were sent, and a time-stamped log of what happened during your shift. It also shows which radios are set up. Later versions will add radio setup, Winlink, the mesh network and location.
 
 > **Practice only.** — Everything in this version is practice. An orange **PRACTICE** badge is always on the bottom bar, and every deployment name starts with the word PRACTICE, so nobody can mistake a drill for a real incident. The program never transmits.
 
 The screens are made for a gloved finger on a touchscreen: big buttons, one question at a time, and the same buttons in the same places on every screen.
 
 
+## The Home Screen
+
+The program always opens on the **Home** screen: six large tiles that never move, so your hand learns where each one is.
+
+![The Home screen. Gray tiles are parts that come in a later version.](images/1010-00-home.png)
+
+- **Deployment** starts, resumes or ends a practice deployment.
+- **Radios** shows Radio A, Radio B and the built-in MeshCore radio, and has the **STOP TRANSMIT** buttons.
+- **Winlink**, <mark class="acro">**Automatic Packet Reporting System (APRS)**</mark> and **MeshCore** are gray and say "Coming in a later step." Tapping them does nothing yet.
+- **Help** opens the user manual, What's new and About.
+
+When a deployment is open, the **Deployment** tile gets a thick orange border and says **OPEN**, with the deployment's name, your callsign and your assignment, so you cannot miss it.
+
+![A deployment is open: the Deployment tile says so.](images/1010-18-home-deployment-open.png)
+
+To come back to the Home screen from anywhere, tap **Home** at the left end of the bottom bar. While you are answering the set-up questions for a new deployment, **Home** is gray: use **Cancel** instead, so your answers are never lost by accident.
+
+
 ## The Bottom Bar and the Help Button
 
-Every screen has the same navy bar along the bottom. From left to right it shows the program name, the name of the screen you are on, the orange **PRACTICE** badge, the date and time, and the **Help** button (with a small down arrow) at the right end.
+Every screen has the same navy bar along the bottom. From left to right it shows the **Home** button, the program name, the name of the screen you are on, the orange **PRACTICE** badge, the date and time, and the **Help** button (with a small down arrow) at the right end.
 
-![The Start screen. The bottom bar is the same on every screen.](images/1010-01-start.png)
+![The Start screen, reached from the Deployment tile. The bottom bar is the same on every screen.](images/1010-01-start.png)
 
 The time is shown in 24-hour form (18:42 means 6:42 in the evening), the usual practice in emergency communications.
 
-Tap **Help** to open a short menu:
+Tap **Help** to open a short menu (the **Help** tile on the Home screen has the same three choices as large buttons):
 
 - **User Manual (online)** opens this manual in the web browser.
 - **What's new** opens the list of changes in each version.
@@ -45,7 +63,7 @@ The first two need an internet connection and a web browser. In the field there 
 
 ## Start a Practice Deployment
 
-1. On the Start screen, tap **Start practice**. (If it is gray, a deployment is already open: see Troubleshooting.)
+1. On the Home screen, tap **Deployment**. On the Start screen, tap **Start practice**. (If it is gray, a deployment is already open: see Troubleshooting.)
 2. **Your callsign.** Type your amateur radio callsign, for example KE4CON. Capital letters are added for you. Tap **Next**.
 3. **Your name** (optional). Type your first and last name, as on the unit log, or leave it blank. Tap **Next**.
 4. **Your assignment.** Tap where you have been sent: Net control, EOC radio room, Shelter, Hospital, Field team or Relay. If it is not on the list, tap **Custom** and type it, for example "Fairground gate 3". Tap **Next**.
@@ -89,13 +107,13 @@ The entry appears at the top of the **Activity log (newest first)** with the tim
 
 Nothing is lost. The program keeps the open deployment, and a backup copy of it, on the unit itself; it does not need the internet or any other computer.
 
-1. When power is back, start the program again.
-2. The Start screen shows **Resume** lit, with the deployment's name, your callsign and your assignment under it.
+1. When power is back, start the program again. The Home screen opens, and the **Deployment** tile says **OPEN** with the deployment's name.
+2. Tap **Deployment**. The Start screen shows **Resume** lit, with the deployment's name, your callsign and your assignment under it.
 3. Tap **Resume**. You are back on the shift screen with every entry you added.
 
-![After a restart: Resume shows the open deployment.](images/1010-13-start-resume.png)
+![After a restart, tap Deployment: Resume shows the open deployment.](images/1010-13-start-resume.png)
 
-While a deployment is open, **Start practice** is gray: one unit keeps one open deployment at a time, so two shifts never get mixed together.
+While a deployment is open, **Start practice** is gray: one unit keeps one open deployment at a time, so two shifts never get mixed together. You can go to **Home** in the middle of a shift and come back the same way: Deployment, then Resume. Nothing is lost.
 
 
 ## End the Deployment
@@ -111,6 +129,26 @@ The Start screen says "Saved and closed" with the deployment's name, and **Start
 ![Back on the Start screen after Save and close.](images/1010-15-start-saved-and-closed.png)
 
 
+## The Radios Page
+
+Tap **Radios** on the Home screen. The page has one card for each radio, always in the same place: **Radio A** (normally the <mark class="acro">**high frequency (HF)**</mark> radio), **Radio B** (normally the <mark class="acro">**very high and ultra high frequency (VHF/UHF)**</mark> radio) and **MeshCore** (the mesh radio built into the tablet).
+
+![The Radios page with a saved setup, "HF Winlink", in Radio A.](images/1010-22-radios-setup-in-a.png)
+
+Each card says in words, never with a colored light alone:
+
+- **Detected:** whether the tablet can see the radio's cable. In this version it always says "Not checked yet".
+- **Configured:** which saved setup is in that place, or "No setup in this slot".
+- **Tested:** whether the setup has worked on the air. In this version it always says "Not yet".
+- **Now:** what the radio is doing. In this version it is always "Idle".
+
+The dark red **STOP TRANSMIT** button on each card, and **STOP ALL** at the top, are always there and always the same color in the same place. In this version no radio is connected, so tapping one only shows a message that nothing is transmitting. Tap **OK** to close it.
+
+![STOP ALL tapped: nothing is transmitting.](images/1010-23-radios-stop-message.png)
+
+> **Coming next.** — The **Radio Setup Wizard** and **Switch setup** buttons are gray in this version. The next version adds the wizard, which saves a radio setup and puts it in Radio A or Radio B.
+
+
 ## Troubleshooting
 
 | What you see | What to do |
@@ -122,3 +160,5 @@ The Start screen says "Saved and closed" with the deployment's name, and **Start
 | **Add entry** is gray. | The box is empty. Type what happened first. |
 | "The manual could not be opened on this unit…" | There is no internet connection or no web browser on the unit. Tap **OK**; everything else keeps working. Read the manual on a phone or another computer, or use the printed copy. |
 | After a restart, **Resume** is not lit. | The last deployment was ended with **Save and close**, so there was nothing to resume. Its record is kept in the "ended" folder (see the About screen). |
+| **Home** on the bottom bar is gray. | You are answering the set-up questions for a new deployment. Tap **Cancel** to leave them, or finish and tap **Start shift**. |
+| The Radios page shows a message about the radio setups not being read. | The saved radio setups were damaged, for example by a power cut while saving. The program used the backup copy if it could, and kept the damaged file. Tell the person who looks after the unit; the message names the folder. |
