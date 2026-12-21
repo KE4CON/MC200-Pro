@@ -1,5 +1,13 @@
 # MC-200 Pro change log
 
+## 2026-12-20 — Plan for finding the radio boxes answered (PR #60)
+
+- Recorded Jim's answers to the S2c plan (decision D35). The next part makes each radio card's "Detected" line real: on the tablet, the Command Center will say in words whether the interface box of the saved setup is plugged in, and what to check if it is not. It only looks; it never transmits or sends a command to a radio.
+- Two of the six USB sockets on the case will be marked **Radio A** and **Radio B**, because look-alike boxes (for example two SignaLinks) can only be told apart by the socket they are in. The Radio Setup Wizard will ask you to plug the box into its socket and check it.
+- If a box is unplugged during a shift: the card changes, an orange note shows on every screen, and the tablet beeps once. When a box is plugged in, the tablet offers the matching setup (Yes / Not now) and never switches on its own.
+- Test radios on hand: Icom IC-7300, IC-7300MK2 and IC-705. The VHF/UHF radio for Radio B is not chosen yet.
+- The S2c plan page is kept in docs/plans/S2c. No program change.
+
 ## 2026-12-20 — S2b part 3: change or delete a setup; rename or remove added radios and boxes (PR #59)
 
 - On the **Switch setup** page each saved setup now also has **Change** and **Delete**, set apart on the right.
