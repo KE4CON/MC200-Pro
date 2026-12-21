@@ -444,3 +444,12 @@ First C# source (D05): solution MC200.slnx, engine src/MC200.Engine, tests tests
 - ☐ The beep on the unit's speaker (pw-play, then aplay); the two-second check on the Pi; the Detected words with Jim's IC-7300, IC-7300MK2 and IC-705 (S2c-3).
 - ☐ Pictures made on macOS, not by `capture.py` on Linux.
 - Not covered: the wizard's plug-in step and the offer to switch setups (S2c-2b); no hands-on test sheet for S2 yet.
+
+## 2026-12-20 | Yaesu FT-891 on the fixed radio list (D36), PR #63 (Claude, MacBook Pro, macOS, .NET SDK 10.0.301)
+
+- ☑ Hamlib model number checked two ways before writing it: riglist.h and rigs/yaesu/ft891.c at tag 4.7.2 (GitHub), and Debian's hamlib 4.6.2-1 source (sources.debian.org): 1036, "FT-891", Yaesu, stable. Tests: `HamlibTests.The_fixed_Icoms_match_Hamlibs_model_numbers` (now covers all four), and the real `rigctl -l` test on the Linux CI host asserts it.
+- ☑ The fixed list reads IC-705, IC-7300, IC-7300MK2, FT-891 in the engine and the wizard. Tests: `RadioLibraryTests.Lists_start_with_the_fixed_radios_and_boxes_in_order`, `RadioWizardTests` radio list.
+- ☑ An FT-891 saved as an added radio before this change is listed once, cannot be removed as an added radio, and its setup keeps its name (P4). Test: `RadioLibraryTests.An_FT891_added_before_it_was_built_in_is_listed_once_and_its_setup_keeps_it`; checked by removing the filter: the test failed.
+- ☑ Pictures: retaking all showed every picture changed only in the clock area, so only the two whose content changed were kept (radio list, added-radios page).
+- ☐ The FT-891 with the DigiRig Mobile on the tablet: what they report to Linux, and Hamlib tuning (S2c-3 and S3).
+- Not covered: no new box; the DigiRig Mobile was already listed.

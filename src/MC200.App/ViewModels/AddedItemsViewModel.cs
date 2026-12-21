@@ -8,7 +8,7 @@ namespace MC200.App.ViewModels;
 public sealed record AddedRow(string Name, string Detail, string UsedBy, RelayCommand RenameCommand, RelayCommand RemoveCommand);
 
 /// <summary>
-/// The radios and interface boxes the operator added (D34): rename or remove each. The three Icoms and the four listed
+/// The radios and interface boxes the operator added (D34): rename or remove each. The four listed radios and the four listed
 /// boxes are not here, because they cannot be changed. Removing one that saved setups use is asked first; those setups
 /// keep their own copy and keep working. Each change is saved at once. Nothing touches a radio or transmits.
 /// </summary>

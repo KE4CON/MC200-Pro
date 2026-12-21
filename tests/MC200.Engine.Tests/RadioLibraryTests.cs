@@ -29,7 +29,7 @@ public class RadioLibraryTests
     [Fact]
     public void Lists_start_with_the_fixed_radios_and_boxes_in_order()
     {
-        Assert.Equal(["Icom IC-705", "Icom IC-7300", "Icom IC-7300MK2"], RadioLibrary.Empty.RadioList().Select(r => r.DisplayName));
+        Assert.Equal(["Icom IC-705", "Icom IC-7300", "Icom IC-7300MK2", "Yaesu FT-891"], RadioLibrary.Empty.RadioList().Select(r => r.DisplayName));
         Assert.Equal(["SignaLink USB", "DigiRig Mobile", "DigiRig Zero", "Radio's own USB"],
             RadioLibrary.Empty.InterfaceList().Select(b => b.DisplayName));
     }
@@ -43,8 +43,21 @@ public class RadioLibraryTests
         library = Saved(library, Setup("Field 2", new RadioChoice(RadioSource.Typed, "ACME", "field 100")));
 
         Assert.Equal([Ft991, Typed], library.AddedRadios);
-        Assert.Equal(["Icom IC-705", "Icom IC-7300", "Icom IC-7300MK2", "Yaesu FT-991", "Acme Field 100"],
+        Assert.Equal(["Icom IC-705", "Icom IC-7300", "Icom IC-7300MK2", "Yaesu FT-891", "Yaesu FT-991", "Acme Field 100"],
             library.RadioList().Select(r => r.DisplayName));
+    }
+
+    [Fact]
+    public void An_FT891_added_before_it_was_built_in_is_listed_once_and_its_setup_keeps_it()
+    {
+        // A save from before the FT-891 joined the fixed list (2026-12-20) may hold it as an added radio (P4).
+        var added = new RadioChoice(RadioSource.Hamlib, "Yaesu", "FT-891", RadioCatalog.HamlibFt891) { Label = "Truck radio" };
+        var old = RadioLibrary.Empty with { AddedRadios = [added, Ft991], Setups = [Setup("Truck", added)] };
+
+        Assert.Equal([Ft991], old.AddedRadios);
+        Assert.Single(old.RadioList(), r => r.HamlibModel == RadioCatalog.HamlibFt891);
+        Assert.Equal("Truck radio", old.Setups[0].Radio.DisplayName);
+        Assert.Equal(LibraryOutcome.Fixed, old.RemoveAddedRadio(added).Outcome);
     }
 
     [Fact]
