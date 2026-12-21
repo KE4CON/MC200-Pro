@@ -309,7 +309,7 @@ public sealed class RadioWizardTests : IDisposable
 
         // Replace: it moves to Radio A, and is never in both places.
         s.Rows.Single(r => r.Name == "VHF packet").PutInACommand.Execute(null);
-        await s.ReplaceCommand.RunAsync(None);
+        await s.ConfirmCommand.RunAsync(None);
         Assert.Equal("VHF packet", s.InA);
         Assert.Equal("Empty", s.InB);
         Assert.Equal("\"VHF packet\" is now in Radio A.", s.Notice);
@@ -330,6 +330,225 @@ public sealed class RadioWizardTests : IDisposable
 
         await s.BackCommand.RunAsync(None);
         Assert.IsType<RadioStatusViewModel>(shell.Screen);
+    }
+
+    private static async Task<SwitchSetupViewModel> SwitchAsync(ShellViewModel shell)
+    {
+        await shell.ShowSwitchSetupAsync(None);
+        return Assert.IsType<SwitchSetupViewModel>(shell.Screen);
+    }
+
+    /// <summary>Saves "VHF packet": the Kenwood TM-D710(G) from Hamlib's list and a RigBlaster under Other, in Radio B.</summary>
+    private static async Task SaveKenwoodAsync(RadioWizardViewModel w)
+    {
+        Pick(w, w.SlotChoices, "Radio B");
+        Next(w, RadioWizardStep.Radio);
+        Pick(w, w.RadioChoices, RadioWizardViewModel.SearchHamlib);
+        await w.PendingRead!;
+        w.SearchText = "d710";
+        w.ChooseCommand.Execute(w.SearchResults[0]);
+        Next(w, RadioWizardStep.Interface);
+        Pick(w, w.InterfaceChoices, "Other");
+        w.OtherBoxName = "RigBlaster Advantage";
+        Pick(w, w.KeyingChoices, RadioCatalog.KeyingName(KeyingMethod.RadioControlCable));
+        Next(w, RadioWizardStep.Program);
+        Next(w, RadioWizardStep.Speed);
+        Next(w, RadioWizardStep.FrequencyControl);
+        Pick(w, w.TuningChoices, "The tablet sets the radio (Hamlib)");
+        Next(w, RadioWizardStep.Notes);
+        w.Cable = "Kenwood data cable";
+        Next(w, RadioWizardStep.Name);
+        w.SetupName = "VHF packet";
+        Next(w, RadioWizardStep.Review);
+        await w.SaveCommand.RunAsync(None);
+    }
+
+    [Fact]
+    public async Task Change_opens_the_wizard_with_every_answer_filled_in_and_saves_the_same_setup()
+    {
+        var shell = await OpenAsync();
+        await SaveIc7300Async(await WizardAsync(shell), "HF Winlink");
+        await SaveKenwoodAsync(await WizardAsync(shell));
+        var before = await SavedAsync();
+        var id = before.Setups.Single(x => x.Name == "VHF packet").Id;
+
+        var s = await SwitchAsync(shell);
+        await s.Rows.Single(r => r.Name == "VHF packet").ChangeCommand.RunAsync(None);
+        var w = Assert.IsType<RadioWizardViewModel>(shell.Screen);
+        Assert.True(w.IsChanging);
+        Assert.Equal("Change setup", shell.ScreenName);
+        Assert.False(shell.CanGoHome);
+        Assert.Equal(RadioSlot.B, w.ChosenSlot);
+        Assert.Equal(2034, w.ChosenRadio!.HamlibModel);
+        Assert.Equal("RigBlaster Advantage", w.ChosenInterface!.OtherName);
+        Assert.Equal(KeyingMethod.RadioControlCable, w.ChosenInterface.Keying);
+        Assert.Equal(FrequencyControl.Hamlib, w.Draft.FrequencyControl);
+        Assert.Equal("Kenwood data cable", w.Cable);
+        Assert.Equal("VHF packet", w.SetupName);
+        Assert.Null(w.Warning); // its own place is not "taken"
+
+        // Change the name and the speed only, then save from the review.
+        for (var i = 0; i < 4; i++)
+        {
+            w.NextCommand.Execute(null);
+        }
+
+        Assert.Equal(RadioWizardStep.Speed, w.Step);
+        Pick(w, w.SpeedChoices, "9600 baud");
+        for (var i = 0; i < 3; i++)
+        {
+            w.NextCommand.Execute(null);
+        }
+
+        w.SetupName = "VHF packet fast";
+        Next(w, RadioWizardStep.Review);
+        Assert.Equal("Save changes", w.SaveButtonText);
+        await w.SaveCommand.RunAsync(None);
+
+        Assert.IsType<SwitchSetupViewModel>(shell.Screen);
+        Assert.Equal("Saved the changes to \"VHF packet fast\", now in Radio B. Nothing was transmitted.", shell.Message);
+        var after = await SavedAsync();
+        Assert.Equal(2, after.Setups.Count);
+        var changed = after.Find(id)!;
+        Assert.Equal("VHF packet fast", changed.Name);
+        Assert.Equal(PacketSpeed.Baud9600, changed.Speed);
+        Assert.Equal("Kenwood data cable", changed.Notes.Cable);
+        Assert.Equal(id, after.SlotB);
+        Assert.Single(after.AddedRadios);
+        Assert.Single(after.AddedInterfaces);
+    }
+
+    [Fact]
+    public async Task Cancel_while_changing_goes_back_to_Switch_setup_and_changes_nothing()
+    {
+        var shell = await OpenAsync();
+        await SaveIc7300Async(await WizardAsync(shell), "HF Winlink");
+        var s = await SwitchAsync(shell);
+        await s.Rows[0].ChangeCommand.RunAsync(None);
+        var w = Assert.IsType<RadioWizardViewModel>(shell.Screen);
+        w.SetupName = "Something else";
+        await w.CancelCommand.RunAsync(None);
+        Assert.IsType<SwitchSetupViewModel>(shell.Screen);
+        Assert.Equal("HF Winlink", Assert.Single((await SavedAsync()).Setups).Name);
+    }
+
+    [Fact]
+    public async Task A_setup_whose_radio_was_removed_from_the_list_keeps_it_when_changed()
+    {
+        var shell = await OpenAsync();
+        await SaveKenwoodAsync(await WizardAsync(shell));
+        await (await SwitchAsync(shell)).AddedCommand.RunAsync(None);
+        var added = Assert.IsType<AddedItemsViewModel>(shell.Screen);
+        added.Radios[0].RemoveCommand.Execute(null);
+        await added.ConfirmCommand.RunAsync(None);
+        Assert.Empty((await SavedAsync()).AddedRadios);
+
+        var s = await SwitchAsync(shell);
+        await s.Rows[0].ChangeCommand.RunAsync(None);
+        var w = Assert.IsType<RadioWizardViewModel>(shell.Screen);
+        Assert.Equal(2034, w.ChosenRadio!.HamlibModel);
+        Assert.Contains(w.RadioChoices, c => c.Title == "Kenwood TM-D710(G)" && c.IsSelected);
+    }
+
+    [Fact]
+    public async Task Delete_asks_first_and_then_removes_the_setup_and_empties_its_place()
+    {
+        var shell = await OpenAsync();
+        await SaveIc7300Async(await WizardAsync(shell), "HF Winlink");
+        await SaveKenwoodAsync(await WizardAsync(shell));
+        var s = await SwitchAsync(shell);
+
+        s.Rows.Single(r => r.Name == "VHF packet").DeleteCommand.Execute(null);
+        Assert.True(s.IsAsking);
+        Assert.Equal("Delete", s.ConfirmLabel);
+        Assert.Contains("Radio B will be empty", s.Question, StringComparison.Ordinal);
+        Assert.Contains("cannot be undone", s.Question, StringComparison.Ordinal);
+        s.KeepCommand.Execute(null);
+        Assert.Equal(2, (await SavedAsync()).Setups.Count);
+
+        s.Rows.Single(r => r.Name == "VHF packet").DeleteCommand.Execute(null);
+        await s.ConfirmCommand.RunAsync(None);
+        Assert.Equal("\"VHF packet\" was deleted.", s.Notice);
+        Assert.Equal("Empty", s.InB);
+        var saved = await SavedAsync();
+        Assert.Equal("HF Winlink", Assert.Single(saved.Setups).Name);
+        Assert.Null(saved.SlotB);
+        Assert.Single(saved.AddedRadios); // the radio and box stay in the lists
+        Assert.Single(saved.AddedInterfaces);
+    }
+
+    [Fact]
+    public async Task Added_radios_and_boxes_can_be_renamed_everywhere_and_removed_asking_first_when_used()
+    {
+        var shell = await OpenAsync();
+        await (await SwitchAsync(shell)).AddedCommand.RunAsync(None);
+        Assert.True(Assert.IsType<AddedItemsViewModel>(shell.Screen).HasNone);
+
+        await SaveKenwoodAsync(await WizardAsync(shell));
+        await (await SwitchAsync(shell)).AddedCommand.RunAsync(None);
+        var a = Assert.IsType<AddedItemsViewModel>(shell.Screen);
+        Assert.Equal("Added radios and boxes", shell.ScreenName);
+        var radio = Assert.Single(a.Radios);
+        Assert.Equal("Kenwood TM-D710(G)", radio.Name);
+        Assert.Equal("Used by: \"VHF packet\".", radio.UsedBy);
+
+        // Rename the radio: the new name shows in the list and on the setup.
+        radio.RenameCommand.Execute(null);
+        Assert.True(a.IsRenaming);
+        a.NewName = "Mobile D710";
+        await a.SaveNameCommand.RunAsync(None);
+        Assert.Equal("Mobile D710", a.Radios[0].Name);
+        Assert.Equal("Mobile D710", Assert.Single((await SavedAsync()).Setups).Radio.DisplayName);
+
+        // A blank name brings back maker and model.
+        a.Radios[0].RenameCommand.Execute(null);
+        a.NewName = " ";
+        await a.SaveNameCommand.RunAsync(None);
+        Assert.Equal("Kenwood TM-D710(G)", a.Radios[0].Name);
+
+        // A box needs a name: blank is refused and nothing changes.
+        a.Boxes[0].RenameCommand.Execute(null);
+        a.NewName = "";
+        await a.SaveNameCommand.RunAsync(None);
+        Assert.Equal(RadioSetupRules.MissingBoxName, a.Notice);
+        Assert.Equal("RigBlaster Advantage", Assert.Single((await SavedAsync()).AddedInterfaces).OtherName);
+        a.NewName = "RigBlaster";
+        await a.SaveNameCommand.RunAsync(None);
+        Assert.Equal("RigBlaster", Assert.Single((await SavedAsync()).Setups).Interface.OtherName);
+
+        // Removing a box that a setup uses asks first; Keep it changes nothing; Remove keeps the setup working.
+        a.Boxes[0].RemoveCommand.Execute(null);
+        Assert.True(a.IsAsking);
+        Assert.Contains("\"VHF packet\"", a.Question, StringComparison.Ordinal);
+        a.KeepCommand.Execute(null);
+        Assert.Single((await SavedAsync()).AddedInterfaces);
+        a.Boxes[0].RemoveCommand.Execute(null);
+        await a.ConfirmCommand.RunAsync(None);
+        var saved = await SavedAsync();
+        Assert.Empty(saved.AddedInterfaces);
+        Assert.Equal("RigBlaster", Assert.Single(saved.Setups).Interface.OtherName);
+        Assert.False(a.HasBoxes);
+
+        await a.BackCommand.RunAsync(None);
+        Assert.IsType<SwitchSetupViewModel>(shell.Screen);
+    }
+
+    [Fact]
+    public async Task An_added_radio_no_setup_uses_is_removed_without_asking()
+    {
+        var shell = await OpenAsync();
+        await SaveKenwoodAsync(await WizardAsync(shell));
+        var s = await SwitchAsync(shell);
+        s.Rows[0].DeleteCommand.Execute(null);
+        await s.ConfirmCommand.RunAsync(None);
+        await s.AddedCommand.RunAsync(None);
+        var a = Assert.IsType<AddedItemsViewModel>(shell.Screen);
+        Assert.Equal(AddedItemsViewModel.NotUsed, a.Radios[0].UsedBy);
+        a.Radios[0].RemoveCommand.Execute(null);
+        Assert.False(a.IsAsking);
+        await a.LastChange;
+        Assert.Empty((await SavedAsync()).AddedRadios);
+        Assert.False(a.HasRadios);
     }
 
     private sealed class NoLinks : ILinkOpener

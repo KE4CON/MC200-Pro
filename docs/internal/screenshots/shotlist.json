@@ -184,6 +184,30 @@
    "shows": "Switch setup asking before putting VHF packet in Radio A, which has HF Winlink: Replace or Keep it.",
    "kind": "AUTO",
    "source": "33-switch-ask.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/2010-34-switch-delete-ask.png",
+   "used_by": "2010-radio-setups.json",
+   "shows": "Switch setup asking before deleting VHF packet: Delete or Keep it.",
+   "kind": "AUTO",
+   "source": "34-switch-delete-ask.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/2010-35-change-review.png",
+   "used_by": "2010-radio-setups.json",
+   "shows": "Changing VHF packet: the last wizard step with the saved answers and Save changes.",
+   "kind": "AUTO",
+   "source": "35-change-review.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/2010-37-added-remove-ask.png",
+   "used_by": "2010-radio-setups.json",
+   "shows": "Radios and boxes you added, asking before removing the Kenwood TM-D710(G) that VHF packet uses.",
+   "kind": "AUTO",
+   "source": "37-added-remove-ask.png"
   }
  ]
 }
