@@ -1,5 +1,16 @@
 # MC-200 Pro change log
 
+## 2026-12-20 — S2b part 3: change or delete a setup; rename or remove added radios and boxes (PR #59)
+
+- On the **Switch setup** page each saved setup now also has **Change** and **Delete**, set apart on the right.
+- **Change** opens the Radio Setup Wizard with every saved answer filled in; the bottom bar says "Change setup" and the last button says **Save changes**. The setup keeps its place unless you choose another; Cancel changes nothing. A radio or box that was removed from the lists is still offered for a setup that uses it, so changing one answer never loses another.
+- **Delete** always asks first, says when Radio A or Radio B will be left empty, and says it cannot be undone. The radio and box it used stay in the lists.
+- A new page, **Radios and boxes you added** (button at the bottom of Switch setup), lists the radios found in Hamlib's list or typed in, and the boxes added under Other, with which setups use each (decision D34). **Rename** changes the name in the list and in every setup that uses it; a blank radio name goes back to its make and model; a box must have a name. **Remove** asks first when a setup uses it, naming the setups; those setups keep it and keep working. The three Icoms and the four listed boxes are not shown and cannot be removed.
+- Each change reads the saved setups again first and is saved at once; nothing is changed while the saved setups cannot be read.
+- Manual chapter "Radio Setups": two new sections and three new pictures. Purchases: Jim is ordering the ProtoArc XK01 Bluetooth keyboard.
+- Nothing in this version connects to a radio or transmits.
+- 6 new tests (app tests 37 → 43).
+
 ## 2026-12-20 — S2b part 2: the Radio Setup Wizard and Switch setup (PR #58)
 
 - **Radio Setup Wizard** on the Radios page (decision D34). It asks nine questions, one per screen, with Back, Cancel and Help in the same places as the deployment set-up: the place (Radio A or Radio B, with the free one chosen for you), the radio, the interface box, the program (Pat with Dire Wolf), the speed (1200 or 9600 baud), who sets the frequency, notes, a name, then a review. Save setup keeps it on the unit at once and shows it on its Radio A or Radio B card.

@@ -65,7 +65,9 @@ public sealed class ShellViewModel : ViewModelBase
         HomeViewModel => "Home",
         StartViewModel => "Deployment",
         RadioStatusViewModel => "Radios",
+        RadioWizardViewModel { IsChanging: true } => "Change setup",
         RadioWizardViewModel => "Radio Setup Wizard",
+        AddedItemsViewModel => "Added radios and boxes",
         SwitchSetupViewModel => "Switch setup",
         HelpViewModel => "Help",
         SetupViewModel => "Set up",
@@ -176,6 +178,39 @@ public sealed class ShellViewModel : ViewModelBase
         }
 
         Screen = new RadioWizardViewModel(this, load.Library, Rigs);
+    }
+
+    /// <summary>The wizard with a saved setup's answers filled in, to change it (from Switch setup).</summary>
+    internal async Task ShowChangeSetupAsync(Guid id, CancellationToken cancellationToken)
+    {
+        var load = await Radios.LoadAsync(cancellationToken).ConfigureAwait(true);
+        if (load.Outcome == LoadOutcome.Unreadable)
+        {
+            Tell(load.Problem ?? "The saved radio setups could not be read.");
+            return;
+        }
+
+        if (load.Library.Find(id) is not { } setup)
+        {
+            Tell("That setup is no longer saved on this unit.");
+            Screen = new SwitchSetupViewModel(this, load.Library);
+            return;
+        }
+
+        Screen = new RadioWizardViewModel(this, load.Library, Rigs, setup);
+    }
+
+    /// <summary>The radios and boxes the operator added, to rename or remove them (D34).</summary>
+    internal async Task ShowAddedItemsAsync(CancellationToken cancellationToken)
+    {
+        var load = await Radios.LoadAsync(cancellationToken).ConfigureAwait(true);
+        if (load.Outcome == LoadOutcome.Unreadable)
+        {
+            Tell(load.Problem ?? "The saved radio setups could not be read.");
+            return;
+        }
+
+        Screen = new AddedItemsViewModel(this, load.Library);
     }
 
     /// <summary>Switch setup: which saved setup is in Radio A and Radio B.</summary>

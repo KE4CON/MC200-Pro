@@ -1,0 +1,85 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MC200.App.ViewModels"
+             x:Class="MC200.App.Views.AddedItemsView"
+             x:DataType="vm:AddedItemsViewModel">
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <StackPanel Grid.Row="0">
+      <TextBlock Classes="title" Text="Radios and boxes you added"/>
+      <TextBlock Classes="muted" TextWrapping="Wrap"
+                 Text="Rename or remove what you added in the wizard. The three Icoms and the four listed boxes always stay. A change is saved at once."/>
+    </StackPanel>
+
+    <StackPanel Grid.Row="1" Spacing="8" Margin="0,12,0,0">
+      <!-- Asked before removing an entry that saved setups use. -->
+      <Border Classes="warning" IsVisible="{Binding IsAsking}">
+        <Grid ColumnDefinitions="*,16,Auto,16,Auto">
+          <TextBlock Text="{Binding Question}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+          <Button Grid.Column="2" Classes="primary" Content="{Binding ConfirmLabel}" MinWidth="180" Command="{Binding ConfirmCommand}"/>
+          <Button Grid.Column="4" Classes="quiet" Content="Keep it" MinWidth="180" Command="{Binding KeepCommand}"/>
+        </Grid>
+      </Border>
+      <!-- Renaming: the new name, then Save name or Cancel. -->
+      <Border Classes="panel" IsVisible="{Binding IsRenaming}">
+        <StackPanel Spacing="8">
+          <TextBlock Text="{Binding RenameTitle}" TextWrapping="Wrap"/>
+          <Grid ColumnDefinitions="*,16,Auto,16,Auto">
+            <TextBox Text="{Binding NewName}" PlaceholderText="New name"/>
+            <Button Grid.Column="2" Classes="primary" Content="Save name" MinWidth="180" Command="{Binding SaveNameCommand}"/>
+            <Button Grid.Column="4" Classes="quiet" Content="Cancel" MinWidth="140" Command="{Binding CancelRenameCommand}"/>
+          </Grid>
+        </StackPanel>
+      </Border>
+      <Border Classes="panel" IsVisible="{Binding HasNotice}">
+        <TextBlock Text="{Binding Notice}" TextWrapping="Wrap"/>
+      </Border>
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="2" Margin="0,12,0,0">
+      <StackPanel Spacing="8">
+        <TextBlock IsVisible="{Binding HasNone}" Classes="muted" TextWrapping="Wrap"
+                   Text="Nothing added yet. Radios found in Hamlib's list or typed in, and boxes added under Other, appear here."/>
+        <TextBlock IsVisible="{Binding HasRadios}" Text="Radios" FontWeight="Bold"/>
+        <ItemsControl ItemsSource="{Binding Radios}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:AddedRow">
+              <Border Classes="panel" Margin="0,0,0,8" Padding="16,8">
+                <Grid ColumnDefinitions="*,12,Auto,12,Auto">
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="24"/>
+                    <TextBlock Text="{Binding Detail}" FontSize="18"/>
+                    <TextBlock Classes="muted" Text="{Binding UsedBy}" FontSize="18" TextWrapping="Wrap"/>
+                  </StackPanel>
+                  <Button Grid.Column="2" Classes="quiet" Content="Rename" MinWidth="160" Command="{Binding RenameCommand}"/>
+                  <Button Grid.Column="4" Classes="quiet" Content="Remove" MinWidth="160" Command="{Binding RemoveCommand}"/>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock IsVisible="{Binding HasBoxes}" Text="Interface boxes" FontWeight="Bold"/>
+        <ItemsControl ItemsSource="{Binding Boxes}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:AddedRow">
+              <Border Classes="panel" Margin="0,0,0,8" Padding="16,8">
+                <Grid ColumnDefinitions="*,12,Auto,12,Auto">
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="24"/>
+                    <TextBlock Text="{Binding Detail}" FontSize="18"/>
+                    <TextBlock Classes="muted" Text="{Binding UsedBy}" FontSize="18" TextWrapping="Wrap"/>
+                  </StackPanel>
+                  <Button Grid.Column="2" Classes="quiet" Content="Rename" MinWidth="160" Command="{Binding RenameCommand}"/>
+                  <Button Grid.Column="4" Classes="quiet" Content="Remove" MinWidth="160" Command="{Binding RemoveCommand}"/>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+
+    <Grid Grid.Row="3" ColumnDefinitions="Auto,*" Margin="0,16,0,0">
+      <Button Grid.Column="0" Classes="quiet" Content="Back" Command="{Binding BackCommand}"/>
+    </Grid>
+  </Grid>
+</UserControl>

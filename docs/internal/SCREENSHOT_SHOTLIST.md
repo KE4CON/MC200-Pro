@@ -29,3 +29,6 @@ The owner's LIVE and PHOTO pictures come first; AUTO pictures are retaken by `ca
 | AUTO | user-manual | images/2010-31-wizard-review.png | Wizard step 9: every answer listed, with Save setup. | 2010-radio-setups.json |
 | AUTO | user-manual | images/2010-32-radios-saved.png | Radios page after saving: Radio B shows VHF packet, and the Saved message. | 2010-radio-setups.json |
 | AUTO | user-manual | images/2010-33-switch-ask.png | Switch setup asking before putting VHF packet in Radio A, which has HF Winlink: Replace or Keep it. | 2010-radio-setups.json |
+| AUTO | user-manual | images/2010-34-switch-delete-ask.png | Switch setup asking before deleting VHF packet: Delete or Keep it. | 2010-radio-setups.json |
+| AUTO | user-manual | images/2010-35-change-review.png | Changing VHF packet: the last wizard step with the saved answers and Save changes. | 2010-radio-setups.json |
+| AUTO | user-manual | images/2010-37-added-remove-ask.png | Radios and boxes you added, asking before removing the Kenwood TM-D710(G) that VHF packet uses. | 2010-radio-setups.json |

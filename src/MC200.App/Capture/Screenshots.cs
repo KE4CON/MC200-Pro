@@ -174,6 +174,30 @@ internal static class Screenshots
             await ShotAsync(window, outFolder, "33-switch-ask", log).ConfigureAwait(true);
             sw.KeepCommand.Execute(null);
 
+            // Delete always asks first.
+            sw.Rows.Single(r => r.Name == "VHF packet").DeleteCommand.Execute(null);
+            await ShotAsync(window, outFolder, "34-switch-delete-ask", log).ConfigureAwait(true);
+            sw.KeepCommand.Execute(null);
+
+            // Change opens the wizard with the answers filled in; look at the review, then Cancel.
+            await sw.Rows.Single(r => r.Name == "VHF packet").ChangeCommand.RunAsync(none).ConfigureAwait(true);
+            var change = (RadioWizardViewModel)restarted.Screen;
+            for (var i = 0; i < 8; i++)
+            {
+                change.NextCommand.Execute(null);
+            }
+
+            await ShotAsync(window, outFolder, "35-change-review", log).ConfigureAwait(true);
+            await change.CancelCommand.RunAsync(none).ConfigureAwait(true);
+
+            // The radios and boxes added by the operator: rename or remove; removing one in use asks first.
+            await ((SwitchSetupViewModel)restarted.Screen).AddedCommand.RunAsync(none).ConfigureAwait(true);
+            var added = (AddedItemsViewModel)restarted.Screen;
+            await ShotAsync(window, outFolder, "36-added-items", log).ConfigureAwait(true);
+            added.Radios[0].RemoveCommand.Execute(null);
+            await ShotAsync(window, outFolder, "37-added-remove-ask", log).ConfigureAwait(true);
+            added.KeepCommand.Execute(null);
+
             await restarted.GoHomeCommand.RunAsync(none).ConfigureAwait(true);
             await ((HomeViewModel)restarted.Screen).DeploymentCommand.RunAsync(none).ConfigureAwait(true);
             await ShotAsync(window, outFolder, "13-start-resume", log).ConfigureAwait(true);

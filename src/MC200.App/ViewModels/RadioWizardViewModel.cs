@@ -74,7 +74,8 @@ public sealed class RadioWizardViewModel : ViewModelBase
     private readonly ShellViewModel _shell;
     private readonly RadioLibrary _library;
     private readonly IHamlibRigSource _rigSource;
-    private readonly Guid _id = Guid.NewGuid();
+    private readonly Guid _id;
+    private readonly RadioSetup? _editing;
     private RadioWizardStep _step;
     private bool _showHelp;
     private bool _triedNext;
@@ -95,7 +96,8 @@ public sealed class RadioWizardViewModel : ViewModelBase
     private string? _hamlibProblem;
     private bool _isReadingHamlib;
 
-    public RadioWizardViewModel(ShellViewModel shell, RadioLibrary library, IHamlibRigSource rigSource)
+    /// <summary>Opens the wizard for a new setup, or, with <paramref name="editing"/>, with a saved setup's answers filled in.</summary>
+    public RadioWizardViewModel(ShellViewModel shell, RadioLibrary library, IHamlibRigSource rigSource, RadioSetup? editing = null)
     {
         ArgumentNullException.ThrowIfNull(shell);
         ArgumentNullException.ThrowIfNull(library);
@@ -103,6 +105,8 @@ public sealed class RadioWizardViewModel : ViewModelBase
         _shell = shell;
         _library = library;
         _rigSource = rigSource;
+        _editing = editing;
+        _id = editing?.Id ?? Guid.NewGuid();
 
         SlotChoices = [SlotChoice(RadioSlot.A, "Radio A", "HF"), SlotChoice(RadioSlot.B, "Radio B", "VHF/UHF")];
         // Offer the free place (S2 plan): Radio A if it is empty, else Radio B if that is empty, else Radio A.
@@ -145,12 +149,22 @@ public sealed class RadioWizardViewModel : ViewModelBase
         SearchResults = [];
 
         BackCommand = new RelayCommand(Back);
-        CancelCommand = new AsyncCommand(_shell.ShowRadiosAsync, null, p => Problem = p);
+        // Cancel goes back where the wizard was opened from: the Radios page, or Switch setup when changing a setup.
+        CancelCommand = new AsyncCommand(editing is null ? _shell.ShowRadiosAsync : _shell.ShowSwitchSetupAsync, null, p => Problem = p);
         NextCommand = new RelayCommand(Next);
         HelpCommand = new RelayCommand(() => ShowHelp = !ShowHelp);
         ChooseCommand = new RelayCommand(p => Choose(p as WizardChoice));
         SaveCommand = new AsyncCommand(SaveAsync, () => Step == RadioWizardStep.Review, p => Problem = p);
+        if (editing is not null)
+        {
+            FillIn(editing);
+        }
     }
+
+    /// <summary>True when changing a saved setup rather than making a new one.</summary>
+    public bool IsChanging => _editing is not null;
+
+    public string SaveButtonText => IsChanging ? "Save changes" : "Save setup";
 
     public ObservableCollection<WizardChoice> SlotChoices { get; }
 
@@ -244,7 +258,7 @@ public sealed class RadioWizardViewModel : ViewModelBase
         RadioWizardStep.FrequencyControl => "Who sets the radio's frequency?",
         RadioWizardStep.Notes => "Notes for the next operator (optional)",
         RadioWizardStep.Name => "Name this setup",
-        _ => "Check everything, then save",
+        _ => IsChanging ? "Check everything, then save the changes" : "Check everything, then save",
     };
 
     public string HelpText => Step switch
@@ -527,6 +541,57 @@ public sealed class RadioWizardViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    /// Fills in a saved setup's answers. A radio or box that is no longer in the lists (removed after the setup was saved)
+    /// is offered again just for this setup, so changing one answer never loses another (P4).
+    /// </summary>
+    private void FillIn(RadioSetup setup)
+    {
+        if (_library.SlotOf(setup.Id) is { } slot)
+        {
+            foreach (var c in SlotChoices)
+            {
+                c.IsSelected = (RadioSlot)c.Value == slot;
+            }
+        }
+
+        var radio = RadioChoices.FirstOrDefault(c => c.Value is RadioChoice r && r.IsSameRadioAs(setup.Radio));
+        if (radio is null)
+        {
+            radio = new WizardChoice(setup.Radio.DisplayName, "", setup.Radio);
+            RadioChoices.Insert(RadioChoices.Count - 2, radio);
+        }
+
+        radio.IsSelected = true;
+        var box = InterfaceChoices.FirstOrDefault(c => c.Value is InterfaceChoice b && !(b.Kind == InterfaceKind.Other && b.OtherName is null) && b.IsSameBoxAs(setup.Interface));
+        if (box is null)
+        {
+            box = new WizardChoice(setup.Interface.DisplayName, BoxDetail(setup.Interface), setup.Interface);
+            InterfaceChoices.Insert(InterfaceChoices.Count - 1, box);
+        }
+
+        box.IsSelected = true;
+        SelectValue(ProgramChoices, setup.Program);
+        SelectValue(SpeedChoices, setup.Speed);
+        RadioChanged();
+        SelectValue(TuningChoices, setup.FrequencyControl);
+        _signaLinkTx = setup.Notes.SignaLinkTx ?? "";
+        _signaLinkRx = setup.Notes.SignaLinkRx ?? "";
+        _signaLinkDelay = setup.Notes.SignaLinkDelay ?? "";
+        _cable = setup.Notes.Cable ?? "";
+        _dataPort = setup.Notes.DataPort ?? "";
+        _otherNote = setup.Notes.Other ?? "";
+        _setupName = setup.Name;
+    }
+
+    private static void SelectValue(IEnumerable<WizardChoice> choices, object value)
+    {
+        foreach (var c in choices)
+        {
+            c.IsSelected = c.IsAvailable && Equals(c.Value, value);
+        }
+    }
+
     internal static string SlotName(RadioSlot slot) => slot == RadioSlot.A ? "Radio A" : "Radio B";
 
     private static WizardChoice SlotChoice(RadioSlot slot, string title, string band) =>
@@ -695,8 +760,16 @@ public sealed class RadioWizardViewModel : ViewModelBase
         }
 
         var name = placed.Library.Find(_id)?.Name ?? SetupName;
-        await _shell.ShowRadiosAsync(cancellationToken).ConfigureAwait(true);
-        _shell.Tell($"Saved \"{name}\" in {SlotName(slot)}. Nothing was transmitted.");
+        if (IsChanging)
+        {
+            await _shell.ShowSwitchSetupAsync(cancellationToken).ConfigureAwait(true);
+            _shell.Tell($"Saved the changes to \"{name}\", now in {SlotName(slot)}. Nothing was transmitted.");
+        }
+        else
+        {
+            await _shell.ShowRadiosAsync(cancellationToken).ConfigureAwait(true);
+            _shell.Tell($"Saved \"{name}\" in {SlotName(slot)}. Nothing was transmitted.");
+        }
     }
 
     private void RaiseChecks()

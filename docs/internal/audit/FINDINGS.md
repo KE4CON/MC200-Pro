@@ -398,3 +398,18 @@ First C# source (D05): solution MC200.slnx, engine src/MC200.Engine, tests tests
 - ☐ The wizard on the Pi touchscreen with a gloved finger and the on-screen keyboard; the search against the unit's own `rigctl -l`.
 - ☐ Pictures made on macOS, not by `capture.py` on Linux.
 - Not covered: changing, renaming and deleting setups; renaming and removing remembered radios and boxes (S2b part 3); device detection (S2c).
+
+## 2026-12-20 | S2b part 3: change or delete a setup; rename or remove added radios and boxes, PR #59 (Claude, MacBook Pro, macOS, .NET SDK 10.0.301)
+
+- ☑ Change opens the wizard with every saved answer (place, Hamlib radio, Other box with keying, tuning, notes, name), keeps the same setup id, saves only what changed, and returns to Switch setup; no "place taken" warning for the setup's own place. Test: `RadioWizardTests.Change_opens_the_wizard_with_every_answer_filled_in_and_saves_the_same_setup`.
+- ☑ Cancel while changing goes back to Switch setup and saves nothing. Test: `RadioWizardTests.Cancel_while_changing_goes_back_to_Switch_setup_and_changes_nothing`.
+- ☑ A setup whose radio was removed from the list still shows and keeps that radio when changed (P4). Test: `RadioWizardTests.A_setup_whose_radio_was_removed_from_the_list_keeps_it_when_changed`.
+- ☑ Delete always asks, names the place that will be empty, Keep it changes nothing; the radio and box stay in the lists. Test: `RadioWizardTests.Delete_asks_first_and_then_removes_the_setup_and_empties_its_place`. Checked the test by making Delete skip its question: this test and `An_added_radio_no_setup_uses_is_removed_without_asking` failed; restored.
+- ☑ Added radios and boxes (D34): rename shows everywhere, blank radio name restores make and model, blank box name refused with the engine's message; removing one in use asks and names the setups, which keep their copy. Test: `RadioWizardTests.Added_radios_and_boxes_can_be_renamed_everywhere_and_removed_asking_first_when_used`.
+- ☑ Removing an added radio no setup uses does not ask. Test: `RadioWizardTests.An_added_radio_no_setup_uses_is_removed_without_asking`.
+- ☑ Each change reloads the store first and refuses while it is unreadable (P4); a failed save shows on the screen instead of stopping the program (P6).
+- ☑ Found while building: a quick rebuild reported no warnings while a full rebuild found two analyzer errors (CA1068 cancellation token not last; CA1822 test helper could be static). Fixed; the warnings check now uses `--no-incremental`.
+- ☑ Pictures looked at for the 10-inch screen: Switch setup with Change and Delete, the delete question, the change review, the remove question. A retaken deployment picture showed a hover highlight from the mouse over the window and was not used.
+- ☐ These screens on the Pi touchscreen with a gloved finger, and typing names with the on-screen keyboard or the ProtoArc XK01.
+- ☐ Pictures made on macOS, not by `capture.py` on Linux.
+- Not covered: there is no hands-on test sheet for S2 yet (the only sheet is S1's pull-the-plug test, which this does not change); device detection (S2c).

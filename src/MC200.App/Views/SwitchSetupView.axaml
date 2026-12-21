@@ -6,7 +6,7 @@
   <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
     <StackPanel Grid.Row="0">
       <TextBlock Classes="title" Text="Switch setup"/>
-      <TextBlock Classes="muted" Text="Tap where each saved setup should go. A change is saved at once. Nothing is transmitted." TextWrapping="Wrap"/>
+      <TextBlock Classes="muted" Text="Put each saved setup in its place, or change or delete it. A change is saved at once. Nothing is transmitted." TextWrapping="Wrap"/>
     </StackPanel>
 
     <!-- What is in each place now, with a way to empty it. -->
@@ -32,11 +32,11 @@
     </Grid>
 
     <StackPanel Grid.Row="2" Spacing="8" Margin="0,12,0,0">
-      <!-- Asked before a place that holds another setup is changed. -->
+      <!-- Asked before a used place is changed or a setup is deleted. -->
       <Border Classes="warning" IsVisible="{Binding IsAsking}">
         <Grid ColumnDefinitions="*,16,Auto,16,Auto">
           <TextBlock Text="{Binding Question}" TextWrapping="Wrap" VerticalAlignment="Center"/>
-          <Button Grid.Column="2" Classes="primary" Content="Replace" MinWidth="180" Command="{Binding ReplaceCommand}"/>
+          <Button Grid.Column="2" Classes="primary" Content="{Binding ConfirmLabel}" MinWidth="180" Command="{Binding ConfirmCommand}"/>
           <Button Grid.Column="4" Classes="quiet" Content="Keep it" MinWidth="180" Command="{Binding KeepCommand}"/>
         </Grid>
       </Border>
@@ -50,14 +50,17 @@
         <ItemsControl.ItemTemplate>
           <DataTemplate x:DataType="vm:SetupRow">
             <Border Classes="panel" Margin="0,0,0,10" Padding="16,10">
-              <Grid ColumnDefinitions="*,16,Auto,16,Auto">
+              <Grid ColumnDefinitions="*,12,Auto,12,Auto,24,Auto,12,Auto">
                 <StackPanel VerticalAlignment="Center">
-                  <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="24"/>
-                  <TextBlock Text="{Binding Detail}" FontSize="18"/>
+                  <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="24" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock Text="{Binding Detail}" FontSize="18" TextTrimming="CharacterEllipsis"/>
                   <TextBlock Classes="muted" Text="{Binding Where}" FontSize="18"/>
                 </StackPanel>
-                <Button Grid.Column="2" Content="Put in Radio A" MinWidth="220" Command="{Binding PutInACommand}"/>
-                <Button Grid.Column="4" Content="Put in Radio B" MinWidth="220" Command="{Binding PutInBCommand}"/>
+                <Button Grid.Column="2" Content="Put in Radio A" MinWidth="190" Command="{Binding PutInACommand}"/>
+                <Button Grid.Column="4" Content="Put in Radio B" MinWidth="190" Command="{Binding PutInBCommand}"/>
+                <!-- Change and Delete set apart from the place buttons, quiet, so they are not tapped by mistake. -->
+                <Button Grid.Column="6" Classes="quiet" Content="Change" MinWidth="140" Command="{Binding ChangeCommand}"/>
+                <Button Grid.Column="8" Classes="quiet" Content="Delete" MinWidth="140" Command="{Binding DeleteCommand}"/>
               </Grid>
             </Border>
           </DataTemplate>
@@ -65,8 +68,9 @@
       </ItemsControl>
     </ScrollViewer>
 
-    <Grid Grid.Row="4" ColumnDefinitions="Auto,*" Margin="0,16,0,0">
+    <Grid Grid.Row="4" ColumnDefinitions="Auto,*,Auto" Margin="0,16,0,0">
       <Button Grid.Column="0" Classes="quiet" Content="Back" Command="{Binding BackCommand}"/>
+      <Button Grid.Column="2" Classes="quiet" Content="Radios and boxes you added" Command="{Binding AddedCommand}"/>
     </Grid>
   </Grid>
 </UserControl>

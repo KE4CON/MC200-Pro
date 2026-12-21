@@ -251,7 +251,7 @@
       <Button Grid.Column="0" Classes="quiet" Content="Back" Command="{Binding BackCommand}"/>
       <Button Grid.Column="2" Classes="quiet" Content="Cancel" Command="{Binding CancelCommand}"/>
       <Button Grid.Column="4" Classes="primary" Content="Next" MinWidth="240" Command="{Binding NextCommand}" IsVisible="{Binding ShowNext}"/>
-      <Button Grid.Column="4" Classes="primary" Content="Save setup" MinWidth="240" Command="{Binding SaveCommand}" IsVisible="{Binding IsReviewStep}"/>
+      <Button Grid.Column="4" Classes="primary" Content="{Binding SaveButtonText}" MinWidth="240" Command="{Binding SaveCommand}" IsVisible="{Binding IsReviewStep}"/>
     </Grid>
   </Grid>
 </UserControl>

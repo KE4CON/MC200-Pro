@@ -146,7 +146,7 @@ The dark red **STOP TRANSMIT** button on each card, and **STOP ALL** at the top,
 
 ![STOP ALL tapped: nothing is transmitting.](images/1010-23-radios-stop-message.png)
 
-Below the cards, **Radio Setup Wizard** saves a new radio setup and **Switch setup** chooses which saved setup is in Radio A and Radio B. Both are explained in the chapter "Radio Setups". The other buttons are gray and say "Coming in a later step."
+Below the cards, **Radio Setup Wizard** saves a new radio setup and **Switch setup** chooses which saved setup is in Radio A and Radio B, and changes or deletes saved setups. Both are explained in the chapter "Radio Setups". The other buttons are gray and say "Coming in a later step."
 
 
 ## Troubleshooting
@@ -166,9 +166,9 @@ Below the cards, **Radio Setup Wizard** saves a new radio setup and **Switch set
 
 # 2. Radio Setups
 
-*Save which radio, interface box and settings you use, with notes for the next operator, and choose which setup is in Radio A and Radio B.*
+*Save which radio, interface box and settings you use, with notes for the next operator, choose which setup is in Radio A and Radio B, and change or delete saved setups.*
 
-> **In a nutshell** — On the Home screen tap **Radios**, then **Radio Setup Wizard**. Answer nine short questions: the place (Radio A or Radio B), the radio, the interface box, the program, the speed, who sets the frequency, notes, and a name. Check everything and tap **Save setup**. The setup is saved on the unit at once and shows on its Radio A or Radio B card. **Switch setup** moves saved setups between Radio A and Radio B. Nothing is transmitted.
+> **In a nutshell** — On the Home screen tap **Radios**, then **Radio Setup Wizard**. Answer nine short questions: the place (Radio A or Radio B), the radio, the interface box, the program, the speed, who sets the frequency, notes, and a name. Check everything and tap **Save setup**. The setup is saved on the unit at once and shows on its Radio A or Radio B card. **Switch setup** moves saved setups between Radio A and Radio B, and there you can also change or delete a setup. Nothing is transmitted.
 
 
 ## What a Radio Setup Is
@@ -263,11 +263,43 @@ Use Switch setup to choose which saved setup is in Radio A and Radio B, for exam
 ![Putting VHF packet in Radio A asks first, because Radio A has HF Winlink.](images/2010-33-switch-ask.png)
 
 
+## Change or Delete a Setup
+
+Each saved setup on the Switch setup page also has **Change** and **Delete**, set apart on the right.
+
+1. On the Radios page, tap **Switch setup**.
+2. To change a setup, tap **Change** on it. The Radio Setup Wizard opens with every answer already filled in, and the bar at the bottom says "Change setup".
+3. Tap **Next** past the answers you keep, and change the ones you want. You can also change the place (Radio A or Radio B) and the name.
+4. On the last step, check everything and tap **Save changes**. You are back on the Switch setup page, and a message says "Saved the changes" with the setup's name and place. **Cancel** goes back without changing anything.
+5. To delete a setup, tap **Delete** on it. An orange-edged question names the setup and, if it is in Radio A or Radio B, says that place will be empty. Tap **Delete** to delete it, or **Keep it** to change nothing.
+
+![Changing a setup: the last step shows the saved answers, and the button says Save changes.](images/2010-35-change-review.png)
+
+![Delete always asks first.](images/2010-34-switch-delete-ask.png)
+
+> **Deleting cannot be undone.** — A deleted setup is gone from the unit. The radio and interface box it used stay in the lists, so you can save a new setup with them.
+
+
+## Rename or Remove a Radio or Box You Added
+
+Radios you found in Hamlib's list or typed in, and boxes you added under Other, can be renamed or removed. The three Icoms and the four listed boxes always stay and are not shown here.
+
+1. On the Switch setup page, tap **Radios and boxes you added** at the bottom right.
+2. Each radio and box shows how it was added and which saved setups use it.
+3. To rename one, tap **Rename**, type the new name, and tap **Save name**. The new name shows in the list and on every setup that uses it. For a radio, leave the name blank to go back to its make and model. A box must have a name.
+4. To remove one, tap **Remove**. If no saved setup uses it, it is removed at once. If a setup uses it, an orange-edged question names the setups first: tap **Remove** or **Keep it**.
+5. Tap **Back** to return to Switch setup.
+
+![Removing a radio that a setup uses asks first and names the setup.](images/2010-37-added-remove-ask.png)
+
+> **Setups keep working.** — Removing a radio or box only takes it out of the list offered for new setups. A setup that already uses it keeps it, and if you change that setup later the wizard still offers it.
+
+
 ## What This Version Does Not Do Yet
 
 - It does not connect to a radio or check that the cable is plugged in: every card says "Detected: Not checked yet" and "Tested: Not yet".
 - "The tablet sets the radio (Hamlib)" can be chosen and saved, but it is not yet tried on this tablet. Until a later version tries it, set the frequency on the radio. The IC-7300MK2 also needs Hamlib 4.7 or newer for the tablet to set it.
-- A saved setup cannot yet be changed, renamed or deleted, and a remembered radio or box cannot yet be renamed or removed. This comes in the next version.
+- It does not look for the radio and interface box on the USB ports. That comes in the next version, on the tablet itself.
 
 
 ## Troubleshooting
@@ -282,4 +314,6 @@ Use Switch setup to choose which saved setup is in Radio A and Radio B, for exam
 | "Choose how the interface box keys the transmitter." | You chose Other for the box. Tap one of the three ways it keys the transmitter. |
 | "Give the setup a name…" | Type a short name on the name question, then tap **Next**. |
 | **Switch setup** is gray. | No setup has been saved yet. Save one with the Radio Setup Wizard first. |
+| "Nothing changed: the saved setups changed since this screen opened." | Something else changed the saved setups in the meantime. The page now shows them as they are. Look again and tap once more. |
+| "Type the name of the interface box." when renaming a box | A box cannot be left without a name. Type one, then tap **Save name**. |
 | **Radio Setup Wizard** and **Switch setup** are gray and say the saved setups cannot be read. | The saved radio setups and their backup copy were damaged. Nothing new is saved over them. Tell the person who looks after the unit; the message on the Radios page names the folder. |
