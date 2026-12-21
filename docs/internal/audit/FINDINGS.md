@@ -413,3 +413,9 @@ First C# source (D05): solution MC200.slnx, engine src/MC200.Engine, tests tests
 - ☐ These screens on the Pi touchscreen with a gloved finger, and typing names with the on-screen keyboard or the ProtoArc XK01.
 - ☐ Pictures made on macOS, not by `capture.py` on Linux.
 - Not covered: there is no hands-on test sheet for S2 yet (the only sheet is S1's pull-the-plug test, which this does not change); device detection (S2c).
+
+## 2026-12-20 | S2c plan answers (D35), PR #60 (Claude, MacBook Pro, macOS)
+
+- ◐ Look-alike sound cards (community, web search 2026-12-20): a Linux kernel log posted on the kernel mailing list shows an IC-7300's sound card as "USB Audio CODEC", made by "Burr-Brown from TI" (idVendor 08bb, idProduct 29b3); another ham's notes give 08bb:2901 for the same radio, and its serial port as a Silicon Labs CP210x (10c4:ea60). So the IDs differ between reports and are not to be hard-coded. No source found confirms the SignaLink USB's chip (said to be a TI PCM2904). Both are to be read from Jim's own gear on the Pi (S2c-3) before anything relies on them.
+- ☐ Socket order of the Pi 5 and its hub stays the same across restarts and re-plugging (needed for the Radio A and Radio B sockets).
+- Not covered: nothing built yet; no gear connected.
