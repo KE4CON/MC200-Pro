@@ -1,5 +1,14 @@
 # MC-200 Pro change log
 
+## 2026-12-20 — S2c part 1: the box finder (PR #61)
+
+- The program can now list the USB sound cards and serial ports plugged into the tablet, and which socket each is in, by reading Linux's own device list. It only reads: it never opens a sound card or a port, so nothing can reach a radio.
+- For each radio place it works out what the card's Detected line will say: a sound card is in the marked socket (with the box's own name for itself), nothing is there but a sound card is in another socket (move it), or not found (with plain things to check, such as "Is the radio switched on?"). A box inside the tablet (DigiRig Zero) is left to its own test.
+- The tablet learns once which ports are the sockets marked Radio A and Radio B, by watching what appears when one box is plugged in. One socket can never be both. These are saved with the radio setups; older saves still open.
+- Look-alike boxes are not named from codes found on the web: the card shows what the box says about itself until Jim's own boxes are read on the tablet.
+- Nothing shows on the screens yet; that is the next part. On the Mac and Windows it says it is not the tablet.
+- 18 new tests (engine tests 108 → 126).
+
 ## 2026-12-20 — Plan for finding the radio boxes answered (PR #60)
 
 - Recorded Jim's answers to the S2c plan (decision D35). The next part makes each radio card's "Detected" line real: on the tablet, the Command Center will say in words whether the interface box of the saved setup is plugged in, and what to check if it is not. It only looks; it never transmits or sends a command to a radio.

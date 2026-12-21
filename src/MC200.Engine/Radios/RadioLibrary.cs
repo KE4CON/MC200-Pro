@@ -59,6 +59,36 @@ public sealed record RadioLibrary
     /// <summary>Interface boxes added under Other, in the order they were added.</summary>
     public IReadOnlyList<InterfaceChoice> AddedInterfaces { get; init; } = [];
 
+    /// <summary>
+    /// The ports Linux gives the socket marked Radio A on this tablet's case (D35), learned once by plugging a box into
+    /// it. Empty until taught. A socket can have more than one port name (USB 2 and USB 3 boxes show on different buses).
+    /// </summary>
+    public IReadOnlyList<string> SocketA { get; init; } = [];
+
+    /// <summary>The ports of the socket marked Radio B; see <see cref="SocketA"/>.</summary>
+    public IReadOnlyList<string> SocketB { get; init; } = [];
+
+    public IReadOnlyList<string> SocketPorts(RadioSlot slot) => slot == RadioSlot.A ? SocketA : SocketB;
+
+    /// <summary>
+    /// Keeps the ports learned for a marked socket. Refused (NotValid, nothing changed) when a port is already the other
+    /// socket's, because one socket can never be both Radio A and Radio B.
+    /// </summary>
+    public LibraryChange SetSocketPorts(RadioSlot slot, IReadOnlyList<string> ports)
+    {
+        ArgumentNullException.ThrowIfNull(ports);
+        var other = SocketPorts(slot == RadioSlot.A ? RadioSlot.B : RadioSlot.A);
+        if (ports.Any(p => other.Contains(p, StringComparer.Ordinal)))
+        {
+            return LibraryChange.Refused(LibraryOutcome.NotValid, this, check: new CheckResult([SocketUsedByOther], []));
+        }
+
+        var kept = ports.Where(p => !string.IsNullOrWhiteSpace(p)).Distinct(StringComparer.Ordinal).ToList();
+        return LibraryChange.Done(slot == RadioSlot.A ? this with { SocketA = kept } : this with { SocketB = kept });
+    }
+
+    public const string SocketUsedByOther = "That socket is already set up as the other radio's socket. Plug the box into the socket marked for this radio.";
+
     /// <summary>The wizard's radio list: the fixed Icoms, then the radios added (each shown "(added by you)").</summary>
     public IReadOnlyList<RadioChoice> RadioList() => [.. RadioCatalog.FixedRadios, .. AddedRadios];
 
