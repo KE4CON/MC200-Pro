@@ -1,5 +1,10 @@
 # MC-200 Pro change log
 
+## 2026-12-20 — Hands-on test sheet for S2c-3 (PR #65)
+
+- New printable test sheet `docs/internal/testing/S2c3-Radio-Box-Test.pdf` for the first try on the Pi: teach the Radio A and Radio B sockets, run the wizard's plug-in step with the IC-7300, IC-7300MK2, IC-705 and the FT-891 with its DigiRig Mobile, write down what each box says about itself, check the unplugged note and beep, the offer, and the sockets after a restart. A dummy load and low power on every radio, because nobody has checked yet where the beep plays on the Pi.
+- Clearer words: for a radio with its own USB cable, the unplugged note now names the radio ("Radio A: the Icom IC-7300's USB cable was unplugged.") instead of "the Radio's own USB was unplugged". The manual says so.
+
 ## 2026-12-20 — S2c part 2b: plug the box in, and the offer (PR #64)
 
 - The Radio Setup Wizard has a new step after the interface box: **Plug the box into the Radio A socket now** (or Radio B). The tablet looks every two seconds and says in words what it sees: found (with the name the box gives itself), in the other socket, or not seen yet. **Skip this check** goes on without the box. The step is left out for the DigiRig Zero inside the unit. The wizard is now ten steps.

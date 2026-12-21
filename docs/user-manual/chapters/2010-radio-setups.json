@@ -127,7 +127,7 @@
       "**Detected: cannot tell yet.** The sockets have not been set up on this tablet. See \"Set up the sockets\" below.",
       "**Detected: not checked.** On a computer that is not the tablet (for example while practicing on a Mac or Windows computer), the sockets are not looked at."
     ]},
-    {"p": "If a box that was found is unplugged, an orange note appears at the top of **every** screen, for example \"Radio A: the SignaLink USB was unplugged. Plug it back into the socket marked Radio A.\", and the tablet beeps once. The note goes away by itself when the box is plugged back in, or when you tap **OK**."},
+    {"p": "If a box that was found is unplugged, an orange note appears at the top of **every** screen, for example \"Radio A: the SignaLink USB was unplugged. Plug it back into the socket marked Radio A.\", and the tablet beeps once. For a radio with its own USB cable the note names the radio, for example \"Radio A: the Icom IC-7300's USB cable was unplugged.\" The note goes away by itself when the box is plugged back in, or when you tap **OK**."},
     {"image": {"path": "images/2010-38-radios-unplugged.png", "caption": "Radio A's box was unplugged: the note at the top, and what to check on the card. STOP TRANSMIT is always there."}},
     {"h1": "When You Plug a Box In"},
     {"p": "When you plug a box into the Radio A or Radio B socket during a shift, and it gives the same name as the box of a saved setup that is not in that place, an orange note offers that setup, for example \"Put VHF packet in Radio A?\" (with the setup's name in quotation marks). Tap **Yes** to put it there, or **Not now** to leave everything as it is. The tablet never switches setups on its own."},

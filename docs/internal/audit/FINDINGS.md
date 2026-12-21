@@ -466,3 +466,10 @@ First C# source (D05): solution MC200.slnx, engine src/MC200.Engine, tests tests
 - ☑ Pictures looked at for the 10-inch screen: plug-in step found, the offer, the unplugged card after the fix, the review with "Box checked".
 - ☐ On the Pi with Jim's IC-7300, IC-7300MK2, IC-705 and FT-891 with DigiRig Mobile: what each box says, and whether two of Jim's SignaLinks look the same (S2c-3).
 - Not covered: no hands-on test sheet for S2 yet.
+
+## 2026-12-20 | S2c-3 test sheet, PR #65 (Claude, MacBook Pro, macOS, .NET SDK 10.0.301)
+
+- ☑ Test sheet written with the screen words copied from the program as of PR #64; the PDF read page by page (4 pages, no step split across a page).
+- ☑ Found while writing it: the unplugged note read "the Radio's own USB was unplugged" for a radio with its own cable. Now names the radio. Test: `SocketCheckTests.Unplugging_during_a_shift_shows_the_note_and_beeps_once_and_plugging_back_clears_it`.
+- ☐ Unknown, put on the sheet to find out: where the beep plays on the Pi (it might reach a radio's sound card and key it, hence dummy loads), and whether an Icom's sound card is seen while the radio is switched off.
+- Not covered: the sheet itself has not been walked through; it needs the Pi and the program installed on it.

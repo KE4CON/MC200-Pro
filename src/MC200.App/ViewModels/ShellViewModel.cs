@@ -310,7 +310,7 @@ public sealed class ShellViewModel : ViewModelBase
                 var was = _checks.TryGetValue(slot, out var before) ? before : default;
                 if (was.Check is { IsFound: true } && was.SetupId == setup?.Id
                     && check.Outcome is BoxOutcome.Missing or BoxOutcome.InAnotherSocket
-                    && _unplugged.TryAdd(slot, $"{BoxFinder.PlaceName(slot)}: the {setup!.Interface.DisplayName} was unplugged. Plug it back into the socket marked {BoxFinder.PlaceName(slot)}."))
+                    && _unplugged.TryAdd(slot, $"{BoxFinder.PlaceName(slot)}: the {UnpluggedName(setup!)} was unplugged. Plug it back into the socket marked {BoxFinder.PlaceName(slot)}."))
                 {
                     newlyGone = true;
                 }
@@ -406,6 +406,10 @@ public sealed class ShellViewModel : ViewModelBase
             Tell("The setup could not be put in its place: " + ex.Message);
         }
     }
+
+    /// <summary>What was unplugged, in words: the box, or for a radio with its own USB, that radio's cable.</summary>
+    private static string UnpluggedName(RadioSetup setup) =>
+        setup.Interface.Kind == InterfaceKind.RadioOwnUsb ? setup.Radio.DisplayName + "'s USB cable" : setup.Interface.DisplayName;
 
     /// <summary>Used when no device list is given: says it is not the tablet.</summary>
     private sealed class NotTheTablet : IUsbDeviceSource
