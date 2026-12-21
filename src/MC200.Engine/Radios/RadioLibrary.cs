@@ -53,8 +53,18 @@ public sealed record RadioLibrary
     public Guid? SlotA { get; init; }
     public Guid? SlotB { get; init; }
 
-    /// <summary>Radios added through the Hamlib search or typed by hand, in the order they were added.</summary>
-    public IReadOnlyList<RadioChoice> AddedRadios { get; init; } = [];
+    /// <summary>
+    /// Radios added through the Hamlib search or typed by hand, in the order they were added. A radio that has since
+    /// joined the fixed list (the FT-891, 2026-12-20) is left out here, so it is never listed twice; setups that use it
+    /// keep their own copy (P4).
+    /// </summary>
+    public IReadOnlyList<RadioChoice> AddedRadios
+    {
+        get => _addedRadios;
+        init => _addedRadios = [.. (value ?? []).Where(r => !RadioCatalog.FixedRadios.Any(f => f.IsSameRadioAs(r)))];
+    }
+
+    private readonly IReadOnlyList<RadioChoice> _addedRadios = [];
 
     /// <summary>Interface boxes added under Other, in the order they were added.</summary>
     public IReadOnlyList<InterfaceChoice> AddedInterfaces { get; init; } = [];
@@ -89,7 +99,7 @@ public sealed record RadioLibrary
 
     public const string SocketUsedByOther = "That socket is already set up as the other radio's socket. Plug the box into the socket marked for this radio.";
 
-    /// <summary>The wizard's radio list: the fixed Icoms, then the radios added (each shown "(added by you)").</summary>
+    /// <summary>The wizard's radio list: the fixed radios, then the radios added (each shown "(added by you)").</summary>
     public IReadOnlyList<RadioChoice> RadioList() => [.. RadioCatalog.FixedRadios, .. AddedRadios];
 
     /// <summary>The wizard's interface list: the fixed boxes, then the boxes added. Other comes last in the screen.</summary>
@@ -180,7 +190,7 @@ public sealed record RadioLibrary
 
     /// <summary>
     /// Removes a radio the operator added. If saved setups use it, nothing changes until the operator confirms;
-    /// those setups keep working with their own copy of the radio. The fixed Icoms cannot be removed.
+    /// those setups keep working with their own copy of the radio. The fixed radios cannot be removed.
     /// </summary>
     public LibraryChange RemoveAddedRadio(RadioChoice radio, bool confirmed = false)
     {

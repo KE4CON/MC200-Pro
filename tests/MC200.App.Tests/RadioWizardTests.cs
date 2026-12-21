@@ -89,7 +89,7 @@ public sealed class RadioWizardTests : IDisposable
         Assert.Equal("Radio Setup Wizard", shell.ScreenName);
         Assert.Equal("Step 1 of 9", w.StepText);
         Assert.Equal(RadioSlot.A, w.ChosenSlot);
-        Assert.Equal(["Icom IC-705", "Icom IC-7300", "Icom IC-7300MK2", RadioWizardViewModel.SearchHamlib, RadioWizardViewModel.TypeRadio],
+        Assert.Equal(["Icom IC-705", "Icom IC-7300", "Icom IC-7300MK2", "Yaesu FT-891", RadioWizardViewModel.SearchHamlib, RadioWizardViewModel.TypeRadio],
             w.RadioChoices.Select(c => c.Title));
         Assert.Equal(["SignaLink USB", "DigiRig Mobile", "DigiRig Zero", "Radio's own USB", "Other"], w.InterfaceChoices.Select(c => c.Title));
 

@@ -1,5 +1,13 @@
 # MC-200 Pro change log
 
+## 2026-12-20 — Yaesu FT-891 on the radio list (PR #63)
+
+- The Radio Setup Wizard now lists the **Yaesu FT-891** at the top, after the three Icoms (decision D36), for the radio in Jim's truck. Like the Icoms, it cannot be removed.
+- Its box is the **DigiRig Mobile** that is already on the list, with DigiRig's cable made for the FT-891; write "DigiRig FT-891 cable" in the setup's Cable note. The manual's "Notes for the Next Operator" section shows this as an example.
+- Hamlib, the radio-control program the tablet uses, knows the FT-891 as model 1036, rated "well tested", in both the older and newer Hamlib, so no newer Hamlib is needed for it.
+- If an FT-891 had already been added by hand, it now shows once; setups that use it keep working.
+- Two pictures retaken. 1 new test (engine tests 126 → 127).
+
 ## 2026-12-20 — S2c part 2a: is the box plugged in? (PR #62)
 
 - On the tablet, the **Radio A** and **Radio B** cards now say every two seconds whether the saved setup's box is in the USB socket marked for it: "a sound card is in the Radio A socket (…)", "nothing in the Radio B socket; a sound card is plugged into the Radio A socket", or "not found", with short orange lines saying what to check. It only looks; nothing is sent to a radio.

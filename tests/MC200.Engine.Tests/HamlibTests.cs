@@ -27,6 +27,7 @@ public class HamlibTests(ITestOutputHelper output)
         Line(1, "Hamlib", "Dummy", "20221128.0", "RIG_MODEL_DUMMY", "Stable"),
         Line(2, "Hamlib", "NET rigctl", "20221128.0", "RIG_MODEL_NETRIGCTL", "Stable"),
         Line(1035, "Yaesu", "FT-991", "20250517.15", "RIG_MODEL_FT991", "Stable"),
+        Line(1036, "Yaesu", "FT-891", "20250517.15", "RIG_MODEL_FT891", "Stable"),
         Line(2034, "Kenwood", "TM-D710(G)", "20250517.6", "RIG_MODEL_TMD710", "Stable"),
         Line(3073, "Icom", "IC-7300", "20250517.14", "RIG_MODEL_IC7300", "Stable"),
         Line(3085, "Icom", "IC-705", "20250517.11", "RIG_MODEL_IC705", "Stable"),
@@ -37,9 +38,9 @@ public class HamlibTests(ITestOutputHelper output)
     public void Reads_real_radios_and_skips_the_header_and_Hamlibs_software_radios()
     {
         var rigs = HamlibRigList.Parse(Sample);
-        Assert.Equal([1035, 2034, 3073, 3085, 3094], rigs.Select(r => r.Model));
-        Assert.Equal(new HamlibRig(2034, "Kenwood", "TM-D710(G)", HamlibStatus.Stable), rigs[1]);
-        Assert.Equal(new HamlibRig(3094, "Icom", "IC-7300MK2", HamlibStatus.Beta), rigs[4]);
+        Assert.Equal([1035, 1036, 2034, 3073, 3085, 3094], rigs.Select(r => r.Model));
+        Assert.Equal(new HamlibRig(2034, "Kenwood", "TM-D710(G)", HamlibStatus.Stable), rigs[2]);
+        Assert.Equal(new HamlibRig(3094, "Icom", "IC-7300MK2", HamlibStatus.Beta), rigs[5]);
     }
 
     [Fact]
@@ -160,6 +161,8 @@ public class HamlibTests(ITestOutputHelper output)
             Assert.Single(result.Rigs, r => r.Model == RadioCatalog.HamlibIc7300));
         Assert.Equal("IC-705", Assert.Single(result.Rigs, r => r.Model == RadioCatalog.HamlibIc705).Name);
         Assert.Equal("TM-D710(G)", Assert.Single(result.Rigs, r => r.Model == 2034).Name);
+        Assert.Equal(new HamlibRig(RadioCatalog.HamlibFt891, "Yaesu", "FT-891", HamlibStatus.Stable),
+            Assert.Single(result.Rigs, r => r.Model == RadioCatalog.HamlibFt891));
         Assert.Contains(result.Rigs, r => r.Status != HamlibStatus.Unknown);
         var mk2 = result.Rigs.FirstOrDefault(r => r.Model == RadioCatalog.HamlibIc7300Mk2);
         output.WriteLine($"rigctl -l: {result.Rigs.Count} radios; IC-7300MK2 {(mk2 is null ? "not in this Hamlib" : mk2.Status.ToString())}; "

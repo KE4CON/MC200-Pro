@@ -28,7 +28,7 @@
     {"steps": [
       "On the Home screen, tap **Radios**. On the Radios page, tap **Radio Setup Wizard**.",
       "**Which place is this setup for?** Tap **Radio A** or **Radio B**. The free place is already chosen for you. Tap **Next**.",
-      "**Which radio?** Tap your radio. The Icom IC-705, IC-7300 and IC-7300MK2 are always at the top; radios you added before follow, marked \"(added by you)\". If yours is not listed, see \"A Radio That Is Not Listed\" below. Tap **Next**.",
+      "**Which radio?** Tap your radio. The Icom IC-705, IC-7300, IC-7300MK2 and Yaesu FT-891 are always at the top; radios you added before follow, marked \"(added by you)\". If yours is not listed, see \"A Radio That Is Not Listed\" below. Tap **Next**.",
       "**Which interface box connects the radio to the tablet?** Tap SignaLink USB, DigiRig Mobile, DigiRig Zero or Radio's own USB (the single ==**Universal Serial Bus (USB)**== cable of a radio with a built-in sound card, such as the three Icoms). For any other box, see \"An Interface Box That Is Not Listed\". Tap **Next**.",
       "**What is this setup for?** Pat with Dire Wolf (Winlink email over packet radio) is already chosen; it is the only program for now. Tap **Next**.",
       "**Which packet speed?** 1200 baud is already chosen. Choose 9600 baud only if the radio, the box and the station you will connect to all support it. Tap **Next**.",
@@ -48,7 +48,7 @@
     {"callout": {"kind": "note", "label": "A place that is already used.", "text": "If you choose a place that already has a setup, an orange-edged note names that setup and says that saving puts the new one there instead. The other setup is not deleted: it stays saved and can be put back with Switch setup."}},
 
     {"h1": "A Radio That Is Not Listed"},
-    {"p": "The tablet uses ==**Hamlib**==, free radio control software that knows many more radios than the three Icoms. Its list comes from the Hamlib installed on the unit, so it is the list that unit can really use."},
+    {"p": "The tablet uses ==**Hamlib**==, free radio control software that knows many more radios than the four listed ones. Its list comes from the Hamlib installed on the unit, so it is the list that unit can really use."},
     {"steps": [
       "On the radio question, tap **Other: search Hamlib's radio list**.",
       "In the box, type part of the radio's name or model, for example 991 or TM-D710. Spaces, dashes and capital letters do not matter.",
@@ -75,6 +75,7 @@
       "**Radio's data port**, for example the DATA jack on the back.",
       "**Anything else**: menu settings, power level, anything the next operator needs."
     ]},
+    {"callout": {"kind": "tip", "label": "Example: the Yaesu FT-891.", "text": "The FT-891 is used with a DigiRig Mobile and the cable DigiRig makes for that radio. In the wizard tap **Yaesu FT-891**, then **DigiRig Mobile**, and under Cable write \"DigiRig FT-891 cable\"."}},
     {"image": {"path": "images/2010-30-wizard-notes.png", "caption": "Notes for a SignaLink setup."}},
 
     {"h1": "Switch Setup"},
@@ -103,7 +104,7 @@
     {"callout": {"kind": "important", "label": "Deleting cannot be undone.", "text": "A deleted setup is gone from the unit. The radio and interface box it used stay in the lists, so you can save a new setup with them."}},
 
     {"h1": "Rename or Remove a Radio or Box You Added"},
-    {"p": "Radios you found in Hamlib's list or typed in, and boxes you added under Other, can be renamed or removed. The three Icoms and the four listed boxes always stay and are not shown here."},
+    {"p": "Radios you found in Hamlib's list or typed in, and boxes you added under Other, can be renamed or removed. The four listed radios and the four listed boxes always stay and are not shown here."},
     {"steps": [
       "On the Switch setup page, tap **Radios and boxes you added** at the bottom right.",
       "Each radio and box shows how it was added and which saved setups use it.",

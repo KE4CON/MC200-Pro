@@ -53,7 +53,7 @@ public enum InterfaceKind
     /// <summary>Inside the unit, once it passes its test (I1).</summary>
     DigiRigZero,
 
-    /// <summary>The radio's built-in sound card over one USB cable (the three Icoms).</summary>
+    /// <summary>The radio's built-in sound card over one USB cable (the Icoms).</summary>
     RadioOwnUsb,
 
     /// <summary>A box the operator names; the wizard also asks its sound card and keying.</summary>

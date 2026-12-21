@@ -184,7 +184,7 @@ The tablet has two radio places, labeled on the panel: **Radio A**, normally the
 
 1. On the Home screen, tap **Radios**. On the Radios page, tap **Radio Setup Wizard**.
 2. **Which place is this setup for?** Tap **Radio A** or **Radio B**. The free place is already chosen for you. Tap **Next**.
-3. **Which radio?** Tap your radio. The Icom IC-705, IC-7300 and IC-7300MK2 are always at the top; radios you added before follow, marked "(added by you)". If yours is not listed, see "A Radio That Is Not Listed" below. Tap **Next**.
+3. **Which radio?** Tap your radio. The Icom IC-705, IC-7300, IC-7300MK2 and Yaesu FT-891 are always at the top; radios you added before follow, marked "(added by you)". If yours is not listed, see "A Radio That Is Not Listed" below. Tap **Next**.
 4. **Which interface box connects the radio to the tablet?** Tap SignaLink USB, DigiRig Mobile, DigiRig Zero or Radio's own USB (the single <mark class="acro">**Universal Serial Bus (USB)**</mark> cable of a radio with a built-in sound card, such as the three Icoms). For any other box, see "An Interface Box That Is Not Listed". Tap **Next**.
 5. **What is this setup for?** Pat with Dire Wolf (Winlink email over packet radio) is already chosen; it is the only program for now. Tap **Next**.
 6. **Which packet speed?** 1200 baud is already chosen. Choose 9600 baud only if the radio, the box and the station you will connect to all support it. Tap **Next**.
@@ -214,7 +214,7 @@ After **Save setup** you are back on the Radios page. A message says "Saved" wit
 
 ## A Radio That Is Not Listed
 
-The tablet uses <mark class="acro">**Hamlib**</mark>, free radio control software that knows many more radios than the three Icoms. Its list comes from the Hamlib installed on the unit, so it is the list that unit can really use.
+The tablet uses <mark class="acro">**Hamlib**</mark>, free radio control software that knows many more radios than the four listed ones. Its list comes from the Hamlib installed on the unit, so it is the list that unit can really use.
 
 1. On the radio question, tap **Other: search Hamlib's radio list**.
 2. In the box, type part of the radio's name or model, for example 991 or TM-D710. Spaces, dashes and capital letters do not matter.
@@ -245,6 +245,8 @@ Notes let someone else set up the station the same way. All of them are optional
 - **Cable**, for example 6-pin mini-DIN data cable.
 - **Radio's data port**, for example the DATA jack on the back.
 - **Anything else**: menu settings, power level, anything the next operator needs.
+
+> **Example: the Yaesu FT-891.** — The FT-891 is used with a DigiRig Mobile and the cable DigiRig makes for that radio. In the wizard tap **Yaesu FT-891**, then **DigiRig Mobile**, and under Cable write "DigiRig FT-891 cable".
 
 ![Notes for a SignaLink setup.](images/2010-30-wizard-notes.png)
 
@@ -282,7 +284,7 @@ Each saved setup on the Switch setup page also has **Change** and **Delete**, se
 
 ## Rename or Remove a Radio or Box You Added
 
-Radios you found in Hamlib's list or typed in, and boxes you added under Other, can be renamed or removed. The three Icoms and the four listed boxes always stay and are not shown here.
+Radios you found in Hamlib's list or typed in, and boxes you added under Other, can be renamed or removed. The four listed radios and the four listed boxes always stay and are not shown here.
 
 1. On the Switch setup page, tap **Radios and boxes you added** at the bottom right.
 2. Each radio and box shows how it was added and which saved setups use it.
