@@ -158,6 +158,12 @@ public class BoxFinderTests
         Assert.Equal(BoxOutcome.InAnotherSocket, check.Outcome);
         Assert.Equal("Detected: nothing in the Radio A socket. A sound card is plugged into the Radio B socket.", check.Words);
         Assert.Equal("If it is this radio's box, move it to the Radio A socket.", check.WhatToCheck[0]);
+
+        // When Radio B has a setup, the sound card in its socket is its box, not this radio's (found in the
+        // unplugged picture, PR #64): Radio A just says not found.
+        var used = BoxFinder.Check(RadioSlot.A, Setup(InterfaceKind.SignaLinkUsb), UsbDeviceList.Read(WithIcomIn("1-1.4")), ["1-1.3"], ["1-1.4"], otherPlaceInUse: true);
+        Assert.Equal(BoxOutcome.Missing, used.Outcome);
+        Assert.Equal("Detected: SignaLink USB not found in the Radio A socket.", used.Words);
     }
 
     [Fact]
@@ -222,6 +228,47 @@ public class BoxFinderTests
 
         Assert.Equal("1-1.3", BoxFinder.SharedPort(["1-1.3.1", "1-1.3.2"]));
         Assert.Null(BoxFinder.SharedPort(["1-1", "2-1"]));
+    }
+
+    [Fact]
+    public void What_the_box_says_is_learned_from_the_socket_and_saved_with_the_setup()
+    {
+        var listing = UsbDeviceList.Read(WithIcomIn("1-1.3"));
+        var seen = BoxFinder.SeenIn(listing, ["1-1.3"]);
+        Assert.Equal(new BoxSeen("08bb", "29b3", "Burr-Brown from TI", "USB Audio CODEC", HasSerialPort: true), seen);
+        Assert.Equal("Burr-Brown from TI USB Audio CODEC", seen!.Description);
+        Assert.Null(BoxFinder.SeenIn(listing, ["1-1.4"]));
+        Assert.Null(BoxFinder.SeenIn(listing, []));
+        Assert.Null(BoxFinder.SeenIn(UsbListing.NotOnThisComputer, ["1-1.3"]));
+
+        var setup = Setup(InterfaceKind.RadioOwnUsb) with { Seen = seen };
+        var json = System.Text.Json.JsonSerializer.Serialize(setup);
+        Assert.Equal(seen, System.Text.Json.JsonSerializer.Deserialize<RadioSetup>(json)!.Seen);
+
+        // A setup saved before the wizard checked boxes has none, and still reads (P4).
+        var old = System.Text.Json.JsonSerializer.Deserialize<RadioSetup>(json.Replace("\"Seen\":", "\"Unused\":", StringComparison.Ordinal))!;
+        Assert.Null(old.Seen);
+    }
+
+    [Fact]
+    public void A_plugged_in_box_offers_the_setups_whose_box_said_the_same()
+    {
+        var codec = new BoxSeen("08bb", "29b3", "Burr-Brown from TI", "USB Audio CODEC", true);
+        var plain = new BoxSeen("0d8c", "0012", null, "USB Audio Device", false);
+        var hf = Setup(InterfaceKind.RadioOwnUsb) with { Name = "HF Winlink", Seen = codec };
+        var vhf = Setup(InterfaceKind.SignaLinkUsb) with { Name = "VHF packet", Seen = plain };
+        var vhf2 = Setup(InterfaceKind.SignaLinkUsb) with { Name = "APRS", Seen = plain with { Product = "usb audio device" } };
+        var unchecked_ = Setup(InterfaceKind.SignaLinkUsb) with { Name = "Never checked" };
+        var library = RadioLibrary.Empty with { Setups = [hf, vhf, vhf2, unchecked_], SlotA = hf.Id };
+
+        // A box like the one in "VHF packet" and "APRS" plugged into Radio B: both are offered, not the unchecked one.
+        Assert.Equal(["VHF packet", "APRS"], BoxFinder.SetupsToOffer(library, RadioSlot.B, plain).Select(x => x.Name));
+        // The Icom's box plugged into Radio A, where "HF Winlink" with that box already is: nothing to offer.
+        Assert.Empty(BoxFinder.SetupsToOffer(library, RadioSlot.A, codec));
+        // The Icom's box plugged into Radio B: "HF Winlink" is offered there (Yes would move it).
+        Assert.Equal(["HF Winlink"], BoxFinder.SetupsToOffer(library, RadioSlot.B, codec).Select(x => x.Name));
+        // Same words but one has a serial port and the other not: a different kind of box.
+        Assert.Empty(BoxFinder.SetupsToOffer(library, RadioSlot.B, codec with { HasSerialPort = false }));
     }
 
     [Fact]

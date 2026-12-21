@@ -18,6 +18,9 @@ public sealed class ShellViewModel : ViewModelBase
     private readonly ILinkOpener _links;
     private readonly Dictionary<RadioSlot, (Guid? SetupId, BoxCheck Check)> _checks = [];
     private readonly SortedDictionary<RadioSlot, string> _unplugged = [];
+    private readonly Dictionary<RadioSlot, BoxSeen?> _inSocket = [];
+    private BoxOfferViewModel? _boxOffer;
+    private bool _looked;
     private bool _checking;
     private string? _boxAlert;
 
@@ -94,6 +97,27 @@ public sealed class ShellViewModel : ViewModelBase
     public bool HasBoxAlert => BoxAlert is not null;
 
     public RelayCommand DismissBoxAlertCommand { get; }
+
+    /// <summary>
+    /// The offer to put a saved setup in a place when its kind of box is plugged into that place's socket (D35), or null.
+    /// Shown on every screen except the wizard. Only the operator's Yes changes anything.
+    /// </summary>
+    public BoxOfferViewModel? BoxOffer
+    {
+        get => _boxOffer;
+        private set
+        {
+            if (Set(ref _boxOffer, value))
+            {
+                Raise(nameof(HasBoxOffer));
+            }
+        }
+    }
+
+    public bool HasBoxOffer => BoxOffer is not null;
+
+    /// <summary>Putting an offered setup in its place, so tests can wait for it.</summary>
+    internal Task? PendingOffer { get; private set; }
 
     public ViewModelBase Screen
     {
@@ -254,11 +278,35 @@ public sealed class ShellViewModel : ViewModelBase
             var listing = await Usb.ReadAsync(cancellationToken).ConfigureAwait(true);
             var library = load.Library;
             var newlyGone = false;
+            if (Screen is RadioWizardViewModel { IsPlugInStep: true, ChosenSlot: { } plugSlot } wizard)
+            {
+                wizard.Look(listing, library.SocketPorts(plugSlot), library.SocketPorts(plugSlot == RadioSlot.A ? RadioSlot.B : RadioSlot.A));
+            }
+
             foreach (var slot in new[] { RadioSlot.A, RadioSlot.B })
             {
+                // A box just plugged into this socket (seen now, not at the last look): offer the setups with a box like it.
+                // Not on the first look after start, and not while the wizard is open, where boxes are plugged in on purpose.
+                var seenNow = BoxFinder.SeenIn(listing, library.SocketPorts(slot));
+                var seenBefore = _inSocket.TryGetValue(slot, out var b) ? b : null;
+                if (seenNow is null && BoxOffer?.Slot == slot)
+                {
+                    BoxOffer = null;
+                }
+                else if (seenNow is not null && seenBefore is null && _looked && Screen is not RadioWizardViewModel
+                         && BoxFinder.SetupsToOffer(library, slot, seenNow) is { Count: > 0 } offered)
+                {
+                    var offerSlot = slot;
+                    BoxOffer = new BoxOfferViewModel(slot, seenNow, offered,
+                        id => PendingOffer = AcceptOfferAsync(id, offerSlot, CancellationToken.None),
+                        () => BoxOffer = null);
+                }
+
+                _inSocket[slot] = seenNow;
+
                 var setup = library.InSlot(slot) is { } id ? library.Find(id) : null;
                 var other = slot == RadioSlot.A ? RadioSlot.B : RadioSlot.A;
-                var check = BoxFinder.Check(slot, setup, listing, library.SocketPorts(slot), library.SocketPorts(other));
+                var check = BoxFinder.Check(slot, setup, listing, library.SocketPorts(slot), library.SocketPorts(other), library.InSlot(other) is not null);
                 var was = _checks.TryGetValue(slot, out var before) ? before : default;
                 if (was.Check is { IsFound: true } && was.SetupId == setup?.Id
                     && check.Outcome is BoxOutcome.Missing or BoxOutcome.InAnotherSocket
@@ -281,6 +329,7 @@ public sealed class ShellViewModel : ViewModelBase
                 Beeper.Beep();
             }
 
+            _looked = listing.Problem is null;
             BoxAlert = _unplugged.Count == 0 ? null : string.Join(" ", _unplugged.Values);
             (Screen as RadioStatusViewModel)?.ShowChecks(Checks);
         }
@@ -297,6 +346,64 @@ public sealed class ShellViewModel : ViewModelBase
         finally
         {
             _checking = false;
+        }
+    }
+
+    /// <summary>
+    /// The operator said Yes to the offer: put the setup in the place. Reads the saved setups again first and saves at
+    /// once (P4); the setup that was there stays saved. Changes only which setup is where; nothing is transmitted.
+    /// </summary>
+    private async Task AcceptOfferAsync(Guid id, RadioSlot slot, CancellationToken cancellationToken)
+    {
+        BoxOffer = null;
+        try
+        {
+            var load = await Radios.LoadAsync(cancellationToken).ConfigureAwait(true);
+            if (load.Outcome == LoadOutcome.Unreadable)
+            {
+                Tell(load.Problem ?? "The saved radio setups could not be read.");
+                return;
+            }
+
+            var library = load.Library;
+            var place = BoxFinder.PlaceName(slot);
+            if (library.Find(id) is not { } setup)
+            {
+                Tell("That setup is no longer saved. Nothing was changed.");
+                return;
+            }
+
+            var before = library.InSlot(slot) is { } was && was != id ? library.Find(was) : null;
+            var from = library.SlotOf(id) is { } old && old != slot ? old : (RadioSlot?)null;
+            var placed = library.AssignSlot(id, slot, replace: true);
+            if (await Radios.SaveAsync(placed.Library, cancellationToken).ConfigureAwait(true) is { } problem)
+            {
+                Tell(problem);
+                return;
+            }
+
+            var words = $"Put \"{setup.Name}\" in {place}.";
+            if (before is not null)
+            {
+                words += $" \"{before.Name}\" stays saved.";
+            }
+
+            if (from is { } emptied)
+            {
+                words += $" {BoxFinder.PlaceName(emptied)} is now empty.";
+            }
+
+            if (Screen is RadioStatusViewModel)
+            {
+                await ShowRadiosAsync(cancellationToken).ConfigureAwait(true);
+            }
+
+            Tell(words + " Nothing was transmitted.");
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            // Shown on the screen; the program carries on (P6).
+            Tell("The setup could not be put in its place: " + ex.Message);
         }
     }
 

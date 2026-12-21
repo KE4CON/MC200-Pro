@@ -453,3 +453,16 @@ First C# source (D05): solution MC200.slnx, engine src/MC200.Engine, tests tests
 - ☑ Pictures: retaking all showed every picture changed only in the clock area, so only the two whose content changed were kept (radio list, added-radios page).
 - ☐ The FT-891 with the DigiRig Mobile on the tablet: what they report to Linux, and Hamlib tuning (S2c-3 and S3).
 - Not covered: no new box; the DigiRig Mobile was already listed.
+
+## 2026-12-20 | S2c-2b: the wizard's plug-in step and the offer, PR #64 (Claude, MacBook Pro, macOS, .NET SDK 10.0.301)
+
+- ☑ What the box in the socket says (codes, words, with or without a serial port) is learned and saved with the setup; older saves read with none (P4). Test: `BoxFinderTests.What_the_box_says_is_learned_from_the_socket_and_saved_with_the_setup`.
+- ☑ Offer rule: setups whose box said the same, not already in that place; none when the place already has such a box; a serial port makes a different kind. Test: `BoxFinderTests.A_plugged_in_box_offers_the_setups_whose_box_said_the_same`.
+- ☑ Wizard plug-in step: waits, says the wrong socket, finds the box, saves it. Test: `PlugInAndOfferTests.The_wizard_waits_for_the_box_in_its_socket_and_saves_what_it_says`. Checked by letting Next pass without the box: the test failed.
+- ☑ Skip this check, untaught socket, not the tablet, and the DigiRig Zero (no step, "of 9"). Tests: `PlugInAndOfferTests.The_check_can_be_skipped_and_the_review_says_so`, `An_untaught_socket_or_a_box_inside_the_unit_does_not_hold_up_the_wizard`, `RadioWizardTests` (off the tablet).
+- ☑ The offer: not at start-up, Not now changes nothing, unplugging takes it away, Yes saves at once and the old setup stays saved, nothing offered when already in place. Test: `PlugInAndOfferTests.A_new_box_offers_its_setup_and_only_Yes_puts_it_in_the_place`. Checked by offering at start-up: the test failed.
+- ☑ Look-alike boxes offer one button per setup; never while the wizard is open. Test: `PlugInAndOfferTests.Look_alike_boxes_offer_a_choice_and_the_wizard_is_never_interrupted`. Checked by offering during the wizard: the test failed.
+- ☑ Found in the retaken unplugged picture: Radio A's card reported Radio B's own box as "a sound card is plugged into the Radio B socket" (S2c-1, PR #61). Fixed: a sound card in the other radio's socket counts as that radio's box when that place has a setup. Test: `BoxFinderTests.In_the_other_radios_socket_says_so_and_what_to_do` (second half).
+- ☑ Pictures looked at for the 10-inch screen: plug-in step found, the offer, the unplugged card after the fix, the review with "Box checked".
+- ☐ On the Pi with Jim's IC-7300, IC-7300MK2, IC-705 and FT-891 with DigiRig Mobile: what each box says, and whether two of Jim's SignaLinks look the same (S2c-3).
+- Not covered: no hands-on test sheet for S2 yet.

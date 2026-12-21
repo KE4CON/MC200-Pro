@@ -1,5 +1,14 @@
 # MC-200 Pro change log
 
+## 2026-12-20 — S2c part 2b: plug the box in, and the offer (PR #64)
+
+- The Radio Setup Wizard has a new step after the interface box: **Plug the box into the Radio A socket now** (or Radio B). The tablet looks every two seconds and says in words what it sees: found (with the name the box gives itself), in the other socket, or not seen yet. **Skip this check** goes on without the box. The step is left out for the DigiRig Zero inside the unit. The wizard is now ten steps.
+- What the box says about itself is saved with the setup. During a shift, when a box like a saved setup's box is plugged into the Radio A or Radio B socket, an orange note offers it: "Put "VHF packet" in Radio B?" with **Yes** or **Not now** (decision D35). The tablet never switches setups on its own. Look-alike boxes offer each matching setup, one button each.
+- Fixed: a Radio A card said "a sound card is plugged into the Radio B socket" when that was Radio B's own box. A box in the other radio's socket now counts as that radio's when that place has a setup.
+- Nothing is offered for boxes already plugged in at start-up, or while the wizard is open. It only looks; nothing is sent to a radio.
+- Manual chapter "Radio Setups": the new step, a section "When You Plug a Box In", troubleshooting; two new pictures and nine retaken.
+- 2 new engine tests and 5 new app tests (engine 127 → 129, app 51 → 56).
+
 ## 2026-12-20 — Yaesu FT-891 on the radio list (PR #63)
 
 - The Radio Setup Wizard now lists the **Yaesu FT-891** at the top, after the three Icoms (decision D36), for the radio in Jim's truck. Like the Icoms, it cannot be removed.

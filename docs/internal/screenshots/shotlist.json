@@ -224,6 +224,22 @@
    "shows": "Set up sockets, teaching Radio B: plug the cable in, then It is plugged in.",
    "kind": "AUTO",
    "source": "40-sockets-plug.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/2010-41-wizard-plug-in.png",
+   "used_by": "2010-radio-setups.json",
+   "shows": "Radio Setup Wizard, the plug-in step: the box is found in the Radio B socket.",
+   "kind": "AUTO",
+   "source": "41-wizard-plug-in.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/2010-42-radios-offer.png",
+   "used_by": "2010-radio-setups.json",
+   "shows": "Radios page with the offer at the top: a box like VHF packet's was plugged into Radio A; Yes or Not now.",
+   "kind": "AUTO",
+   "source": "42-radios-offer.png"
   }
  ]
 }
