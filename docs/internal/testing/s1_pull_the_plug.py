@@ -43,11 +43,12 @@ story = [
         ('In Finder, open your Developer folder, then MC200-Pro, then scripts. Double-click <b>Start-Command-Center.command</b>. '
          '(If the Mac asks whether to open it, click <b>Open</b>.)',
          'A Terminal window opens and says "Building…", then "Starting". After a few seconds the MC-200 Command Center window opens.'),
-        ('Look at the bottom bar of the program window.',
-         '"MC-200 Command Center", "Start", an orange <b>PRACTICE</b> badge, the date and time in 24-hour form, and the <b>Help</b> button (with a small down arrow) at the right end.'),
+        ('Look at the program window.',
+         'The Home screen: six large tiles (Deployment, Radios, Winlink, APRS, MeshCore, Help). Along the bottom: a <b>Home</b> button, '
+         '"MC-200 Command Center", "Home", an orange <b>PRACTICE</b> badge, the date and time in 24-hour form, and the <b>Help</b> button (with a small down arrow) at the right end.'),
     ])]),
     KeepTogether([Paragraph('Part B. Make a record', H2), steps([
-        ('Tap <b>Start practice</b>. Type your callsign. Tap <b>Next</b>. Leave the name blank or type it, tap <b>Next</b>.',
+        ('Tap the <b>Deployment</b> tile, then <b>Start practice</b>. Type your callsign. Tap <b>Next</b>. Leave the name blank or type it, tap <b>Next</b>.',
          'Step 3 of 6, "What is your assignment?", with seven buttons.'),
         ('Tap <b>Custom</b>, type <b>Pull-plug test</b>, tap <b>Next</b>. Tap <b>Next</b> twice more (location and incident name blank).',
          'Step 6 of 6. Incident "PRACTICE - Drill", your callsign, assignment "Pull-plug test (custom)".'),
@@ -60,15 +61,21 @@ story = [
          '<b>Force Quit</b> again. Close the Terminal window if it stays open.',
          'The program window disappears at once, without asking anything.'),
         ('Wi-Fi still off. Double-click <b>Start-Command-Center.command</b> again.',
-         'The program opens on the Start screen. <b>Resume</b> is lit and shows PRACTICE - Drill, your callsign, Pull-plug test. '
-         '<b>Start practice</b> is gray.'),
+         'The program opens on the Home screen. The <b>Deployment</b> tile has a thick orange border and says OPEN: PRACTICE - Drill, '
+         'with your callsign and Pull-plug test.'),
+        ('Tap the <b>Deployment</b> tile.',
+         'The Start screen. <b>Resume</b> is lit and shows the same deployment. <b>Start practice</b> is gray.'),
         ('Tap <b>Resume</b>.', 'The shift screen with <b>Entry before the power cut</b> at the time you wrote down.'),
         ('Type <b>Entry after the restart</b> and tap <b>Add entry</b>.', 'Two entries; the new one on top.'),
+        ('Tap <b>Home</b> at the bottom left, then the <b>Radios</b> tile.',
+         'Three cards: Radio A, Radio B, MeshCore, each "Not connected", with dark red <b>STOP TRANSMIT</b> buttons and <b>STOP ALL</b> at the top.'),
+        ('Tap <b>STOP ALL</b>.', 'A message says nothing is transmitting. Tap <b>OK</b>.'),
+        ('Tap <b>Home</b>, then <b>Deployment</b>, then <b>Resume</b>.', 'The shift screen with both entries.'),
     ])]),
     KeepTogether([Paragraph('Part D. Help, then close out', H2), steps([
         ('Tap the <b>Help</b> button at the bottom right, then <b>User Manual (online)</b>.',
          'With Wi-Fi off: an orange-edged message says the manual could not be opened and needs an internet connection. '
-         'Tap <b>OK</b>. (Even with Wi-Fi on, the web page will not exist until the manual is published.)'),
+         'Tap <b>OK</b>.'),
         ('Tap <b>Help</b>, then <b>What\'s new</b>.', 'The same kind of message. Tap <b>OK</b>.'),
         ('Tap <b>Help</b>, then <b>About MC-200 Command Center</b>.',
          '"MC-200 Command Center 0.1.0", the copyright, the license, and where deployments are saved. Tap <b>Back</b>: you return to the shift screen.'),

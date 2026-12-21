@@ -63,7 +63,7 @@ public class HelpMenuTests
         Assert.True(shell.HasMessage);
         Assert.Contains("internet", shell.Message, StringComparison.Ordinal);
         Assert.Contains(AppInfo.ManualUrl, shell.Message, StringComparison.Ordinal);
-        Assert.IsType<StartViewModel>(shell.Screen);
+        Assert.IsType<HomeViewModel>(shell.Screen);
         shell.DismissMessageCommand.Execute(null);
         Assert.False(shell.HasMessage);
     }
@@ -86,9 +86,12 @@ public class HelpMenuTests
         Assert.Same(start, shell.Screen);
     }
 
-    private static ShellViewModel Shell(ILinkOpener links) =>
-        new(new DeploymentStore(Path.Combine(Path.GetTempPath(), "mc200-help-tests", Guid.NewGuid().ToString("N"))),
+    private static ShellViewModel Shell(ILinkOpener links)
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "mc200-help-tests", Guid.NewGuid().ToString("N"));
+        return new(new DeploymentStore(folder), new RadioLibraryStore(Path.Combine(folder, "radios")),
             TimeProvider.System, new SimulatedDeviceStatus(), links);
+    }
 
     private sealed class RecordingLinks(bool works) : ILinkOpener
     {

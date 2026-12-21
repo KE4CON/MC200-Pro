@@ -1,0 +1,14 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MC200.App.ViewModels"
+             x:Class="MC200.App.Views.HelpView"
+             x:DataType="vm:HelpViewModel">
+  <StackPanel Spacing="20">
+    <TextBlock Classes="title" Text="Help"/>
+    <Button HorizontalAlignment="Stretch" MinHeight="96" Content="User Manual (online)" Command="{Binding OpenManualCommand}"/>
+    <Button HorizontalAlignment="Stretch" MinHeight="96" Content="What's new" Command="{Binding OpenWhatsNewCommand}"/>
+    <Button HorizontalAlignment="Stretch" MinHeight="96" Content="About MC-200 Command Center" Command="{Binding OpenAboutCommand}"/>
+    <TextBlock Classes="muted" TextWrapping="Wrap"
+               Text="The manual and What's new need an internet connection. The same three choices are on the Help button at the right end of the bottom bar."/>
+  </StackPanel>
+</UserControl>

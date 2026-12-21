@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MC200.App.ViewModels"
+             x:Class="MC200.App.Views.HomeView"
+             x:DataType="vm:HomeViewModel">
+  <Grid RowDefinitions="Auto,Auto,*">
+    <TextBlock Grid.Row="0" Classes="title" Text="Command Center"/>
+    <Border Grid.Row="1" Classes="panel" Margin="0,16,0,0" IsVisible="{Binding HasNotice}">
+      <TextBlock Text="{Binding Notice}"/>
+    </Border>
+    <!-- Six tiles, two rows of three, in a fixed order (D34). -->
+    <ItemsControl Grid.Row="2" ItemsSource="{Binding Tiles}" Margin="0,20,0,0">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate><UniformGrid Columns="3" Rows="2"/></ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:HomeTile">
+          <Button Classes="tile" Classes.alert="{Binding IsAlert}" Command="{Binding Command}" IsEnabled="{Binding IsAvailable}"
+                  HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="0,0,16,16"
+                  HorizontalContentAlignment="Left" VerticalContentAlignment="Top">
+            <StackPanel Spacing="10">
+              <TextBlock Text="{Binding Title}" FontSize="34" FontWeight="Bold"/>
+              <TextBlock Text="{Binding Detail}" FontSize="20" FontWeight="Normal" TextWrapping="Wrap"/>
+            </StackPanel>
+          </Button>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </Grid>
+</UserControl>

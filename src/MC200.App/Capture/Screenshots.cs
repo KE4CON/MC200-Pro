@@ -8,13 +8,14 @@ using Avalonia.Threading;
 using MC200.App.ViewModels;
 using MC200.App.Views;
 using MC200.Engine.Devices;
+using MC200.Engine.Radios;
 using MC200.Engine.Storage;
 
 namespace MC200.App.Capture;
 
 /// <summary>
 /// Developer-only (STACK-DOTNET.md, "Screenshots of the program"): <c>--screenshot &lt;out folder&gt;</c> walks
-/// through every S1 screen with practice data in a throw-away folder (never the user's deployments), saves each as
+/// through every screen with practice data in a throw-away folder (never the user's deployments), saves each as
 /// a PNG at scale 2, writes a log, and quits. Not mentioned in user-facing help.
 /// </summary>
 internal static class Screenshots
@@ -35,7 +36,8 @@ internal static class Screenshots
         var data = Path.Combine(Path.GetTempPath(), "mc200-screenshots", Guid.NewGuid().ToString("N"));
         var links = new NoLinks();
         var clock = new FixedClock(new DateTimeOffset(new DateTime(2026, 12, 19, 18, 42, 0, DateTimeKind.Local)));
-        var shell = new ShellViewModel(new DeploymentStore(data, clock), clock, new SimulatedDeviceStatus(), links);
+        var shell = new ShellViewModel(new DeploymentStore(data, clock), new RadioLibraryStore(Path.Combine(data, "radios"), clock), clock,
+            new SimulatedDeviceStatus(), links);
         var window = new ShellWindow { DataContext = shell, Width = Width, Height = Height, CanResize = false };
         desktop.MainWindow = window;
         window.Opened += (_, _) => Dispatcher.UIThread.Post(async () => await RunAsync(desktop, window, shell, clock, data, outFolder).ConfigureAwait(true));
@@ -50,6 +52,14 @@ internal static class Screenshots
             Directory.CreateDirectory(outFolder);
             var none = CancellationToken.None;
             await shell.InitializeAsync(none).ConfigureAwait(true);
+            await ShotAsync(window, outFolder, "00-home", log).ConfigureAwait(true);
+            await ((HomeViewModel)shell.Screen).RadiosCommand.RunAsync(none).ConfigureAwait(true);
+            await ShotAsync(window, outFolder, "20-radios-empty", log).ConfigureAwait(true);
+            await shell.GoHomeCommand.RunAsync(none).ConfigureAwait(true);
+            ((HomeViewModel)shell.Screen).HelpCommand.Execute(null);
+            await ShotAsync(window, outFolder, "21-help", log).ConfigureAwait(true);
+            await shell.GoHomeCommand.RunAsync(none).ConfigureAwait(true);
+            await ((HomeViewModel)shell.Screen).DeploymentCommand.RunAsync(none).ConfigureAwait(true);
             await ShotAsync(window, outFolder, "01-start", log).ConfigureAwait(true);
 
             ((StartViewModel)shell.Screen).StartPracticeCommand.Execute(null);
@@ -101,9 +111,29 @@ internal static class Screenshots
             shift.EntryText = "";
 
             // Restart: a new shell over the same folder resumes the same record.
-            var restarted = new ShellViewModel(new DeploymentStore(data, clock), clock, new SimulatedDeviceStatus(), new NoLinks());
+            var restarted = new ShellViewModel(new DeploymentStore(data, clock), new RadioLibraryStore(Path.Combine(data, "radios"), clock), clock,
+                new SimulatedDeviceStatus(), new NoLinks());
             window.DataContext = restarted;
             await restarted.InitializeAsync(none).ConfigureAwait(true);
+            await ShotAsync(window, outFolder, "18-home-deployment-open", log).ConfigureAwait(true);
+
+            // A saved radio setup in Radio A, to show a configured card (practice data only).
+            var radioSetup = new RadioSetup
+            {
+                Id = Guid.NewGuid(),
+                Name = "HF Winlink",
+                Radio = RadioCatalog.FixedRadios[1],
+                Interface = new InterfaceChoice(InterfaceKind.SignaLinkUsb),
+            };
+            var library = RadioLibrary.Empty.SaveSetup(radioSetup).Library.AssignSlot(radioSetup.Id, RadioSlot.A).Library;
+            await restarted.Radios.SaveAsync(library, none).ConfigureAwait(true);
+            await ((HomeViewModel)restarted.Screen).RadiosCommand.RunAsync(none).ConfigureAwait(true);
+            await ShotAsync(window, outFolder, "22-radios-setup-in-a", log).ConfigureAwait(true);
+            ((RadioStatusViewModel)restarted.Screen).StopAllCommand.Execute(null);
+            await ShotAsync(window, outFolder, "23-radios-stop-message", log).ConfigureAwait(true);
+            restarted.DismissMessageCommand.Execute(null);
+            await restarted.GoHomeCommand.RunAsync(none).ConfigureAwait(true);
+            await ((HomeViewModel)restarted.Screen).DeploymentCommand.RunAsync(none).ConfigureAwait(true);
             await ShotAsync(window, outFolder, "13-start-resume", log).ConfigureAwait(true);
 
             clock.Now = clock.Now.AddHours(3);

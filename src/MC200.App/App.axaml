@@ -20,6 +20,9 @@
   </Application.Resources>
 
   <Application.DataTemplates>
+    <DataTemplate DataType="vm:HomeViewModel"><views:HomeView/></DataTemplate>
+    <DataTemplate DataType="vm:HelpViewModel"><views:HelpView/></DataTemplate>
+    <DataTemplate DataType="vm:RadioStatusViewModel"><views:RadioStatusView/></DataTemplate>
     <DataTemplate DataType="vm:StartViewModel"><views:StartView/></DataTemplate>
     <DataTemplate DataType="vm:SetupViewModel"><views:SetupView/></DataTemplate>
     <DataTemplate DataType="vm:ShiftViewModel"><views:ShiftView/></DataTemplate>
@@ -98,6 +101,33 @@
     <Style Selector="Button.quiet:pointerover /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="Background" Value="{StaticResource PanelEdge}"/>
       <Setter Property="Foreground" Value="{StaticResource Text}"/>
+    </Style>
+
+    <!-- Home screen tiles (D34). An open deployment gives its tile a thick orange border and the word OPEN. -->
+    <Style Selector="Button.tile">
+      <Setter Property="Padding" Value="24,20"/>
+    </Style>
+    <Style Selector="Button.tile.alert">
+      <Setter Property="BorderBrush" Value="{StaticResource Orange}"/>
+      <Setter Property="BorderThickness" Value="5"/>
+    </Style>
+    <Style Selector="Button.tile.alert:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="BorderBrush" Value="{StaticResource Orange}"/>
+    </Style>
+
+    <!-- Stop transmit: dark red with white capitals, the same everywhere (D18). -->
+    <Style Selector="Button.stop">
+      <Setter Property="Background" Value="{StaticResource Problem}"/>
+      <Setter Property="BorderBrush" Value="#E05252"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    <Style Selector="Button.stop:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource Problem}"/>
+      <Setter Property="BorderBrush" Value="#E05252"/>
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+    </Style>
+    <Style Selector="Button.stop:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#6E1414"/>
     </Style>
 
     <!-- A chosen list item: thick orange border plus a tick in its label (not colour alone). -->
