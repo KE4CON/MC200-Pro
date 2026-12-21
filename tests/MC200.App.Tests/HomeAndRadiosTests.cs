@@ -124,8 +124,9 @@ public sealed class HomeAndRadiosTests : IDisposable
         Assert.All(radios.Cards, c => Assert.Equal(RadioStatusViewModel.NotConnected, c.Setup));
         Assert.All(radios.Cards, c => Assert.Equal("Not yet", c.Tested));
         Assert.Equal("No radio setups saved yet.", radios.SavedSummary);
-        Assert.Equal(["Radio Setup Wizard", "Switch setup", "Winlink (Pat)", "APRS", "MeshCore", "Radio log"], radios.Buttons.Select(b => b.Title));
-        Assert.Equal([true, false, false, false, false, false], radios.Buttons.Select(b => b.IsAvailable));
+        Assert.Equal(["Radio Setup Wizard", "Switch setup", "Set up sockets", "Winlink (Pat)", "APRS", "MeshCore", "Radio log"], radios.Buttons.Select(b => b.Title));
+        Assert.Equal([true, false, true, false, false, false, false], radios.Buttons.Select(b => b.IsAvailable));
+        Assert.All(radios.Cards.Take(2), c => Assert.Equal(BoxFinder.NothingInPlace, c.Detected));
         Assert.Equal(RadioStatusViewModel.SaveOneFirst, radios.Buttons[1].Detail);
     }
 
@@ -147,7 +148,9 @@ public sealed class HomeAndRadiosTests : IDisposable
         var card = Assert.IsType<RadioStatusViewModel>(shell.Screen).Cards[0];
         Assert.Equal("HF Winlink", card.Setup);
         Assert.Equal("Yes: Icom IC-7300, SignaLink USB", card.Configured);
-        Assert.Equal("Not checked yet", card.Detected);
+        // On a computer that is not the tablet, the card says so instead of pretending (D35).
+        Assert.Equal("Detected: not checked. " + UsbDeviceList.NotLinux, card.Detected);
+        Assert.False(card.HasChecks);
         Assert.Equal("Not yet", card.Tested);
         Assert.Equal(RadioStatusViewModel.NotConnected, Assert.IsType<RadioStatusViewModel>(shell.Screen).Cards[1].Setup);
     }

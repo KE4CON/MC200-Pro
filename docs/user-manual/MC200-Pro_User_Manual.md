@@ -137,7 +137,7 @@ Tap **Radios** on the Home screen. The page has one card for each radio, always 
 
 Each card says in words, never with a colored light alone:
 
-- **Detected:** whether the tablet can see the radio's cable. In this version it always says "Not checked yet".
+- **Detected:** whether the tablet can see the radio's box or cable in the USB socket marked for that radio. The chapter "Radio Setups" explains what it says and what to check.
 - **Configured:** which saved setup is in that place, or "No setup in this slot".
 - **Tested:** whether the setup has worked on the air. In this version it always says "Not yet".
 - **Now:** what the radio is doing. In this version it is always "Idle".
@@ -168,7 +168,7 @@ Below the cards, **Radio Setup Wizard** saves a new radio setup and **Switch set
 
 *Save which radio, interface box and settings you use, with notes for the next operator, choose which setup is in Radio A and Radio B, and change or delete saved setups.*
 
-> **In a nutshell** — On the Home screen tap **Radios**, then **Radio Setup Wizard**. Answer nine short questions: the place (Radio A or Radio B), the radio, the interface box, the program, the speed, who sets the frequency, notes, and a name. Check everything and tap **Save setup**. The setup is saved on the unit at once and shows on its Radio A or Radio B card. **Switch setup** moves saved setups between Radio A and Radio B, and there you can also change or delete a setup. Nothing is transmitted.
+> **In a nutshell** — On the Home screen tap **Radios**, then **Radio Setup Wizard**. Answer nine short questions: the place (Radio A or Radio B), the radio, the interface box, the program, the speed, who sets the frequency, notes, and a name. Check everything and tap **Save setup**. The setup is saved on the unit at once and shows on its Radio A or Radio B card. **Switch setup** moves saved setups between Radio A and Radio B, and there you can also change or delete a setup. Each Radio A and Radio B card says whether its box is plugged into the USB socket marked for it; if one is unplugged, an orange note shows and the tablet beeps once. Nothing is transmitted.
 
 
 ## What a Radio Setup Is
@@ -295,11 +295,43 @@ Radios you found in Hamlib's list or typed in, and boxes you added under Other, 
 > **Setups keep working.** — Removing a radio or box only takes it out of the list offered for new setups. A setup that already uses it keeps it, and if you change that setup later the wizard still offers it.
 
 
+## Is the Box Plugged In?
+
+Two of the tablet's <mark class="acro">**Universal Serial Bus (USB)**</mark> sockets are marked **Radio A** and **Radio B**. Plug each radio's box or cable into the socket marked for it. The tablet looks at these two sockets every two seconds and says on each radio card what it sees. It only looks: it never sends anything to the box or the radio.
+
+- **Detected: a sound card is in the Radio A socket**, followed by the name the box gives itself. Every interface box carries the radio's sound, so this means the box is there. The name is the box's own words, for example "USB Audio Device"; the tablet cannot always tell one make of box from another.
+- **Detected: … not found in the Radio A socket.** Orange lines under it list what to check: is it in the socket marked Radio A, is the USB cable pushed in at both ends, is the radio switched on (for a radio's own USB) or the cable to the radio plugged in (for a box), and unplug, wait five seconds and plug in again.
+- **Detected: nothing in the Radio A socket. A sound card is plugged into another socket.** Move it to the socket marked Radio A if it is this radio's box.
+- **Detected: cannot tell yet.** The sockets have not been set up on this tablet. See "Set up the sockets" below.
+- **Detected: not checked.** On a computer that is not the tablet (for example while practicing on a Mac or Windows computer), the sockets are not looked at.
+
+If a box that was found is unplugged, an orange note appears at the top of **every** screen, for example "Radio A: the SignaLink USB was unplugged. Plug it back into the socket marked Radio A.", and the tablet beeps once. The note goes away by itself when the box is plugged back in, or when you tap **OK**.
+
+![Radio A's box was unplugged: the note at the top, and what to check on the card. STOP TRANSMIT is always there.](images/2010-38-radios-unplugged.png)
+
+
+## Set Up the Sockets
+
+The tablet has to learn once which socket is which. You need one radio with its USB cable, or one interface box.
+
+1. On the Radios page, tap **Set up sockets**. Each socket says "set up" or "not set up yet".
+2. Tap **Set up Radio A**.
+3. If anything is plugged into the socket marked Radio A, unplug it. Leave the other sockets as they are. Tap **The socket is empty**.
+4. Plug the radio's USB cable into the socket marked Radio A. Wait five seconds, then tap **It is plugged in**. A message says the socket is set up.
+5. Do the same with **Set up Radio B** and the socket marked Radio B.
+6. Tap **Back** to return to the Radios page.
+
+![Setting up the Radio B socket: plug the cable in, then tap It is plugged in.](images/2010-40-sockets-plug.png)
+
+> **One socket, one radio.** — A socket can never be both Radio A and Radio B: if you plug into the Radio A socket while setting up Radio B, the tablet says so and saves nothing. **Forget it** clears a socket so you can set it up again. If a different kind of box is not seen in a socket that is set up, set that socket up again with that box: the tablet adds it.
+
+
 ## What This Version Does Not Do Yet
 
-- It does not connect to a radio or check that the cable is plugged in: every card says "Detected: Not checked yet" and "Tested: Not yet".
+- It does not connect to a radio: every card says "Tested: Not yet" and "Now: Idle".
 - "The tablet sets the radio (Hamlib)" can be chosen and saved, but it is not yet tried on this tablet. Until a later version tries it, set the frequency on the radio. The IC-7300MK2 also needs Hamlib 4.7 or newer for the tablet to set it.
-- It does not look for the radio and interface box on the USB ports. That comes in the next version, on the tablet itself.
+- Seeing the boxes in the sockets has been tried only in practice, not yet on the tablet with real radios.
+- The wizard does not yet ask you to plug the box in, and the tablet does not yet offer a saved setup when you plug a box in. Both come in the next version.
 
 
 ## Troubleshooting
@@ -314,6 +346,10 @@ Radios you found in Hamlib's list or typed in, and boxes you added under Other, 
 | "Choose how the interface box keys the transmitter." | You chose Other for the box. Tap one of the three ways it keys the transmitter. |
 | "Give the setup a name…" | Type a short name on the name question, then tap **Next**. |
 | **Switch setup** is gray. | No setup has been saved yet. Save one with the Radio Setup Wizard first. |
+| "Detected: cannot tell yet." | The sockets have not been set up on this tablet. On the Radios page tap **Set up sockets** and follow the steps. |
+| "No new sound card appeared." while setting up a socket | The box was not seen. Make sure it is in the right socket and pushed in, wait five seconds, and tap **It is plugged in** again. |
+| "More than one new device appeared." | Two boxes were plugged in at once. Unplug everything except the one box, tap **Cancel**, and start again. |
+| The orange note keeps coming back. | The box is losing its connection. Check the USB cable and try another cable. Tap **OK** to hide the note while you work. |
 | "Nothing changed: the saved setups changed since this screen opened." | Something else changed the saved setups in the meantime. The page now shows them as they are. Look again and tap once more. |
 | "Type the name of the interface box." when renaming a box | A box cannot be left without a name. Type one, then tap **Save name**. |
 | **Radio Setup Wizard** and **Switch setup** are gray and say the saved setups cannot be read. | The saved radio setups and their backup copy were damaged. Nothing new is saved over them. Tell the person who looks after the unit; the message on the Radios page names the folder. |

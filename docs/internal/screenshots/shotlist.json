@@ -208,6 +208,22 @@
    "shows": "Radios and boxes you added, asking before removing the Kenwood TM-D710(G) that VHF packet uses.",
    "kind": "AUTO",
    "source": "37-added-remove-ask.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/2010-38-radios-unplugged.png",
+   "used_by": "2010-radio-setups.json",
+   "shows": "Radios page after Radio A's box was unplugged: the orange note at the top, the not-found line and the four checks; STOP TRANSMIT visible.",
+   "kind": "AUTO",
+   "source": "38-radios-unplugged.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/2010-40-sockets-plug.png",
+   "used_by": "2010-radio-setups.json",
+   "shows": "Set up sockets, teaching Radio B: plug the cable in, then It is plugged in.",
+   "kind": "AUTO",
+   "source": "40-sockets-plug.png"
   }
  ]
 }

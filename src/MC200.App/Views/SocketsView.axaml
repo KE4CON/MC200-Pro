@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MC200.App.ViewModels"
+             x:Class="MC200.App.Views.SocketsView"
+             x:DataType="vm:SocketsViewModel">
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <StackPanel Grid.Row="0">
+      <TextBlock Classes="title" Text="Set up sockets"/>
+      <TextBlock Classes="muted" TextWrapping="Wrap"
+                 Text="Teach this tablet which USB socket is marked Radio A and which Radio B. You need one radio and its USB cable. Do this once."/>
+    </StackPanel>
+
+    <Border Grid.Row="1" Classes="panel" Margin="0,12,0,0" IsVisible="{Binding HasNotice}">
+      <TextBlock Text="{Binding Notice}" TextWrapping="Wrap"/>
+    </Border>
+
+    <!-- Choosing which socket to set up; each with its state in words. -->
+    <StackPanel Grid.Row="2" Spacing="12" Margin="0,16,0,0" IsVisible="{Binding IsChoosing}">
+      <Border Classes="panel" Padding="16,8">
+        <Grid ColumnDefinitions="*,12,Auto,12,Auto">
+          <TextBlock Text="{Binding StatusA}" FontSize="24" VerticalAlignment="Center"/>
+          <Button Grid.Column="2" Classes="primary" Content="Set up Radio A" MinWidth="240" Command="{Binding TeachACommand}"/>
+          <Button Grid.Column="4" Classes="quiet" Content="Forget it" MinWidth="160" Command="{Binding ClearACommand}"/>
+        </Grid>
+      </Border>
+      <Border Classes="panel" Padding="16,8">
+        <Grid ColumnDefinitions="*,12,Auto,12,Auto">
+          <TextBlock Text="{Binding StatusB}" FontSize="24" VerticalAlignment="Center"/>
+          <Button Grid.Column="2" Classes="primary" Content="Set up Radio B" MinWidth="240" Command="{Binding TeachBCommand}"/>
+          <Button Grid.Column="4" Classes="quiet" Content="Forget it" MinWidth="160" Command="{Binding ClearBCommand}"/>
+        </Grid>
+      </Border>
+    </StackPanel>
+
+    <!-- Teaching one socket: one instruction and one button at a time. -->
+    <Border Grid.Row="2" Classes="panel" Margin="0,16,0,0" Padding="24" IsVisible="{Binding IsTeaching}" VerticalAlignment="Top">
+      <StackPanel Spacing="20">
+        <TextBlock Text="{Binding Instruction}" FontSize="26" TextWrapping="Wrap"/>
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <Button Grid.Column="0" Classes="quiet" Content="Cancel" MinWidth="180" Command="{Binding CancelCommand}"/>
+          <Button Grid.Column="2" Classes="primary" Content="{Binding ButtonText}" MinWidth="320" Command="{Binding StepCommand}"/>
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <Grid Grid.Row="3" ColumnDefinitions="Auto,*" Margin="0,16,0,0">
+      <Button Grid.Column="0" Classes="quiet" Content="Back" Command="{Binding BackCommand}"/>
+    </Grid>
+  </Grid>
+</UserControl>

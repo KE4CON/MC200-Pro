@@ -102,7 +102,7 @@ public static class BoxFinder
             return new BoxCheck(
                 BoxOutcome.InAnotherSocket,
                 $"Detected: nothing in the {place} socket. A sound card is plugged into {where}.",
-                [$"If that is the {box} for {place}, move it to the socket marked {place}.", .. checks],
+                [$"If it is this radio's box, move it to the {place} socket.", .. checks],
                 inSocket);
         }
 
@@ -185,21 +185,16 @@ public static class BoxFinder
 
     private static List<string> WhatToCheck(RadioSetup setup, string place)
     {
+        // Short, one line each on the card, so the card's STOP TRANSMIT stays on the screen.
         var checks = new List<string>
         {
-            $"Is the USB cable plugged into the socket marked {place}?",
-            "Is the USB cable pushed in all the way at both ends?",
+            $"In the socket marked {place}?",
+            "USB cable pushed in at both ends?",
+            setup.Interface.Kind == InterfaceKind.RadioOwnUsb
+                ? $"{setup.Radio.DisplayName} switched on?"
+                : "Cable to the radio plugged in?",
+            "Unplug, wait 5 seconds, plug in again.",
         };
-        if (setup.Interface.Kind == InterfaceKind.RadioOwnUsb)
-        {
-            checks.Add($"Is the {setup.Radio.DisplayName} switched on?");
-        }
-        else
-        {
-            checks.Add($"Is the cable from the {setup.Interface.DisplayName} to the radio plugged in?");
-        }
-
-        checks.Add("Unplug the USB cable, wait five seconds, and plug it in again.");
         return checks;
     }
 }

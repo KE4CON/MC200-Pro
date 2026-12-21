@@ -102,7 +102,7 @@
     {"image": {"path": "images/1010-22-radios-setup-in-a.png", "caption": "The Radios page with a saved setup, \"HF Winlink\", in Radio A."}},
     {"p": "Each card says in words, never with a colored light alone:"},
     {"bullets": [
-      "**Detected:** whether the tablet can see the radio's cable. In this version it always says \"Not checked yet\".",
+      "**Detected:** whether the tablet can see the radio's box or cable in the USB socket marked for that radio. The chapter \"Radio Setups\" explains what it says and what to check.",
       "**Configured:** which saved setup is in that place, or \"No setup in this slot\".",
       "**Tested:** whether the setup has worked on the air. In this version it always says \"Not yet\".",
       "**Now:** what the radio is doing. In this version it is always \"Idle\"."
