@@ -55,6 +55,18 @@ public sealed class RadioWizardTests : IDisposable
         Assert.Equal(expected, w.Step);
     }
 
+    /// <summary>
+    /// The plug-in step (D35). These tests run off the tablet, where the socket cannot be looked at, so the step says so
+    /// and Next goes on to the program question.
+    /// </summary>
+    private static async Task PlugInAsync(RadioWizardViewModel w)
+    {
+        Next(w, RadioWizardStep.PlugIn);
+        await w.PendingLook!;
+        Assert.StartsWith("Not checked: ", w.PlugWords, StringComparison.Ordinal);
+        Next(w, RadioWizardStep.Program);
+    }
+
     /// <summary>The D710-style example from the plan, but with an IC-7300 and a SignaLink, all the way to Save.</summary>
     private static async Task SaveIc7300Async(RadioWizardViewModel w, string name, string? slot = null)
     {
@@ -67,7 +79,7 @@ public sealed class RadioWizardTests : IDisposable
         Pick(w, w.RadioChoices, "Icom IC-7300");
         Next(w, RadioWizardStep.Interface);
         Pick(w, w.InterfaceChoices, "SignaLink USB");
-        Next(w, RadioWizardStep.Program);
+        await PlugInAsync(w);
         Next(w, RadioWizardStep.Speed);
         Next(w, RadioWizardStep.FrequencyControl);
         Next(w, RadioWizardStep.Notes);
@@ -82,12 +94,12 @@ public sealed class RadioWizardTests : IDisposable
     private async Task<RadioLibrary> SavedAsync() => (await new RadioLibraryStore(RadiosFolder).LoadAsync(None)).Library;
 
     [Fact]
-    public async Task The_wizard_asks_nine_questions_in_order_and_saves_the_setup_in_its_place()
+    public async Task The_wizard_asks_its_questions_in_order_and_saves_the_setup_in_its_place()
     {
         var shell = await OpenAsync();
         var w = await WizardAsync(shell);
         Assert.Equal("Radio Setup Wizard", shell.ScreenName);
-        Assert.Equal("Step 1 of 9", w.StepText);
+        Assert.Equal("Step 1 of 10", w.StepText);
         Assert.Equal(RadioSlot.A, w.ChosenSlot);
         Assert.Equal(["Icom IC-705", "Icom IC-7300", "Icom IC-7300MK2", "Yaesu FT-891", RadioWizardViewModel.SearchHamlib, RadioWizardViewModel.TypeRadio],
             w.RadioChoices.Select(c => c.Title));
@@ -160,7 +172,7 @@ public sealed class RadioWizardTests : IDisposable
         w.OtherBoxName = "RigBlaster Advantage";
         Assert.Equal(RadioSetupRules.MissingKeying, w.Blocker);
         Pick(w, w.KeyingChoices, RadioCatalog.KeyingName(KeyingMethod.UsbSignal));
-        Next(w, RadioWizardStep.Program);
+        await PlugInAsync(w);
         Next(w, RadioWizardStep.Speed);
         Next(w, RadioWizardStep.FrequencyControl);
         Pick(w, w.TuningChoices, "The tablet sets the radio (Hamlib)");
@@ -229,7 +241,7 @@ public sealed class RadioWizardTests : IDisposable
         Pick(w, w.RadioChoices, "Icom IC-705");
         Next(w, RadioWizardStep.Interface);
         Pick(w, w.InterfaceChoices, "Radio's own USB");
-        Next(w, RadioWizardStep.Program);
+        await PlugInAsync(w);
         Next(w, RadioWizardStep.Speed);
         Pick(w, w.SpeedChoices, "9600 baud");
         Assert.Equal(RadioSetupRules.FastSpeed, w.Warning);
@@ -351,7 +363,7 @@ public sealed class RadioWizardTests : IDisposable
         Pick(w, w.InterfaceChoices, "Other");
         w.OtherBoxName = "RigBlaster Advantage";
         Pick(w, w.KeyingChoices, RadioCatalog.KeyingName(KeyingMethod.RadioControlCable));
-        Next(w, RadioWizardStep.Program);
+        await PlugInAsync(w);
         Next(w, RadioWizardStep.Speed);
         Next(w, RadioWizardStep.FrequencyControl);
         Pick(w, w.TuningChoices, "The tablet sets the radio (Hamlib)");
@@ -388,12 +400,13 @@ public sealed class RadioWizardTests : IDisposable
         Assert.Null(w.Warning); // its own place is not "taken"
 
         // Change the name and the speed only, then save from the review.
-        for (var i = 0; i < 4; i++)
+        for (var i = 0; i < 2; i++)
         {
             w.NextCommand.Execute(null);
         }
 
-        Assert.Equal(RadioWizardStep.Speed, w.Step);
+        await PlugInAsync(w);
+        Next(w, RadioWizardStep.Speed);
         Pick(w, w.SpeedChoices, "9600 baud");
         for (var i = 0; i < 3; i++)
         {

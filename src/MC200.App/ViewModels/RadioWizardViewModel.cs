@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 using System.Collections.ObjectModel;
+using MC200.Engine.Devices;
 using MC200.Engine.Radios;
 
 namespace MC200.App.ViewModels;
@@ -10,6 +11,9 @@ public enum RadioWizardStep
     Slot,
     Radio,
     Interface,
+
+    /// <summary>"Plug the box into the Radio B socket now" (D35); left out for the DigiRig Zero inside the unit.</summary>
+    PlugIn,
     Program,
     Speed,
     FrequencyControl,
@@ -69,6 +73,8 @@ public sealed class RadioWizardViewModel : ViewModelBase
     public const string ChooseBox = "Choose the interface box.";
     public const string Mk2Detail = "Needs Hamlib 4.7 or newer for the tablet to tune it.";
     public const int MaxSearchResults = 30;
+    public const string PlugOrSkip = "Plug the box in, or tap \"Skip this check\".";
+    public const string Checking = "Checking the socket…";
 
     private static readonly RadioWizardStep[] Steps = Enum.GetValues<RadioWizardStep>();
     private readonly ShellViewModel _shell;
@@ -95,6 +101,10 @@ public sealed class RadioWizardViewModel : ViewModelBase
     private IReadOnlyList<HamlibRig>? _hamlibRigs;
     private string? _hamlibProblem;
     private bool _isReadingHamlib;
+    private BoxSeen? _seen;
+    private bool _plugSkipped;
+    private bool _plugCannotCheck;
+    private string _plugWords = Checking;
 
     /// <summary>Opens the wizard for a new setup, or, with <paramref name="editing"/>, with a saved setup's answers filled in.</summary>
     public RadioWizardViewModel(ShellViewModel shell, RadioLibrary library, IHamlibRigSource rigSource, RadioSetup? editing = null)
@@ -155,6 +165,11 @@ public sealed class RadioWizardViewModel : ViewModelBase
         HelpCommand = new RelayCommand(() => ShowHelp = !ShowHelp);
         ChooseCommand = new RelayCommand(p => Choose(p as WizardChoice));
         SaveCommand = new AsyncCommand(SaveAsync, () => Step == RadioWizardStep.Review, p => Problem = p);
+        SkipPlugCommand = new RelayCommand(() =>
+        {
+            _plugSkipped = true;
+            Next();
+        });
         if (editing is not null)
         {
             FillIn(editing);
@@ -194,6 +209,12 @@ public sealed class RadioWizardViewModel : ViewModelBase
 
     public AsyncCommand SaveCommand { get; }
 
+    /// <summary>Goes on without checking the box, for when it is not at hand. It can be checked by changing the setup later.</summary>
+    public RelayCommand SkipPlugCommand { get; }
+
+    /// <summary>The look at the socket asked for when the plug-in step opens, so tests can wait for it.</summary>
+    internal Task? PendingLook { get; private set; }
+
     /// <summary>The reading of Hamlib's list that is under way, so tests can wait for it.</summary>
     internal Task? PendingRead { get; private set; }
 
@@ -208,6 +229,11 @@ public sealed class RadioWizardViewModel : ViewModelBase
                 Problem = null;
                 _triedNext = false;
                 RaiseAll();
+                if (value == RadioWizardStep.PlugIn)
+                {
+                    // Look at once rather than waiting up to two seconds for the window's timer.
+                    PendingLook = _shell.CheckBoxesAsync(CancellationToken.None);
+                }
             }
         }
     }
@@ -226,13 +252,28 @@ public sealed class RadioWizardViewModel : ViewModelBase
 
     public string HelpButtonText => ShowHelp ? "Hide help" : "Help";
 
-    public string StepText => $"Step {Array.IndexOf(Steps, Step) + 1} of {Steps.Length}";
+    /// <summary>The steps for the answers so far: the plug-in step is left out for a box inside the unit.</summary>
+    private RadioWizardStep[] VisibleSteps =>
+        ChosenInterface?.Kind == InterfaceKind.DigiRigZero ? [.. Steps.Where(s => s != RadioWizardStep.PlugIn)] : Steps;
+
+    public string StepText => $"Step {Array.IndexOf(VisibleSteps, Step) + 1} of {VisibleSteps.Length}";
 
     public bool IsSlotStep => Step == RadioWizardStep.Slot;
 
     public bool IsRadioStep => Step == RadioWizardStep.Radio;
 
     public bool IsInterfaceStep => Step == RadioWizardStep.Interface;
+
+    public bool IsPlugInStep => Step == RadioWizardStep.PlugIn;
+
+    /// <summary>What the tablet sees in the socket now, in words, on the plug-in step.</summary>
+    public string PlugWords
+    {
+        get => _plugWords;
+        private set => Set(ref _plugWords, value);
+    }
+
+    public bool IsBoxFound => _seen is not null;
 
     public bool IsProgramStep => Step == RadioWizardStep.Program;
 
@@ -253,6 +294,7 @@ public sealed class RadioWizardViewModel : ViewModelBase
         RadioWizardStep.Slot => "Which place is this setup for?",
         RadioWizardStep.Radio => "Which radio?",
         RadioWizardStep.Interface => "Which interface box connects the radio to the tablet?",
+        RadioWizardStep.PlugIn => $"Plug the box into the {PlaceOrSocket} socket now",
         RadioWizardStep.Program => "What is this setup for?",
         RadioWizardStep.Speed => "Which packet speed?",
         RadioWizardStep.FrequencyControl => "Who sets the radio's frequency?",
@@ -270,6 +312,9 @@ public sealed class RadioWizardViewModel : ViewModelBase
                                  + "The IC-7300MK2 needs Hamlib 4.7 or newer for the tablet to set it.",
         RadioWizardStep.Interface => "The box or cable between the radio and the tablet. \"Radio's own USB\" is the single USB cable of radios with a built-in sound card, such as the three Icoms. "
                                      + "If your box is not listed, tap Other and say how it keys the transmitter; it is remembered for next time.",
+        RadioWizardStep.PlugIn => $"Plug the box's USB cable into the socket marked {PlaceOrSocket} on the case. The tablet looks every two seconds and says what it sees; it only looks and never sends anything to the radio. "
+                                  + "What the box says about itself is saved with the setup, so the tablet can offer this setup when that box is plugged in later. "
+                                  + "If the box is not at hand, tap \"Skip this check\"; you can check it later by changing the setup.",
         RadioWizardStep.Program => "Only Pat with Dire Wolf is offered for now. APRS, Winlink Express and others come in later steps.",
         RadioWizardStep.Speed => "Choose 1200 unless you know the radio, the box and the station you will connect to all do 9600.",
         RadioWizardStep.FrequencyControl => "\"I set the radio myself\" always works. The tablet can set radios that Hamlib knows, over the control cable. " + NotYetTried,
@@ -450,6 +495,7 @@ public sealed class RadioWizardViewModel : ViewModelBase
         Speed = SelectedValue(SpeedChoices) as PacketSpeed? ?? PacketSpeed.Baud1200,
         FrequencyControl = SelectedValue(TuningChoices) as FrequencyControl? ?? FrequencyControl.Manual,
         Notes = new SetupNotes(SignaLinkTx, SignaLinkRx, SignaLinkDelay, Cable, DataPort, OtherNote),
+        Seen = ChosenInterface?.Kind == InterfaceKind.DigiRigZero ? null : _seen,
     };
 
     /// <summary>Why Next is not available on this step, in words; null when it is.</summary>
@@ -466,6 +512,7 @@ public sealed class RadioWizardViewModel : ViewModelBase
                     : errors.FirstOrDefault(e => e is RadioSetupRules.MissingRadio or RadioSetupRules.RadioTooLong),
                 RadioWizardStep.Interface => SelectedValue(InterfaceChoices) is null ? ChooseBox
                     : errors.FirstOrDefault(e => e is RadioSetupRules.MissingBoxName or RadioSetupRules.BoxNameTooLong or RadioSetupRules.MissingKeying),
+                RadioWizardStep.PlugIn => _seen is null && !_plugCannotCheck && !_plugSkipped ? PlugOrSkip : null,
                 RadioWizardStep.FrequencyControl => errors.FirstOrDefault(e => e == RadioSetupRules.CannotTune),
                 RadioWizardStep.Notes => errors.FirstOrDefault(e => e == RadioSetupRules.NoteTooLong),
                 RadioWizardStep.Name => errors.FirstOrDefault(e => e is RadioSetupRules.MissingName or RadioSetupRules.NameTooLong),
@@ -518,6 +565,9 @@ public sealed class RadioWizardViewModel : ViewModelBase
                 new("Place", ChosenSlot is { } slot ? SlotName(slot) + (WouldReplace is { } other ? $" (instead of \"{other.Name}\")" : "") : ""),
                 new("Radio", d.Radio.DisplayName + (d.Radio.Source == RadioSource.Typed ? " (typed in)" : "")),
                 new("Interface box", d.Interface.DisplayName),
+                new("Box checked", d.Interface.Kind == InterfaceKind.DigiRigZero ? "Inside the unit"
+                    : d.Seen is { } seen ? "Yes: " + seen.Description + (seen.HasSerialPort ? ", with a serial port" : "")
+                    : _plugSkipped ? "Skipped" : "Not checked"),
             };
             if (d.Interface.Kind == InterfaceKind.Other)
             {
@@ -582,6 +632,56 @@ public sealed class RadioWizardViewModel : ViewModelBase
         _dataPort = setup.Notes.DataPort ?? "";
         _otherNote = setup.Notes.Other ?? "";
         _setupName = setup.Name;
+        _seen = setup.Seen;
+        if (_seen is not null)
+        {
+            _plugWords = "Checked before: " + _seen.Description + ". Plug it in to check again, or tap Next.";
+        }
+    }
+
+    private string PlaceOrSocket => ChosenSlot is { } slot ? SlotName(slot) : "marked";
+
+    /// <summary>
+    /// Called by the shell with each look at the USB sockets (every 2 seconds) while the plug-in step is open (D35).
+    /// Remembers what the box in this place's socket says about itself. Reads only.
+    /// </summary>
+    internal void Look(UsbListing listing, IReadOnlyList<string> socketPorts, IReadOnlyList<string> otherSocketPorts)
+    {
+        ArgumentNullException.ThrowIfNull(listing);
+        if (Step != RadioWizardStep.PlugIn || ChosenSlot is not { } slot)
+        {
+            return;
+        }
+
+        var place = SlotName(slot);
+        _plugCannotCheck = false;
+        if (listing.Problem is { } problem)
+        {
+            _plugCannotCheck = true;
+            PlugWords = "Not checked: " + problem + " Tap Next.";
+        }
+        else if (socketPorts.Count == 0)
+        {
+            _plugCannotCheck = true;
+            PlugWords = $"The {place} socket has not been set up on this tablet, so the box cannot be checked. Tap Next, and set the sockets up later on the Radios page (Set up sockets).";
+        }
+        else if (BoxFinder.SeenIn(listing, socketPorts) is { } seen)
+        {
+            _seen = seen;
+            PlugWords = $"Found: a sound card is in the {place} socket ({seen.Description}{(seen.HasSerialPort ? ", with a serial port" : "")}). Tap Next.";
+        }
+        else if (BoxFinder.SeenIn(listing, otherSocketPorts) is not null)
+        {
+            PlugWords = $"A sound card is in the {SlotName(slot == RadioSlot.A ? RadioSlot.B : RadioSlot.A)} socket, not the {place} socket. Move it to the socket marked {place}.";
+        }
+        else
+        {
+            PlugWords = $"Not seen yet. Plug the box's USB cable into the socket marked {place}. If it is plugged in, check the radio is on and the cable is pushed in at both ends.";
+        }
+
+        Raise(nameof(IsBoxFound));
+        Raise(nameof(Review));
+        RaiseChecks();
     }
 
     private static void SelectValue(IEnumerable<WizardChoice> choices, object value)
@@ -619,14 +719,15 @@ public sealed class RadioWizardViewModel : ViewModelBase
 
     private void Back()
     {
-        var index = Array.IndexOf(Steps, Step);
-        if (index == 0)
+        var steps = VisibleSteps;
+        var at = Array.IndexOf(steps, Step);
+        if (at == 0)
         {
             CancelCommand.Execute(null);
         }
         else
         {
-            Step = Steps[index - 1];
+            Step = steps[at - 1];
         }
     }
 
@@ -640,7 +741,8 @@ public sealed class RadioWizardViewModel : ViewModelBase
         }
 
         _triedNext = false;
-        Step = Steps[Array.IndexOf(Steps, Step) + 1];
+        var steps = VisibleSteps;
+        Step = steps[Array.IndexOf(steps, Step) + 1];
     }
 
     private void Choose(WizardChoice? choice)
@@ -655,6 +757,14 @@ public sealed class RadioWizardViewModel : ViewModelBase
         foreach (var c in list)
         {
             c.IsSelected = ReferenceEquals(c, choice);
+        }
+
+        if (ReferenceEquals(list, InterfaceChoices) || ReferenceEquals(list, SlotChoices))
+        {
+            // Another box, or another socket: check it again.
+            _seen = null;
+            _plugSkipped = false;
+            _plugWords = Checking;
         }
 
         if (ReferenceEquals(list, RadioChoices))
@@ -787,7 +897,7 @@ public sealed class RadioWizardViewModel : ViewModelBase
         foreach (var name in new[]
                  {
                      nameof(StepText), nameof(IsSlotStep), nameof(IsRadioStep), nameof(IsInterfaceStep), nameof(IsProgramStep),
-                     nameof(IsSpeedStep), nameof(IsFrequencyStep), nameof(IsNotesStep), nameof(IsNameStep), nameof(IsReviewStep),
+                     nameof(IsSpeedStep), nameof(IsFrequencyStep), nameof(IsPlugInStep), nameof(PlugWords), nameof(IsBoxFound), nameof(IsNotesStep), nameof(IsNameStep), nameof(IsReviewStep),
                      nameof(ShowNext), nameof(Question), nameof(HelpText), nameof(Review), nameof(IsSearchChosen), nameof(IsTypeChosen),
                      nameof(IsNewOtherBoxChosen), nameof(IsSignaLinkChosen), nameof(WouldReplace), nameof(SearchSummary),
                  })

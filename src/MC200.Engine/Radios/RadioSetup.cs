@@ -41,6 +41,34 @@ public sealed record SetupNotes(
 }
 
 /// <summary>
+/// What the setup's box said about itself when the wizard saw it in its socket (D35): learned from the box, never
+/// copied from the web (P2). Used to offer this setup when a box like it is plugged in. Look-alike boxes (two
+/// SignaLinks) give the same words, so a match is only an offer, never a switch.
+/// </summary>
+public sealed record BoxSeen(string VendorId, string ProductId, string? Maker, string? Product, bool HasSerialPort)
+{
+    /// <summary>The box's own words for the screen, or its codes when it gives none.</summary>
+    public string Description => (Maker, Product) switch
+    {
+        (null, null) => $"USB device {VendorId}:{ProductId}",
+        (null, var p) => p!,
+        (var m, null) => m!,
+        var (m, p) => p!.StartsWith(m!, StringComparison.OrdinalIgnoreCase) ? p : $"{m} {p}",
+    };
+
+    /// <summary>Same kind of box: the same codes and words, ignoring case, and both with or both without a serial port.</summary>
+    public bool IsSameKindAs(BoxSeen other)
+    {
+        ArgumentNullException.ThrowIfNull(other);
+        return string.Equals(VendorId, other.VendorId, StringComparison.OrdinalIgnoreCase)
+               && string.Equals(ProductId, other.ProductId, StringComparison.OrdinalIgnoreCase)
+               && string.Equals(Maker, other.Maker, StringComparison.OrdinalIgnoreCase)
+               && string.Equals(Product, other.Product, StringComparison.OrdinalIgnoreCase)
+               && HasSerialPort == other.HasSerialPort;
+    }
+}
+
+/// <summary>
 /// One saved radio setup (the work plan's "profile"): which radio, which box, which program and speed,
 /// who tunes, and notes. Immutable; the library saves every change at once. Saving it never transmits.
 /// </summary>
@@ -54,4 +82,7 @@ public sealed record RadioSetup
     public PacketSpeed Speed { get; init; } = PacketSpeed.Baud1200;
     public FrequencyControl FrequencyControl { get; init; } = FrequencyControl.Manual;
     public SetupNotes Notes { get; init; } = SetupNotes.None;
+
+    /// <summary>What the box said about itself when the wizard last saw it, or null if it was not checked (older saves too).</summary>
+    public BoxSeen? Seen { get; init; }
 }

@@ -168,7 +168,7 @@ Below the cards, **Radio Setup Wizard** saves a new radio setup and **Switch set
 
 *Save which radio, interface box and settings you use, with notes for the next operator, choose which setup is in Radio A and Radio B, and change or delete saved setups.*
 
-> **In a nutshell** — On the Home screen tap **Radios**, then **Radio Setup Wizard**. Answer nine short questions: the place (Radio A or Radio B), the radio, the interface box, the program, the speed, who sets the frequency, notes, and a name. Check everything and tap **Save setup**. The setup is saved on the unit at once and shows on its Radio A or Radio B card. **Switch setup** moves saved setups between Radio A and Radio B, and there you can also change or delete a setup. Each Radio A and Radio B card says whether its box is plugged into the USB socket marked for it; if one is unplugged, an orange note shows and the tablet beeps once. Nothing is transmitted.
+> **In a nutshell** — On the Home screen tap **Radios**, then **Radio Setup Wizard**. Answer ten short steps: the place (Radio A or Radio B), the radio, the interface box, plugging the box in, the program, the speed, who sets the frequency, notes, and a name. Check everything and tap **Save setup**. The setup is saved on the unit at once and shows on its Radio A or Radio B card. **Switch setup** moves saved setups between Radio A and Radio B, and there you can also change or delete a setup. Each Radio A and Radio B card says whether its box is plugged into the USB socket marked for it; if one is unplugged, an orange note shows and the tablet beeps once. Nothing is transmitted.
 
 
 ## What a Radio Setup Is
@@ -186,20 +186,23 @@ The tablet has two radio places, labeled on the panel: **Radio A**, normally the
 2. **Which place is this setup for?** Tap **Radio A** or **Radio B**. The free place is already chosen for you. Tap **Next**.
 3. **Which radio?** Tap your radio. The Icom IC-705, IC-7300, IC-7300MK2 and Yaesu FT-891 are always at the top; radios you added before follow, marked "(added by you)". If yours is not listed, see "A Radio That Is Not Listed" below. Tap **Next**.
 4. **Which interface box connects the radio to the tablet?** Tap SignaLink USB, DigiRig Mobile, DigiRig Zero or Radio's own USB (the single <mark class="acro">**Universal Serial Bus (USB)**</mark> cable of a radio with a built-in sound card, such as the three Icoms). For any other box, see "An Interface Box That Is Not Listed". Tap **Next**.
-5. **What is this setup for?** Pat with Dire Wolf (Winlink email over packet radio) is already chosen; it is the only program for now. Tap **Next**.
-6. **Which packet speed?** 1200 baud is already chosen. Choose 9600 baud only if the radio, the box and the station you will connect to all support it. Tap **Next**.
-7. **Who sets the radio's frequency?** "I set the radio myself" is already chosen and always works. Tap **Next**.
-8. **Notes for the next operator.** Fill in what helps, or leave them blank; see "Notes for the Next Operator". Tap **Next**.
-9. **Name this setup.** Type a short name, for example HF Winlink. Tap **Next**.
-10. **Check everything, then save.** Every answer is listed. Tap **Back** to change one, or tap **Save setup**.
+5. **Plug the box into the Radio A socket now** (or Radio B). Plug the box's USB cable into the socket marked for this place. Within two seconds the tablet says "Found: a sound card is in the Radio A socket" with the name the box gives itself, and remembers it with the setup. Tap **Next**. If the box is not at hand, tap **Skip this check**. This step is left out for the DigiRig Zero, which is inside the unit.
+6. **What is this setup for?** Pat with Dire Wolf (Winlink email over packet radio) is already chosen; it is the only program for now. Tap **Next**.
+7. **Which packet speed?** 1200 baud is already chosen. Choose 9600 baud only if the radio, the box and the station you will connect to all support it. Tap **Next**.
+8. **Who sets the radio's frequency?** "I set the radio myself" is already chosen and always works. Tap **Next**.
+9. **Notes for the next operator.** Fill in what helps, or leave them blank; see "Notes for the Next Operator". Tap **Next**.
+10. **Name this setup.** Type a short name, for example HF Winlink. Tap **Next**.
+11. **Check everything, then save.** Every answer is listed. Tap **Back** to change one, or tap **Save setup**.
 
 ![The first question. Radio A already has a setup, so the free Radio B is chosen.](images/2010-24-wizard-place.png)
 
-As in the deployment set-up, each question shows "Step 1 of 9" and so on, a **Help** button at the top right explains it, and **Back** and **Cancel** are at the bottom left. **Cancel** goes back to the Radios page and saves nothing. While you are in the wizard, **Home** on the bottom bar is gray, so a stray tap cannot lose your answers.
+As in the deployment set-up, each question shows "Step 1 of 10" and so on, a **Help** button at the top right explains it, and **Back** and **Cancel** are at the bottom left. **Cancel** goes back to the Radios page and saves nothing. While you are in the wizard, **Home** on the bottom bar is gray, so a stray tap cannot lose your answers.
 
 If you tap **Next** without answering, a dark red box says what is needed, and you stay on that question.
 
 ![Choosing the interface box. The chosen one has an orange border and a check mark.](images/2010-27-wizard-interface.png)
+
+![The plug-in step: the box was found in the Radio B socket.](images/2010-41-wizard-plug-in.png)
 
 ![The speed question, with 1200 baud chosen.](images/2010-28-wizard-speed.png)
 
@@ -303,13 +306,25 @@ Two of the tablet's <mark class="acro">**Universal Serial Bus (USB)**</mark> soc
 
 - **Detected: a sound card is in the Radio A socket**, followed by the name the box gives itself. Every interface box carries the radio's sound, so this means the box is there. The name is the box's own words, for example "USB Audio Device"; the tablet cannot always tell one make of box from another.
 - **Detected: … not found in the Radio A socket.** Orange lines under it list what to check: is it in the socket marked Radio A, is the USB cable pushed in at both ends, is the radio switched on (for a radio's own USB) or the cable to the radio plugged in (for a box), and unplug, wait five seconds and plug in again.
-- **Detected: nothing in the Radio A socket. A sound card is plugged into another socket.** Move it to the socket marked Radio A if it is this radio's box.
+- **Detected: nothing in the Radio A socket. A sound card is plugged into another socket.** Move it to the socket marked Radio A if it is this radio's box. A box in the Radio B socket counts as Radio B's box when Radio B has a setup, so it is not mentioned here.
 - **Detected: cannot tell yet.** The sockets have not been set up on this tablet. See "Set up the sockets" below.
 - **Detected: not checked.** On a computer that is not the tablet (for example while practicing on a Mac or Windows computer), the sockets are not looked at.
 
 If a box that was found is unplugged, an orange note appears at the top of **every** screen, for example "Radio A: the SignaLink USB was unplugged. Plug it back into the socket marked Radio A.", and the tablet beeps once. The note goes away by itself when the box is plugged back in, or when you tap **OK**.
 
 ![Radio A's box was unplugged: the note at the top, and what to check on the card. STOP TRANSMIT is always there.](images/2010-38-radios-unplugged.png)
+
+
+## When You Plug a Box In
+
+When you plug a box into the Radio A or Radio B socket during a shift, and it gives the same name as the box of a saved setup that is not in that place, an orange note offers that setup, for example "Put VHF packet in Radio A?" (with the setup's name in quotation marks). Tap **Yes** to put it there, or **Not now** to leave everything as it is. The tablet never switches setups on its own.
+
+- Only setups whose box was found in the wizard's plug-in step are offered. A setup saved with **Skip this check**, or before this version, is not offered until you change it and check the box.
+- Two boxes of the same make, for example two SignaLinks, give the same name. Then every setup with that kind of box is offered, one button each, and you choose.
+- **Yes** only changes which setup is in the place. The setup that was there stays saved, and if the offered setup was in the other place, that place is left empty; the message says so.
+- Nothing is offered for a box that is already plugged in when the program starts, or while the Radio Setup Wizard is open.
+
+![A box like the one in "VHF packet" was plugged into the Radio A socket: Yes or Not now.](images/2010-42-radios-offer.png)
 
 
 ## Set Up the Sockets
@@ -333,7 +348,7 @@ The tablet has to learn once which socket is which. You need one radio with its 
 - It does not connect to a radio: every card says "Tested: Not yet" and "Now: Idle".
 - "The tablet sets the radio (Hamlib)" can be chosen and saved, but it is not yet tried on this tablet. Until a later version tries it, set the frequency on the radio. The IC-7300MK2 also needs Hamlib 4.7 or newer for the tablet to set it.
 - Seeing the boxes in the sockets has been tried only in practice, not yet on the tablet with real radios.
-- The wizard does not yet ask you to plug the box in, and the tablet does not yet offer a saved setup when you plug a box in. Both come in the next version.
+- The tablet tells boxes apart only by the name they give and the socket they are in. What Jim's own radios and boxes give as their names is read on the tablet in a later step.
 
 
 ## Troubleshooting
@@ -351,6 +366,8 @@ The tablet has to learn once which socket is which. You need one radio with its 
 | "Detected: cannot tell yet." | The sockets have not been set up on this tablet. On the Radios page tap **Set up sockets** and follow the steps. |
 | "No new sound card appeared." while setting up a socket | The box was not seen. Make sure it is in the right socket and pushed in, wait five seconds, and tap **It is plugged in** again. |
 | "More than one new device appeared." | Two boxes were plugged in at once. Unplug everything except the one box, tap **Cancel**, and start again. |
+| The plug-in step keeps saying "Not seen yet". | Check the cable is in the socket marked for this place and pushed in, and that the radio is switched on (for a radio's own USB). If the box is not at hand, tap **Skip this check**; you can check it later with Change on Switch setup. |
+| A box is plugged in but nothing is offered. | The setup was saved without checking its box, or it is already in that place. On Switch setup tap **Change** for that setup, go to the plug-in step with the box plugged in, and save. |
 | The orange note keeps coming back. | The box is losing its connection. Check the USB cable and try another cable. Tap **OK** to hide the note while you work. |
 | "Nothing changed: the saved setups changed since this screen opened." | Something else changed the saved setups in the meantime. The page now shows them as they are. Look again and tap once more. |
 | "Type the name of the interface box." when renaming a box | A box cannot be left without a name. Type one, then tap **Save name**. |

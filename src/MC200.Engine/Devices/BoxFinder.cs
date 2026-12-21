@@ -58,7 +58,11 @@ public static class BoxFinder
 
     public const string TooMany = "More than one new device appeared. Unplug everything except the one box, then try again.";
 
-    public static BoxCheck Check(RadioSlot slot, RadioSetup? setup, UsbListing listing, IReadOnlyList<string> socketPorts, IReadOnlyList<string> otherSocketPorts)
+    /// <summary>
+    /// What the card's Detected line says. A sound card in the other radio's marked socket counts as that radio's box
+    /// when that place has a setup (<paramref name="otherPlaceInUse"/>), so it is not reported as this radio's.
+    /// </summary>
+    public static BoxCheck Check(RadioSlot slot, RadioSetup? setup, UsbListing listing, IReadOnlyList<string> socketPorts, IReadOnlyList<string> otherSocketPorts, bool otherPlaceInUse = false)
     {
         ArgumentNullException.ThrowIfNull(listing);
         ArgumentNullException.ThrowIfNull(socketPorts);
@@ -93,7 +97,7 @@ public static class BoxFinder
         }
 
         var elsewhere = listing.Items
-            .Where(i => i.Function == UsbFunction.SoundCard && !socketPorts.Any(i.IsIn))
+            .Where(i => i.Function == UsbFunction.SoundCard && !socketPorts.Any(i.IsIn) && !(otherPlaceInUse && otherSocketPorts.Any(i.IsIn)))
             .ToList();
         var checks = WhatToCheck(setup, place);
         if (elsewhere.Count > 0)
@@ -177,6 +181,40 @@ public static class BoxFinder
 
         // Every box hangs off some socket: an empty shared path means the devices are on different sockets.
         return path.Count == 0 ? null : $"{bus}-{string.Join('.', path)}";
+    }
+
+    /// <summary>What the sound card in the socket says about itself (and whether a serial port came with it), or null if none is there.</summary>
+    public static BoxSeen? SeenIn(UsbListing listing, IReadOnlyList<string> socketPorts)
+    {
+        ArgumentNullException.ThrowIfNull(listing);
+        ArgumentNullException.ThrowIfNull(socketPorts);
+        if (listing.Problem is not null || socketPorts.Count == 0)
+        {
+            return null;
+        }
+
+        var inSocket = listing.Items.Where(i => socketPorts.Any(i.IsIn)).ToList();
+        return inSocket.FirstOrDefault(i => i.Function == UsbFunction.SoundCard) is { } card
+            ? new BoxSeen(card.VendorId, card.ProductId, card.Maker, card.Product, inSocket.Any(i => i.Function == UsbFunction.SerialPort))
+            : null;
+    }
+
+    /// <summary>
+    /// The saved setups to offer when a box that says <paramref name="seen"/> is plugged into the socket of
+    /// <paramref name="slot"/> (D35): those whose box was seen saying the same, not already in that place. None when
+    /// the setup already there has a box like it. The operator chooses; nothing switches on its own.
+    /// </summary>
+    public static IReadOnlyList<RadioSetup> SetupsToOffer(RadioLibrary library, RadioSlot slot, BoxSeen seen)
+    {
+        ArgumentNullException.ThrowIfNull(library);
+        ArgumentNullException.ThrowIfNull(seen);
+        var current = library.InSlot(slot) is { } id ? library.Find(id) : null;
+        if (current?.Seen is { } there && there.IsSameKindAs(seen))
+        {
+            return [];
+        }
+
+        return [.. library.Setups.Where(s => s.Id != current?.Id && s.Seen is { } box && box.IsSameKindAs(seen) && s.Interface.Kind != InterfaceKind.DigiRigZero)];
     }
 
     public static string PlaceName(RadioSlot slot) => slot == RadioSlot.A ? "Radio A" : "Radio B";

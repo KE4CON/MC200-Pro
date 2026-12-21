@@ -150,6 +150,14 @@ internal static class Screenshots
             w.NextCommand.Execute(null);
             w.ChooseCommand.Execute(w.InterfaceChoices.Single(c => c.Title == "SignaLink USB"));
             await ShotAsync(window, outFolder, "27-wizard-interface", log).ConfigureAwait(true);
+
+            // The plug-in step (D35): the box is plugged into the Radio B socket and found.
+            var both = new UsbListing([.. PracticeUsb.PlainCardIn("1-1.3").Items, .. PracticeUsb.PlainCardIn("1-1.4").Items]);
+            usb.Listing = both;
+            w.NextCommand.Execute(null);
+            await (w.PendingLook ?? Task.CompletedTask).ConfigureAwait(true);
+            await restarted.CheckBoxesAsync(none).ConfigureAwait(true);
+            await ShotAsync(window, outFolder, "41-wizard-plug-in", log).ConfigureAwait(true);
             w.NextCommand.Execute(null);
             w.NextCommand.Execute(null);
             await ShotAsync(window, outFolder, "28-wizard-speed", log).ConfigureAwait(true);
@@ -203,7 +211,7 @@ internal static class Screenshots
 
             // The Radio A box is unplugged during a shift: the card says what to check and the note shows at the top (D35).
             await restarted.ShowRadiosAsync(none).ConfigureAwait(true);
-            usb.Listing = PracticeUsb.Nothing;
+            usb.Listing = PracticeUsb.PlainCardIn("1-1.4");
             await restarted.CheckBoxesAsync(none).ConfigureAwait(true);
             await ShotAsync(window, outFolder, "38-radios-unplugged", log).ConfigureAwait(true);
             restarted.DismissBoxAlertCommand.Execute(null);
@@ -216,7 +224,13 @@ internal static class Screenshots
             await sockets.StepCommand.RunAsync(none).ConfigureAwait(true);
             await ShotAsync(window, outFolder, "40-sockets-plug", log).ConfigureAwait(true);
             sockets.CancelCommand.Execute(null);
-            usb.Listing = PracticeUsb.PlainCardIn("1-1.3");
+
+            // A box like "VHF packet"'s is plugged into the Radio A socket: the offer (D35).
+            await restarted.ShowRadiosAsync(none).ConfigureAwait(true);
+            usb.Listing = both;
+            await restarted.CheckBoxesAsync(none).ConfigureAwait(true);
+            await ShotAsync(window, outFolder, "42-radios-offer", log).ConfigureAwait(true);
+            restarted.BoxOffer?.NotNowCommand.Execute(null);
 
             await restarted.GoHomeCommand.RunAsync(none).ConfigureAwait(true);
             await ((HomeViewModel)restarted.Screen).DeploymentCommand.RunAsync(none).ConfigureAwait(true);

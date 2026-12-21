@@ -147,6 +147,15 @@
             </StackPanel>
           </Grid>
         </StackPanel>
+        <!-- Plug the box in (D35): what the tablet sees in the socket, in words; the words say found or not, never a color alone. -->
+        <StackPanel IsVisible="{Binding IsPlugInStep}" Spacing="16">
+          <Border Classes="panel" Padding="24,20">
+            <TextBlock FontSize="24" Text="{Binding PlugWords}" TextWrapping="Wrap"/>
+          </Border>
+          <Button Classes="quiet" Content="Skip this check" MinHeight="64" MinWidth="280" HorizontalAlignment="Left"
+                  Command="{Binding SkipPlugCommand}" IsVisible="{Binding !IsBoxFound}"/>
+        </StackPanel>
+
         <ItemsControl ItemsSource="{Binding ProgramChoices}" IsVisible="{Binding IsProgramStep}">
           <ItemsControl.ItemsPanel>
             <ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate>

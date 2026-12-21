@@ -46,6 +46,25 @@
         <Button Grid.Column="2" Classes="quiet" Content="OK" MinHeight="56" MinWidth="120" Command="{Binding DismissBoxAlertCommand}"/>
       </Grid>
     </Border>
+    <!-- The offer when a box like a saved setup's box is plugged in (D35): Yes or Not now, never a switch on its own. -->
+    <Border DockPanel.Dock="Top" Classes="warning" Margin="32,16,32,0" IsVisible="{Binding HasBoxOffer}">
+      <Grid ColumnDefinitions="*,16,Auto">
+        <TextBlock Text="{Binding BoxOffer.Words}" TextWrapping="Wrap" FontWeight="Bold" VerticalAlignment="Center"/>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="12">
+          <ItemsControl ItemsSource="{Binding BoxOffer.Choices}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="12"/></ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:OfferChoice">
+                <Button Classes="primary" Content="{Binding Text}" MinHeight="56" MinWidth="120" Command="{Binding Command}"/>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button Classes="quiet" Content="Not now" MinHeight="56" MinWidth="120" Command="{Binding BoxOffer.NotNowCommand}"/>
+        </StackPanel>
+      </Grid>
+    </Border>
     <ContentControl Content="{Binding Screen}" Margin="32,24,32,20"/>
   </DockPanel>
 </Window>
