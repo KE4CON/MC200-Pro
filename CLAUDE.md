@@ -25,7 +25,7 @@ Audit trail for this project: `docs/CHANGELOG.md` (changes) and `docs/internal/a
 ## Scope and order
 Full adoption; the pinned version is in `standards/VERSION` (1.5.0). Work offline first. Read [hardware procedures](Hardware/Qualification.md) before selecting or testing parts. Keep [the master list](Documentation/MC200-Pro-Master-List-Rev12.md) and PDF as historical evidence. Update the findings ledger and change log in each pull request. No public publication, upstream registration or external device action without specific authorization.
 
-1. Current phase: planning, with S1 (the practice Command Center) started 2026-12-19: S1a engine first, then S1b screens, then S1c Help (D32). Define interfaces and test the USB companion with a known peer. Define the first screen. Jim moved day-to-day work from ChatGPT/Codex to Claude on 2026-12-19; Claude and Codex still share this one decision log (AGENTS.md). Work order: [Work Plan A](Hardware/Handoff-2026-12-18/MC200-Work-Plan-A.pdf) tasks H1–H4, S1–S4, I1–I4, tracked in [the progress sheet](Hardware/Handoff-2026-12-18/MC200-Progress-A.csv). The current design record is [Project Record H](Hardware/Handoff-2026-12-18/MC200-Project-Record-H.md); records A–H are cumulative, so H supersedes A–G.
+1. Current phase: planning, with S1 (the practice Command Center) started 2026-12-19: S1a engine first, then S1b screens, then S1c Help (D32); S1 waits on Jim's pull-the-plug test and the Pi 5. S2 (radio setup) started 2026-12-20: S2a engine (saved setups, remembered lists, Hamlib radio list), then S2b screens, then S2c device detection (D34). Define interfaces and test the USB companion with a known peer. Define the first screen. Jim moved day-to-day work from ChatGPT/Codex to Claude on 2026-12-19; Claude and Codex still share this one decision log (AGENTS.md). Work order: [Work Plan A](Hardware/Handoff-2026-12-18/MC200-Work-Plan-A.pdf) tasks H1–H4, S1–S4, I1–I4, tracked in [the progress sheet](Hardware/Handoff-2026-12-18/MC200-Progress-A.csv). The current design record is [Project Record H](Hardware/Handoff-2026-12-18/MC200-Project-Record-H.md); records A–H are cumulative, so H supersedes A–G.
 2. Prove individual interfaces, display and storage recovery. Then test concurrent loads and measure power before sizing the battery or freezing the case.
 3. Build the engine and replaceable device adapters before the touchscreen. Keep position and radio services independent of the UI. Test with fakes first. Application and test-only packages are listed under Packages. Approved C# and .NET for development and operation on Windows, Linux, macOS and Raspberry Pi OS (64-bit ARM). Use .NET 10 LTS and Avalonia 12 per the standard. Keep one shared engine and UI, with OS adapters behind factories. Check STACK-DOTNET.md first.
 4. Fit prototype, retest closed case and conduct a field trial before release. Use QA.md and DISTRIBUTION.md gates. Keep agency-specific manuals and settings local (D24). Supply printable PDF alongside editable documents.
@@ -106,12 +106,15 @@ Document-build packages (Python, never shipped; DOCUMENTATION.md house pipeline)
 - python-docx 1.2.0 — writes the Look B Word manual (`docs/user-manual/build.py`); pinned in CI.
 - reportlab 5.0.0 — the printed hardware sheets and test checklists (already used by `checks/`).
 
+CI-only system packages (never shipped):
+- Ubuntu `libhamlib-utils` (the runner's own Hamlib) — installed on the Linux test machine so a test reads a real `rigctl -l` (D34). The unit's own Hamlib is chosen in S3.
+
 ## Unverified on hardware
 D08 • [Grepow cell catalog](https://www.grepow.com/lifepo4-battery/high-capacity-lifepo4-battery.html). Availability of one protected assembly, delivered cost, final dimensions, fit, charging, current limits and runtime remain unverified. Grepow distribution and a repeatable replacement process are open; check alternatives including Bioenno (Record H). A chemistry change needs a new charger and protection review.
 
 D32 • S1 engine and screens tested on Windows, macOS and Linux CI hosts only (screens looked at on macOS only); not run on the Pi 5 or its touchscreen; on-screen keyboard, glove use and a real power cut during a save untested.
 
-D34 • Hamlib's radio list read on a real unit; which Hamlib version Raspberry Pi OS installs on the unit (Debian trixie's 4.6.2 lacks the IC-7300MK2); IC-7300MK2 support is rated beta by Hamlib; no radio tuned or keyed from the tablet — all unverified.
+D34 • S2a engine tested on Windows, macOS and Linux CI hosts only; the radio-list reader checked against a real `rigctl -l` only on the Linux CI host (Ubuntu's Hamlib), not on a Pi. Hamlib's radio list read on a real unit; which Hamlib version Raspberry Pi OS installs on the unit (Debian trixie's 4.6.2 lacks the IC-7300MK2); IC-7300MK2 support is rated beta by Hamlib; no radio tuned or keyed from the tablet — all unverified.
 
 D09 / D16 • Parts ordered 2026-12-20, none received or tested yet: the Samsung 990 EVO Plus is not on Pimoroni's tested list for the NVMe Base, so booting from it is unverified; Noctua NF-A4x20 5V PWM, RAK4631 and Adafruit GPS #746 not yet tried.
 

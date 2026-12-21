@@ -1,5 +1,13 @@
 # MC-200 Pro change log
 
+## 2026-12-20 — S2a: the radio setup engine (PR #56)
+
+- The part of the Command Center that keeps radio setups, with no screens yet (decision D34). A setup holds the radio, the interface box, the program (Pat with Dire Wolf), the speed, who sets the frequency, and notes: SignaLink knob positions, cable, radio data port and a free note. Setups are put in Radio A or Radio B; a taken slot is only replaced when the operator agrees, and one setup is never in both.
+- The radio list starts with the Icom IC-705, IC-7300 and IC-7300MK2. Any other radio can be found in Hamlib's own list on the unit (search ignores spaces, dashes and capitals, so "991" finds the Yaesu FT-991) or typed by hand; either way it is remembered for next time. Boxes added under Other are remembered too. The fixed radios and boxes cannot be removed; removing one that a setup uses asks first.
+- A typed radio cannot be set to be tuned by the tablet, because Hamlib does not know it. 9600 baud warns but still saves.
+- Saved at once to a readable file beside the deployments, with a backup copy, the same way as deployments, so a power cut loses at most the change being made. Saving or loading never touches a radio and never transmits.
+- 59 new tests (engine tests 49 → 108). On the Linux test machine one of them reads the real Hamlib radio list. It caught a mistake before it reached anyone: the first version looked for Hamlib's rating in the wrong column and would have shown every radio's rating as unknown. Fixed, and the real lines are now part of the tests.
+
 ## 2026-12-20 — Radio setup plan answered, and parts ordered (PR #55)
 
 - Recorded Jim's answers to the S2 radio setup plan (decision D34). The Command Center will open on a screen of large tiles: Deployment, Radios, Winlink, APRS, MeshCore and Help, so the radios and other programs can be reached without starting a deployment. The Radio Setup Wizard will list the Icom IC-705, IC-7300 and IC-7300MK2, then let the operator search Hamlib's list of radios for any other, or type one in; any radio or interface box added is remembered for next time. Each saved setup keeps notes: SignaLink knob positions, cable, radio data port and a free note.
