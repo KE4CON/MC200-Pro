@@ -348,3 +348,12 @@ First C# source (D05): solution MC200.slnx, engine src/MC200.Engine, tests tests
 - Left out on purpose: the About screen picture, because it shows the picture mode's temporary folder path, which would confuse a reader.
 - Candidates for the standard: (1) the model `style.py` has no `==…==` highlight, so each project's build.py has to add it; this one wraps `parse_inline`/`add_runs` in `docs/user-manual/build.py` rather than editing the shared file. (2) A .NET program on macOS takes its folders from HOME and TMPDIR, so capture.py could probably run on macOS too; not tested, so the Linux-only rule stays.
 
+## 2026-12-20 | S2 plan answers (D34) and parts ordered, PR #55 (Claude, MacBook Pro, macOS)
+
+- ☑ Hamlib knows the three fixed radios, checked in Hamlib's own source two ways (`rigs/icom/ic7300.c` model names and statuses, and `include/hamlib/riglist.h` model numbers): IC-7300 stable, IC-7300MK2 beta; the IC-705 sits in the same file. The Kenwood TM-D710 is "TM-D710(G)", stable (`rigs/kenwood/tmd710.c`), so it stays reachable through the search.
+- ☑ The IC-7300MK2 first appears in Hamlib 4.7.0: present in the 4.7.0 tag's `riglist.h` (Icom model 94) and `ic7300.c`, absent from 4.6.2 and 4.6.5; Hamlib NEWS for 4.7.0 agrees. Debian's packages (sources.debian.org, 2026-12-20): trixie 4.6.2, trixie-backports 4.7.2; the Raspberry Pi archive has no Hamlib of its own. Which Pi OS release the unit runs is not yet checked.
+- ☑ SSD: the Pimoroni NVMe Base page (read 2026-12-20) lists the Crucial P3 Plus as tested; crucial.com shows it end of life, and Micron's December 2025 exit from Crucial consumer products is reported by several outlets. The Samsung 990 EVO Plus 1 TB is on SunFounder's Pi 5 user-report list (512 GB and 1 TB), not on Pimoroni's; Micro Center Westmont showed it in stock with manufacturer part MZ-V9S1T0B/AM.
+- ☐ Hamlib's list read on a real unit; tuning any radio (S3).
+- ☐ Ordered parts arrive and are checked against the part numbers; booting from the 990 EVO Plus on the NVMe Base.
+- Correction recorded: on 2026-12-20 Claude first reported the Crucial P3 Plus "in stock" from data hidden in crucial.com's page code, not the visible page, which showed it end of life. Purchase checks now read the visible page.
+- Candidate for the standard: when checking price and stock on a seller's page, read what the page shows a buyer (badge, buy button, stock line), not structured data in the page source, which can be stale.

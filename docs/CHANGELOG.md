@@ -1,5 +1,12 @@
 # MC-200 Pro change log
 
+## 2026-12-20 — Radio setup plan answered, and parts ordered (PR #55)
+
+- Recorded Jim's answers to the S2 radio setup plan (decision D34). The Command Center will open on a screen of large tiles: Deployment, Radios, Winlink, APRS, MeshCore and Help, so the radios and other programs can be reached without starting a deployment. The Radio Setup Wizard will list the Icom IC-705, IC-7300 and IC-7300MK2, then let the operator search Hamlib's list of radios for any other, or type one in; any radio or interface box added is remembered for next time. Each saved setup keeps notes: SignaLink knob positions, cable, radio data port and a free note.
+- The IC-7300MK2 needs Hamlib 4.7 or newer; the version that comes with the Pi's system is older. Settled when the radio connection is built.
+- Recorded the parts ordered on 2026-12-20 (decisions D09 and D16): the Raspberry Pi 5 16 GB and its cooler, power supply and clock battery, the 10-inch Touch Display 2, the NVMe Base with a Samsung 990 EVO Plus 1 TB drive, two 256 GB microSD cards, the RAK4631 MeshCore kit, the Adafruit GPS and two Noctua fans. Still to buy: the front dial and keys, and the power board's supply (about 60 W; the 45 W adapter is dropped).
+- The S2 plan page is kept in docs/plans/S2. No program change.
+
 ## 2026-12-20 — S1c, part 2: the user manual, on paper and on the web (PR #54)
 
 - The first chapter of the MC-200 Command Center User Manual, "Getting Started": start a practice deployment, keep the shift log, what happens after a power cut, end the deployment, and a troubleshooting table. Eleven pictures of the real screens.
