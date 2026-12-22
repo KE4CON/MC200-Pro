@@ -289,7 +289,7 @@ D17 needs a dial and eight keys. Candidates from makers' datasheets; stock and p
 - ☑ Grayhill 62V is about $72–79 each and not on the shelf: none at Arrow, Newark (cable styles ship from Grayhill, 2 minimum) or DigiKey (Jim's search); Mouser 14 weeks. Jim chose the Bourns PEC16-4220F-S0024 instead: Mouser 9,975 in stock at $2.12, Newark $2.88. Test: arrow.com, newark.com, mouser.com read 2026-12-19; DigiKey checked by Jim.
 - ☑ PEC16 fits: 8.0 mm body plus 3.5 mm pins behind the mounting surface (about 11.5 mm) against 17 mm to the tray including the 3 mm panel: about 2.5 mm left before wire joints, so the tray notch stays. Contact rating 1 mA at 5 V covers 3.3 V pull-ups; −30 to 70 °C. Test: Bourns PEC16 datasheet REV 03/13/23, text extraction and rendered drawing agree.
 - ☐ PEC16 is IP40 and Bourns says hand soldering is not recommended: plan a panel seal and buy spares; check on the first build.
-- ☐ B32-2000 fit on B3W-4055S, key guides in the printed case, feel through gloves: check on the first test print.
+- ☐ (Part corrected to B32-13x0 on 2026-12-21, PR #66.) B32-2000 fit on B3W-4055S, key guides in the printed case, feel through gloves: check on the first test print.
 - Not covered: DigiKey and Mouser stock; Storm and EAO direct quotes (Jim's email to Storm optional now); Omron cold rating and 3,000,000-press figure come from the Arrow listing and Omron datasheet only.
 
 ## 2026-12-19 | Winlink clients and IMS server, PR #50 (Claude, MacBook Pro, macOS)
@@ -473,3 +473,14 @@ First C# source (D05): solution MC200.slnx, engine src/MC200.Engine, tests tests
 - ☑ Found while writing it: the unplugged note read "the Radio's own USB was unplugged" for a radio with its own cable. Now names the radio. Test: `SocketCheckTests.Unplugging_during_a_shift_shows_the_note_and_beeps_once_and_plugging_back_clears_it`.
 - ☐ Unknown, put on the sheet to find out: where the beep plays on the Pi (it might reach a radio's sound card and key it, hence dummy loads), and whether an Icom's sound card is seen while the radio is switched off.
 - Not covered: the sheet itself has not been walked through; it needs the Pi and the program installed on it.
+
+## 2026-12-21 | Full ChatGPT export compared with the records, PR #66 (Claude, MacBook Pro, macOS)
+
+- ☑ Every MC-200 conversation in the export read and compared with D01–D36 and Record H. No missing owner decision found. Raw chats and recovered files kept outside Git.
+- ☑ D22 said the early weight, power-board and quote files were never saved; they were in the export. D22 corrected.
+- ☑ D30 named the wrong key top (B32-2000). Corrected to B32-13x0 in CLAUDE.md, the Controls README and the rebuilt PDF. Source: Omron datasheet A077.
+- ☑ KiCad 10.0.5 opens Wiring A with 0 rule violations; that checks connections only. Compared by eye with D09, D11, D17, D28 and D37: out of date.
+- ☐ MeshCore: 47 CFR 15.247(a)(2) and 97.113(a)(4) read at law.cornell.edu, 2026-12-21. The rule basis for the 62.5 kHz community setting is unresolved. Settle before powering the RAK4631.
+- ☐ Stand: margin = (236/2)·sin(angle) − (depth/2)·cos(angle). 58 mm at 15° gives +2.5 mm, matching M13 Geometry A; 65 mm gives −0.9 mm; 70 mm gives −3.3 mm. At 25° and 65 mm, +20.4 mm. Weighted mock-up in H4.
+- ☐ Power budget above 30 W, DigiRig Zero soldering and DIP settings, GPS pins beside it, and the replacement for I2S tablet audio: H3, I1 and the power-board review.
+- Not covered: FCC equipment authorization for the RAK4631 kit; B32-13x0 stock and price; the other conversations in the export, which are not about this project.

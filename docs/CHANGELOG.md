@@ -1,5 +1,14 @@
 # MC-200 Pro change log
 
+## 2026-12-21 — Gaps filled from the full ChatGPT export (PR #66)
+
+- All the earlier MC-200 design conversations have now been read. No decision was missing. Decision D37 records four facts that were: the MeshCore radio settings need a rules check before the radio is powered, the DigiRig Zero needs soldering and the right switch settings, the 30-watt power target is already used up by the Pi and the screen, and the stand may tip forward at its steepest angle.
+- New finding: the old stand check was for a 58 mm deep case. At today's 65 mm, the same sum says the tablet tips forward at 15°. It needs a test with a weighted mock-up.
+- Corrected: the front keys need Omron **B32-13x0** key tops (12 mm square), not B32-2000. The parts sheet is rebuilt.
+- Corrected: the early weight, power-board and quote files were not lost. They were found and are kept privately, along with an out-of-date wiring drawing that must not be built from.
+- Recorded: the ring around each key is 2 mm wide and 1.2 mm deep, chosen from a printed test tile.
+- Records only; the program is unchanged.
+
 ## 2026-12-20 — Hands-on test sheet for S2c-3 (PR #65)
 
 - New printable test sheet `docs/internal/testing/S2c3-Radio-Box-Test.pdf` for the first try on the Pi: teach the Radio A and Radio B sockets, run the wizard's plug-in step with the IC-7300, IC-7300MK2, IC-705 and the FT-891 with its DigiRig Mobile, write down what each box says about itself, check the unplugged note and beep, the offer, and the sockets after a restart. A dummy load and low power on every radio, because nobody has checked yet where the beep plays on the Pi.
