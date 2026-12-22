@@ -1,0 +1,36 @@
+{
+  "order": 1230,
+  "title": "How Busy It Can Get",
+  "subtitle": "How many messages the channel can carry, and why more repeaters is not always better.",
+  "in_this_chapter": [
+    "One Lane Road",
+    "The Arithmetic",
+    "Two Kinds of Message",
+    "The Background Chatter",
+    "Rules That Keep It Clear",
+    "When to Add a Second Repeater",
+    "Troubleshooting: Signs of a Busy Channel"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Only one radio can talk at a time on our channel. With one repeater, plan on no more than about **400 short messages an hour** for the whole network, and expect a drill to use far fewer. Every extra repeater that hears the same message sends it again and uses up more of that time. Add a repeater only when a test shows a hole."}},
+    {"h1": "One Lane Road"},
+    {"p": "All our radios share one channel. If two talk at once near the same listener, one or both messages can be lost. It is like a one-lane road: traffic flows well when it is light and jams suddenly when it is not."},
+    {"p": "When radios send whenever they like, a simple rule of thumb is to keep the channel in use **no more than about 10 percent** of the time. At that level, roughly one message in five would meet another one if nobody listened first. MeshCore radios do try to wait for a clear channel, so it should do better than that. Radios that cannot hear each other still collide."},
+    {"h1": "The Arithmetic"},
+    {"p": "A 60-letter channel message takes 0.44 seconds. Each repeater that hears it says it once more."},
+    {"table": {"headers": ["Repeaters in range", "Air time per message", "Messages an hour at 10 percent"], "widths": [2.2, 2.1, 2.2], "rows": [["None", "0.44 s", "About 810"], ["1", "0.89 s", "About 400"], ["3", "1.8 s", "About 200"], ["6", "3.1 s", "About 115"]]}},
+    {"p": "At spreading factor 10, the backup, each of those hourly numbers is nearly doubled."},
+    {"h1": "Two Kinds of Message"},
+    {"table": {"headers": ["Kind", "How it travels", "What you see"], "widths": [1.6, 2.6, 2.3], "rows": [["Channel message", "Every repeater sends it to everyone, every time", "No receipt. You do not know who got it."], ["Direct message", "Finds the route once, then uses only the repeaters on that route", "A receipt when it is delivered"]]}},
+    {"p": "Direct messages are easier on the network and tell you they arrived. Use them for anything that must get through. Use the channel for news everyone needs."},
+    {"h1": "The Background Chatter"},
+    {"p": "Radios also announce themselves. MeshCore calls this an **advert**. People's radios do it only when someone taps the button. Repeaters do it on a timer, every 47 hours by the current starting value. That is almost nothing. Leave it alone."},
+    {"h1": "Rules That Keep It Clear"},
+    {"bullets": ["Keep messages under 60 letters when you can. A 134-letter message takes 0.69 seconds, half again as long.", "Do not send \"test\" over and over. Use the planned tests.", "Do not turn on automatic position or sensor reports without asking the network manager.", "Never set a person's radio to repeat."]},
+    {"h1": "When to Add a Second Repeater"},
+    {"p": "All three must be true:"},
+    {"bullets": ["The drive test found a place that matters with fewer than 18 of 20 messages arriving.", "A better antenna or location for the station there did not fix it.", "The second site can hear the first one well."]},
+    {"h1": "Troubleshooting: Signs of a Busy Channel"},
+    {"bullets": ["Messages work at night and fail in the day: suspect noise or traffic.", "Direct messages show several tries before they are delivered.", "The repeater's error number includes a 2. In MeshCore that means it waited 4 seconds for a gap, did not get one, and sent anyway. See \"Problems and Fixes.\""]}
+  ]
+}

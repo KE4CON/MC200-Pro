@@ -1,0 +1,35 @@
+{
+  "order": 1910,
+  "title": "Problems and Fixes",
+  "subtitle": "What you see, what it probably is, and what to do first.",
+  "in_this_chapter": [
+    "The Two-Minute Check",
+    "Nobody Hears Anyone",
+    "Some Messages Get Through",
+    "Repeater Trouble",
+    "Someone Says We Are Causing Interference",
+    "Where to Get Help",
+    "Troubleshooting: When Nothing Here Helps"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Check four things in this order: **power, antenna, settings, distance**. That fixes most problems. If it still fails, swap in the spare radio. If the spare works, the first radio is the problem. If it does not, the place is."}},
+    {"h1": "The Two-Minute Check"},
+    {"steps": ["**Power.** Is a light on? Plug it into ==**Universal Serial Bus (USB)**==.", "**Antenna.** Is it tight, on the LoRa connector, and straight up?", "**Settings.** 914.2, 500, 11, 5, power 15. Read them; do not trust memory.", "**Distance.** Go outside. Walk toward the repeater.", "**Swap.** Try the spare in the same spot."]},
+    {"h1": "Nobody Hears Anyone"},
+    {"table": {"headers": ["If", "Then"], "widths": [2.4, 4.1], "rows": [["It has never worked", "A setting does not match. Compare both radios side by side."], ["It worked yesterday, for everyone", "The repeater is down. Try two radios close together. If they work, visit the repeater."], ["It worked yesterday, except one person", "That person's radio, antenna or settings"], ["It broke after an update", "Settings were reset. Put them back."]]}},
+    {"h1": "Some Messages Get Through"},
+    {"table": {"headers": ["If", "Then"], "widths": [2.4, 4.1], "rows": [["Always bad at one place", "Distance or something in the way. Raise the antenna."], ["Bad at certain times of day", "Interference. Do Test A in \"Prove It in the Field\" at the bad time."], ["Bad since spring", "Leaves. Raise the antenna, or move it."], ["Bad when many people send", "Too busy. Shorten messages, and use direct messages."], ["Bad in heavy rain", "Rain itself hardly matters here. Look for water in a connector."]]}},
+    {"h1": "Repeater Trouble"},
+    {"p": "Connect a computer by USB and type `stats-core`. Look at the number after `errors`."},
+    {"table": {"headers": ["Number", "What it means", "What to do"], "widths": [1.0, 2.7, 2.8], "rows": [["0", "No problems recorded", "Look elsewhere"], ["1", "It ran out of memory for messages", "Too busy, or a radio is flooding the network"], ["2", "It waited 4 seconds for a gap, then sent anyway", "Too busy, or steady interference"], ["4", "The receiver was off for more than 8 seconds", "Restart it. If it returns, update or replace the board."]]}},
+    {"p": "If the number is something else, it is a sum. For example, 3 means both 1 and 2. Type `clear stats` to start again."},
+    {"table": {"headers": ["If", "Then"], "widths": [2.5, 4.0], "rows": [["It hears poorly near strong transmitters", "MeshCore's advice is `set agc.reset.interval 4`. It resets the receiver every 4 seconds."], ["It restarts by itself", "Power. See \"Power and Weather.\""], ["You cannot log in by radio", "Check the password. Move closer. If you are locked out, use USB."], ["It repeats, but one side cannot hear it", "Look at the antenna for metal beside it on that side"]]}},
+    {"h1": "Someone Says We Are Causing Interference"},
+    {"p": "Take it seriously, even if you doubt it."},
+    {"steps": ["Write down who, when, where, and what they hear.", "Turn the repeater off. Ask if the problem stops.", "If it stops, leave it off. Try the backup frequency only after talking with them.", "If the ==**Federal Communications Commission (FCC)**== asks you to stop, stop at once, and tell the ==**emergency management agency (EMA)**=='s leader.", "Keep the notes."]},
+    {"h1": "Where to Get Help"},
+    {"bullets": ["Your network manager and backup.", "MeshCore's questions-and-answers page: `https://docs.meshcore.io/faq/`", "The MeshCore community chat: `https://meshcore.gg`", "When you ask, give: the board, the program version, all five settings, and exactly what you saw. **Never** post a password, a private key or a channel key."]},
+    {"h1": "Troubleshooting: When Nothing Here Helps"},
+    {"p": "Set the radio aside, use the spare, and write down what happened. Then erase it and set it up again from the start. If it fails twice, replace the board."}
+  ]
+}

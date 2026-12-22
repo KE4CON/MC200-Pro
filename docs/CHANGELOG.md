@@ -1,5 +1,13 @@
 # MC-200 Pro change log
 
+## 2026-12-22 — New guide: 500 kHz Mesh Network (PR #68)
+
+- New **Design and Field Guide** for a small text-message network an emergency management agency can run with no cell service and no internet. It covers the rule, the settings and why, reach, equipment, power, a six-step plan, setup, tests, daily use, security, fixes, blank test sheets, and what is not proven.
+- The settings: 914.2 MHz, 500 kHz wide, spreading factor 11, coding rate 5, power 15 dBm. The backup is 912.6 MHz and spreading factor 10. **Nothing has been tried on a radio yet.**
+- MeshCore and Meshtastic were compared again using reports from Philadelphia, Calgary and Chicago. MeshCore stays first; Meshtastic Long Turbo is the spare plan on the same boards.
+- The arithmetic was checked several different ways. That changed three things before release: reach for a rooftop station in open country came down from 13 to 11 miles, the solar battery doubled to 20 amp-hours, and the drive-test odds became more cautious.
+- A new test fails if the guide's main numbers stop matching the arithmetic.
+
 ## 2026-12-21 — FCC rule for MeshCore kept with the records (PR #67)
 
 - New folder `Documentation/Rules/` holds the government's own PDF of FCC Part 15, Section 247, current to December 18, 2026. It is the rule that says a license-free digital radio on 902–928 MHz that does not hop must be at least 500 kHz wide.

@@ -1,0 +1,42 @@
+{
+  "order": 1410,
+  "title": "Using It at Your EMA",
+  "subtitle": "Who does what, what to say, a 20-minute lesson, and the monthly check-in.",
+  "in_this_chapter": [
+    "Who Does What",
+    "Where It Fits",
+    "Writing a Good Message",
+    "What Not to Send",
+    "The 20-Minute Lesson",
+    "The Monthly Check-In",
+    "In a Real Event",
+    "The Pocket Card",
+    "Troubleshooting: People Problems"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Keep messages short, use direct messages for anything that must arrive, and always have a voice radio beside you. One person manages the settings, with a trained backup. Check in once a month so people remember how. In a real event, this network is an extra path, never the only one."}},
+    {"h1": "Who Does What"},
+    {"table": {"headers": ["Job", "Duties"], "widths": [1.8, 4.7], "rows": [["Network manager", "Keeps the settings, keys and passwords. Approves every change. Keeps this guide current."], ["Backup manager", "Can do all of that. Actually does it twice a year."], ["User", "Keeps the radio charged. Joins the monthly check-in. Reports problems."], ["Site contact", "Lets the manager in to reach the repeater"]]}},
+    {"h1": "Where It Fits"},
+    {"table": {"headers": ["Use this", "For"], "widths": [2.5, 4.0], "rows": [["Voice radio", "Anything urgent, and anything about life safety"], ["Winlink", "Formal messages, forms and long lists"], ["**This network**", "Short notes, status, \"call me on channel 2\""], ["Phone and internet", "Everything, while they work"]]}},
+    {"p": "If your ==**emergency management agency (EMA)**== writes a communications plan for each event, on the form called ==**Incident Command System (ICS)**== 205, list this network there as a backup, with its frequency and settings."},
+    {"h1": "Writing a Good Message"},
+    {"p": "Put the most important part first. Say who, what, where and when. Keep it under 60 letters if you can."},
+    {"table": {"headers": ["Instead of", "Write"], "widths": [3.2, 3.3], "rows": [["\"Hey, are you there?\"", "\"Shelter A open 1400. 42 people. Need 10 cots.\""], ["\"It's bad over here\"", "\"Tree blocking Route 14 at Oak. Need saw crew.\""], ["\"OK\"", "\"Copy 10 cots. Here by 1530.\""]]}},
+    {"bullets": ["Put the word **DRILL** at the start of every practice message.", "Put the word **PRIORITY** at the start of an important one. The network does not send it any faster; it is for the reader.", "If a direct message is not marked delivered in two minutes, use the voice radio."]},
+    {"callout": {"kind": "important", "label": "\"Sent\" is not \"received\"", "text": "A channel message gives no receipt. If you must know it arrived, send it as a direct message or ask for a reply."}},
+    {"h1": "What Not to Send"},
+    {"bullets": ["Names, health details, addresses or phone numbers of the public.", "Door codes, passwords or law-enforcement details.", "Anything you would mind reading in a newspaper."]},
+    {"h1": "The 20-Minute Lesson"},
+    {"steps": ["**Minutes 0 to 5.** What it is, and what it is not. Pass a radio around.", "**Minutes 5 to 10.** Connect a phone. Find the EMA channel. Send \"DRILL, my name, my place.\"", "**Minutes 10 to 15.** Send a direct message to a partner. Look for \"delivered.\"", "**Minutes 15 to 20.** Pull a partner outside and around the corner. See it fail. Move and see it work."]},
+    {"p": "Everyone leaves with the card at the end of this chapter."},
+    {"h1": "The Monthly Check-In"},
+    {"steps": ["The manager sends on the channel: \"DRILL check-in. Reply direct with name and place.\"", "Each person replies with a direct message.", "The manager writes down who was heard.", "Anyone not heard gets a phone call the same day."]},
+    {"h1": "In a Real Event"},
+    {"steps": ["Turn on the radio and go to a window or outside.", "Send your name and place on the channel.", "Use voice for urgent things. Use this for the rest.", "Every hour, the operations center checks that each place is still reachable.", "Afterward, write down what worked and what did not."]},
+    {"h1": "The Pocket Card"},
+    {"table": {"headers": ["Remember", "What"], "widths": [1.7, 4.8], "rows": [["Antenna", "On before power. Straight up."], ["Settings", "914.2 · 500 · 11 · 5 · power 15"], ["Must arrive?", "Direct message. Look for \"delivered.\""], ["Everyone?", "EMA channel. No receipt."], ["Not working?", "Window, outside, higher. Then use voice."], ["Never", "Medical or personal details"]]}},
+    {"h1": "Troubleshooting: People Problems"},
+    {"bullets": ["**Nobody answers the check-in.** Send a text or phone reminder the day before for the first three months.", "**The channel fills with chat.** Make a second channel for chat, and ask people to stay off both during an event.", "**Someone \"improved\" their settings.** Put them back from the table in \"Start Here,\" and explain why they must match."]}
+  ]
+}

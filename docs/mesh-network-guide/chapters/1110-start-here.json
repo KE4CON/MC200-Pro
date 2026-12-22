@@ -1,0 +1,41 @@
+{
+  "order": 1110,
+  "title": "Start Here",
+  "subtitle": "The whole project on a few pages: what we are building, the settings, and the order to do it in.",
+  "in_this_chapter": [
+    "What We Are Building",
+    "Why Not Just Copy Chicago?",
+    "The Settings at a Glance",
+    "The Six Gates",
+    "What This Network Is Good For",
+    "What It Is Not For",
+    "How to Use This Guide",
+    "Troubleshooting This Plan"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "We are building a small text-message network for your EMA that works with no cell service and no internet. Every radio uses **914.2** ==**megahertz (MHz)**==**, 500** ==**kilohertz (kHz)**== **wide, spreading factor 11, coding rate 5, power 15** ==**decibels compared with one milliwatt (dBm)**==. We chose 500 kHz because the federal rule says a radio like this must be at least that wide. Nothing here has been tried on a real radio yet, so we go in six small steps, called gates, and stop at any gate that fails. The first repeater is not put up until a drive test says it will work."}},
+    {"h1": "What We Are Building"},
+    {"p": "The network carries short text messages between people at an ==**Emergency Management Agency (EMA)**==: the operations center, shelters, field teams and the MC-200 Pro tablet. It uses **MeshCore**, a free program that runs on small, low-power radios about the size of a pack of gum."},
+    {"p": "A person types a message on a phone or tablet. A small radio beside them sends it. If the other person is too far away, a **repeater** on a high spot hears the message and sends it again. No phone company, internet or monthly bill is involved."},
+    {"callout": {"kind": "note", "label": "The one-sentence version", "text": "Small radios pass text messages to each other, and one or two well-placed repeaters stretch how far they go."}},
+    {"h1": "Why Not Just Copy Chicago?"},
+    {"p": "Chicago-area MeshCore users run a signal 62.5 kHz wide. The rule from the ==**Federal Communications Commission (FCC)**== for this kind of radio says at least **500 kHz**. Chicago has hundreds of radios to change. Your EMA has none, so it can start out right. The chapter \"The Rule in Plain Words\" explains this fully."},
+    {"p": "The price is that your EMA's radios **cannot talk to Chicago's radios**. Both sides must use the same settings to hear each other."},
+    {"h1": "The Settings at a Glance"},
+    {"table": {"headers": ["Setting", "Value", "What it means"], "widths": [1.7, 1.5, 3.3], "rows": [["Frequency", "914.2 MHz", "Where on the radio dial we are"], ["Bandwidth", "500 kHz", "How wide the signal is"], ["Spreading factor", "11", "How slowly and carefully each piece is sent"], ["Coding rate", "5 (also written 4/5)", "How much repair information is added"], ["Transmit power", "15 dBm", "About 32 thousandths of a watt"], ["Backup frequency", "912.6 MHz", "Used if 914.2 MHz turns out to be noisy"], ["Backup spreading factor", "10", "Faster, with a little less reach"]]}},
+    {"callout": {"kind": "important", "label": "All five must be right", "text": "The first three must match on every radio, or the radios will not hear each other at all. Coding rate and power will not stop two radios from talking, but set them the same everywhere so there is only one answer to remember."}},
+    {"image": {"path": "images/110-band-map.png", "caption": "Where our signal sits on the dial, beside other known users. Orange is our choice and blue is the backup."}},
+    {"h1": "The Six Gates"},
+    {"p": "A gate is a yes-or-no question. If the answer is no, stop there. You have spent only what that gate cost."},
+    {"image": {"path": "images/290-gates.png", "caption": "The six gates. Do them in order."}},
+    {"table": {"headers": ["Gate", "The question", "What you need"], "widths": [0.8, 3.6, 2.1], "rows": [["1", "Do the EMA and the building owner agree to try it?", "A conversation"], ["2", "Do two radios talk across a room at our settings?", "Two radios"], ["3", "Is 914.2 MHz quiet enough here?", "One radio and a computer"], ["4", "Do messages get through from the places that matter?", "Two radios and a car"], ["5", "Does one repeater stay up for 30 days?", "A third radio and a good site"], ["6", "Do trained people use it well in a drill?", "A few hours and a sign-off"]]}},
+    {"h1": "What This Network Is Good For"},
+    {"bullets": ["Short messages: \"Shelter open, 42 people, need cots.\"", "Getting word to people who have no ham license. MeshCore radios do not need one.", "Quiet, low-power messages that leave the voice channels free."]},
+    {"h1": "What It Is Not For"},
+    {"bullets": ["**Life-safety traffic with no backup.** Use it beside voice radio and Winlink, never instead of them.", "Pictures, files, voice or long reports.", "Medical or personal details. See \"Security and Upkeep.\"", "Covering a whole county with one repeater. See \"How Far It Will Reach.\""]},
+    {"h1": "How to Use This Guide"},
+    {"table": {"headers": ["If you want to", "Read"], "widths": [2.4, 4.1], "rows": [["Explain it to your EMA", "This chapter and \"The Rule in Plain Words\""], ["Know why each choice was made", "\"How the Radio Works,\" \"The Design and Why\""], ["Set up a radio today", "\"Set Up a Person's Radio\""], ["Put up a repeater", "\"Equipment and Layout,\" \"Power and Weather,\" \"Set Up a Repeater\""], ["Run the tests", "\"Prove It in the Field\" and \"Test Sheets\""], ["Fix a problem", "\"Problems and Fixes\""]]}},
+    {"h1": "Troubleshooting This Plan"},
+    {"bullets": ["**\"The EMA says no.\"** Stop at Gate 1. You can still use your own radio with these settings.", "**\"The first test is poor.\"** That is what the test is for. \"Prove It in the Field\" says what to change, one thing at a time.", "**\"The rule changes.\"** Every setting can be changed in minutes. Only the settings would be out of date, not the equipment."]}
+  ]
+}

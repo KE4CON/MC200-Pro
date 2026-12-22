@@ -1,5 +1,18 @@
 # MC-200 Pro findings ledger
 
+## 2026-12-22 | 500 kHz mesh guide, arithmetic and evidence audit (PR #68)
+
+Desk audit only. No radio was powered. Scripts: `docs/internal/audit/mesh-math-2026-12-22/`. Regression tests: `checks/test_mesh_guide.py`.
+
+- ☑ Air time agrees by the chip formula, block counting, a published value (61.696 ms) and RadioLib's own sum. The block-counting check left out LoRa's low-rate mode, so it was wrong at slow narrow settings the design does not use; fixed. Test: `test_air_time_two_ways_and_published_example`.
+- ☑ Reach was too hopeful for a rooftop station in open country: Okumura-Hata said 13–21 miles, Longley-Rice 11–14. The guide now prints the lower. Egli says 3.3 miles, so the guide warns of a two-to-three-times error either way. Test: `test_reach_table`.
+- ☑ The solar battery was too small. In 25 years of daily NASA weather, with no charging on days that stay at or below 32 °F (0 °C), 10 Ah went dead on 21 days; 20 Ah never did. Longest such stretch: 29 days, ending 2014-02-17. Script only; no unit test, because the weather data is not kept here.
+- ☑ Drive-test odds used an approximate formula; now exact, with the chance that a good path fails. Test: `test_drive_test_odds`.
+- ◐ Signal width by simulation: 500 kHz with a 10 kHz filter, 552–564 kHz with a 100 kHz filter. Little to spare; only a laboratory can settle it.
+- ☐ Philadelphia reports that some RAK4631 boards did poorly at 500 kHz (Meshtastic, August 2026). Compare boards at Gate 2.
+- ☐ Spreading factor 11 or 10: Philadelphia changed from 11 to 10 in October 2026. Gate 4, Test D.
+- ☐ 914.0 against 914.2 MHz: Gate 3.
+
 ## Adoption audit — KE4CON Engineering Standard v1.5.0 (2026-12-19)
 
 Reviewed 77e15d68a9 against Engineering-Standards 6dca62e482 (Full). Confirmed the Claude import, version workflow, Git attributes, ignore file and change log. The applicable standard documents matched upstream. This review covers repository setup. Product behavior remains unverified.
