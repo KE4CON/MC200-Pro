@@ -1,0 +1,40 @@
+{
+  "order": 1920,
+  "title": "Test Sheets",
+  "subtitle": "Print this chapter. One sheet for each gate.",
+  "in_this_chapter": [
+    "Sheet 1: People (Gate 1)",
+    "Sheet 2: Two Radios on the Bench (Gate 2)",
+    "Sheet 3: Noise Check (Gate 3)",
+    "Sheet 4: Practice Scene (Gate 4)",
+    "Sheet 5: Portable Repeater (Gate 5)",
+    "Sheet 6: The Decision (Gate 6)",
+    "Troubleshooting the Sheets"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Print these pages and take them with you. Fill them in with a pen as you go, not afterward from memory. Keep the finished sheets with this guide. They are the proof that the network works, or the reason it was stopped."}},
+    {"h1": "Sheet 1: People (Gate 1)"},
+    {"table": {"headers": ["Item", "Write here"], "widths": [2.4, 4.1], "rows": [["Date", ""], ["Keeper", ""], ["Second person", ""], ["Agency leader told, and any policy", ""], ["What would make it worth carrying", ""]]}},
+    {"table": {"headers": ["No.", "Member", "Has a radio?", "Has a ham license?"], "widths": [0.5, 3.5, 1.25, 1.25], "rows": [["1", "", "", ""], ["2", "", "", ""], ["3", "", "", ""], ["4", "", "", ""], ["5", "", "", ""], ["6", "", "", ""], ["7", "", "", ""], ["8", "", "", ""]]}},
+    {"h1": "Sheet 2: Two Radios on the Bench (Gate 2)"},
+    {"table": {"headers": ["Check", "Radio 1", "Radio 2"], "widths": [2.5, 2.0, 2.0], "rows": [["Name", "", ""], ["Program version", "", ""], ["Approval number seen on module", "", ""], ["Frequency (914.2)", "", ""], ["Bandwidth (500)", "", ""], ["Spreading factor (11)", "", ""], ["Coding rate (5)", "", ""], ["Power (15)", "", ""], ["Messages delivered across the room, of 5", "", ""], ["Messages delivered down the block, of 5", "", ""]]}},
+    {"p": "**Pass: all 10 across the room.**  Result: ..............  Date: .............."},
+    {"h1": "Sheet 3: Noise Check (Gate 3)"},
+    {"p": "Place: .........................  Date and time: .........................  Antenna height: .............."},
+    {"table": {"headers": ["Frequency", "1", "2", "3", "4", "5"], "widths": [1.5, 1.0, 1.0, 1.0, 1.0, 1.0], "rows": [["914.2", "", "", "", "", ""], ["914.0", "", "", "", "", ""], ["912.6", "", "", "", "", ""], ["Other:", "", "", "", "", ""]]}},
+    {"p": "Repeater lists checked on: ..............  Anything from 913.7 to 914.5 ==**megahertz (MHz)**==? .............."},
+    {"p": "**Frequency chosen:** .............."},
+    {"h1": "Sheet 4: Practice Scene (Gate 4)"},
+    {"p": "Base site: .........................  Height: ..............  Weather: ..............  Leaves on? .............."},
+    {"table": {"headers": ["Letter", "Place", "To base, of 20", "From base, of 20", "Signal (SNR)", "Pass?"], "widths": [0.7, 2.2, 0.9, 0.9, 0.9, 0.9], "rows": [["A", "", "", "", "", ""], ["B", "", "", "", "", ""], ["C", "", "", "", "", ""], ["D", "", "", "", "", ""], ["E", "", "", "", "", ""], ["F", "", "", "", "", ""], ["G", "", "", "", "", ""], ["H", "", "", "", "", ""]]}},
+    {"p": "SNR is the ==**signal-to-noise ratio (SNR)**==; copy it from the app if it is shown. **Pass is 18 or more, both ways.**"},
+    {"h1": "Sheet 5: Portable Repeater (Gate 5)"},
+    {"table": {"headers": ["Check", "Result"], "widths": [4.0, 2.5], "rows": [["Set up with a dummy load first", ""], ["Password changed", ""], ["Two-day bench run, errors 0", ""], ["Ran 24 hours on battery alone", ""], ["Set-up 1: minutes, and did Test C pass?", ""], ["Set-up 2: minutes, and did Test C pass?", ""], ["Set-up 3: minutes, and did Test C pass?", ""], ["Second person did one without help", ""], ["Tag with owner's name and phone number", ""]]}},
+    {"h1": "Sheet 6: The Decision (Gate 6)"},
+    {"table": {"headers": ["Check", "Result"], "widths": [4.0, 2.5], "rows": [["Event and date", ""], ["Members who carried a radio", ""], ["Farthest place it worked", ""], ["Was anything official sent on it by mistake?", ""], ["Members who say it was worth carrying", ""]]}},
+    {"p": "Decision (circle one):   **Keep it**     **Try longer**     **Stop**"},
+    {"p": "Keeper: .......................................   Date: .............."},
+    {"h1": "Troubleshooting the Sheets"},
+    {"bullets": ["**You missed a reading.** Leave it blank. Do not guess.", "**A result looks wrong.** Write it down anyway, then test again on a new line."]}
+  ]
+}

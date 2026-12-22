@@ -100,6 +100,13 @@ Jim's answers, 2026-12-19, to [H1 Layout B](Hardware/H1-Layout-B/README.md), the
   - **Power budget.** The 30 W target is used up by the Pi's 25 W and the screen's 5 W before audio, USB hub and its devices, fans, MeshCore, GPS and DigiRig Zero. Set a new budget from measured loads before choosing power-board parts.
   - **Stand at 15°.** ChatGPT's check gave 2.5 mm of forward tipping margin at 15° for a 58 mm deep case with its weight at the center. The same sum for D25's 65 mm case gives −0.9 mm: it would tip forward. Its balance point is 15.4° (16.5° at 70 mm); at 25° the margin is about 20 mm. Feet or the real balance can change this. Test with a weighted mock-up (H4) and be ready to drop 15°, make the steepest stop about 20°, or move the lower support forward.
 
+## Decisions | 2026-12-22 | 500 kHz mesh network design
+- D38. 500 kHz MeshCore network for volunteers' own use (Jim asked for the full design, 2026-12-22, then the same day changed it from an agency network to members' own radios with a portable repeater at the scene; private chat, not official traffic; no permanent repeater planned). Guide: `docs/mesh-network-guide/`. Starting design, **not field-tested**: 914.2 MHz, 500 kHz, SF11, CR5, 15 dBm; backup 912.6 MHz, SF10; 914.0 MHz also measured. It stays inside module approval 2AF6B-RAK4630 (500 kHz mode 903.0–914.2 MHz, 0.038 W). Six gates; no repeater is bought until the practice scene passes. The tablet's own radio setting stays open (D37) until the gates are run.
+  - **MeshCore first, Meshtastic Long Turbo as the spare plan** on the same boards. Evidence read 2026-12-22 (community reports): Meshtastic 2.8 starts new US radios on Long Turbo but every 2.8 release is still marked pre-release; 653 of 656 radios on the Chicagoland map used the old setting and none Long Turbo; Philadelphia found Long Turbo unreliable and runs MeshCore first; Calgary runs 500 kHz Meshtastic well.
+  - **FCC staff email** (2026-01-09, a picture posted in MeshCore issue 945; not confirmed with the FCC): devices certified under 15.247 must meet the 500 kHz minimum. No formal ruling found.
+  - **Safety:** a freshly loaded MeshCore repeater sends on 869.618 MHz about every 2 minutes until it is set, so first setup uses a dummy load.
+  - Reopen if: noise at 914.2 is more than 6 dB worse than the backup, fewer than 18 of 20 messages arrive across a practice scene, SF10 ties or beats SF11, the FCC rules, or MeshCore or Chicago adopts a 500 kHz setting, or an agency wants a permanent network.
+
 ## Packages
 Application (shipped) packages, all fully managed except Avalonia's own native drawing library (SkiaSharp, which ships linux-arm64), same versions as Jim's IcomRigControl project (12.2.2 is the newest 12.x on 2026-12-19; move up together with IcomRigControl):
 - Avalonia 12.1.0 — the screen toolkit (STACK-DOTNET.md, decided).
@@ -114,12 +121,15 @@ Test-only packages, never shipped, same versions as Jim's IcomRigControl project
 
 Document-build packages (Python, never shipped; DOCUMENTATION.md house pipeline):
 - python-docx 1.2.0 — writes the Look B Word manual (`docs/user-manual/build.py`); pinned in CI.
+- matplotlib — draws the mesh guide's pictures (`docs/mesh-network-guide/figures.py`); run by hand, not in CI, never shipped.
+- numpy, scipy, itmlogic — only for the one-time audit scripts in `docs/internal/audit/mesh-math-2026-12-22/`; not in CI, never shipped.
 - reportlab 5.0.0 — the printed hardware sheets and test checklists (already used by `checks/`).
 
 CI-only system packages (never shipped):
 - Ubuntu `libhamlib-utils` (the runner's own Hamlib) — installed on the Linux test machine so a test reads a real `rigctl -l` (D34). The unit's own Hamlib is chosen in S3.
 
 ## Unverified on hardware
+D38 • Nothing in the 500 kHz mesh guide has been tried on a radio: noise at 914.2 MHz, all distances, SF11 against SF10, whether 15 typed is 15 dBm out, approved antenna types and gain (ask RAK), current draw, charging in the cold, app and website wording, the dummy-load first setup. The Word file was built on macOS and opened in Word; its page layout was not looked at, and the final PDF is still to be made on Windows.
 D37 • MeshCore rule basis and settings; GPS on GPIO 14/15 and 4 beside the DigiRig Zero (read from its pinout, not tried; the Pi's serial console must be turned off there); soldering and DIP settings; total power; stand balance (calculated only, weight assumed at the center) — all unverified.
 D08 • [Grepow cell catalog](https://www.grepow.com/lifepo4-battery/high-capacity-lifepo4-battery.html). Availability of one protected assembly, delivered cost, final dimensions, fit, charging, current limits and runtime remain unverified. Grepow distribution and a repeatable replacement process are open; check alternatives including Bioenno (Record H). A chemistry change needs a new charger and protection review.
 
