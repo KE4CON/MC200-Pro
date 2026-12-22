@@ -1,5 +1,11 @@
 # MC-200 Pro change log
 
+## 2026-12-21 — FCC rule for MeshCore kept with the records (PR #67)
+
+- New folder `Documentation/Rules/` holds the government's own PDF of FCC Part 15, Section 247, current to December 18, 2026. It is the rule that says a license-free digital radio on 902–928 MHz that does not hop must be at least 500 kHz wide.
+- Decision D37 now lists the three radio settings being considered. None is chosen yet.
+- Records only; the program is unchanged.
+
 ## 2026-12-21 — Gaps filled from the full ChatGPT export (PR #66)
 
 - All the earlier MC-200 design conversations have now been read. No decision was missing. Decision D37 records four facts that were: the MeshCore radio settings need a rules check before the radio is powered, the DigiRig Zero needs soldering and the right switch settings, the 30-watt power target is already used up by the Pi and the screen, and the stand may tip forward at its steepest angle.
