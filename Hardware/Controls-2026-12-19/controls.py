@@ -31,7 +31,7 @@ dial = table(['Dial (encoder with push switch)', 'Clicks / turn', 'Turns / press
     ('Grayhill 62V15-02-P (pin style)', '24', 'same', 'same', '20.8 mm (too deep)', '-40 F (-40 C)', 'Newark 8 in stock, $77.04'),
 ], [2.6, 0.75, 1.3, 0.95, 1.1, 0.95, 2.0])
 keys = table(['Key switch', 'Press force', 'Presses rated', 'Water/dust', 'Coldest', 'Size', 'Where, price (19 Dec 2026)'], [
-    ('Omron B3W-4055S + Omron B32-2000 key top (chosen)', 'about 3.4 N', '3,000,000 (Arrow listing)', 'IP67', '-13 F (-25 C)', '12 x 12 x 7.3 mm, through-hole', 'Arrow: switch 2,160 at about $1.68; key top 4,464 at about $0.17; both sold singly'),
+    ('Omron B3W-4055S + Omron B32-13x0 key top, 12 mm square (chosen)', 'about 3.4 N', '3,000,000 (Arrow listing)', 'IP67', '-13 F (-25 C)', '12 x 12 x 7.3 mm, through-hole', 'Arrow: switch 2,160 at about $1.68, sold singly; key top not checked'),
     ('C&amp;K KSC442J70SHLFS', '4 N', '1,000,000', 'IP67', '-40 F (-40 C)', '6.2 x 6.2 x 5.2 mm, surface-mount', 'Arrow: 3,942 at about $0.51, sold singly; needs a made key top'),
     ('Storm Interface 720 GFX 4-key (bought keypad)', 'not found', '2,000,000', 'IP65', '-4 F (-20 C)', 'cutout 96 x 32 mm (lit version, one source)', 'Not at Arrow; only RS Components UK seen'),
     ('EAO Series 82, laser engraved', '3.5-7 N', 'not found', 'IP65/67 front', 'not found', '16 mm hole, depth not found', 'Not at Arrow; engraving ordered from EAO'),
@@ -46,12 +46,12 @@ def deco(c, d):
     W, Ht = landscape(letter)
     c.setFillColor(GOLD); c.rect(0.55 * inch, Ht - 0.38 * inch, W - 1.1 * inch, 3, fill=1, stroke=0)
     c.setFont('Helvetica', 7.5); c.setFillColor(colors.grey)
-    c.drawString(0.55 * inch, 0.28 * inch, 'KE4CON  /  MC-200 PRO  /  Front controls (D17, D30)  /  19 DEC 2026  /  review snapshot built on Mac  /  page %d' % d.page)
+    c.drawString(0.55 * inch, 0.28 * inch, 'KE4CON  /  MC-200 PRO  /  Front controls (D17, D30)  /  19 DEC 2026, CORRECTED 21 DEC 2026  /  review snapshot built on Mac  /  page %d' % d.page)
 
 
 story = [Paragraph('Front controls - the parts chosen', H),
          Paragraph('<b>In a nutshell:</b> the dial is a Bourns PEC16 encoder, on the shelf for about $2, which fits the depth. The eight keys are Omron B3W-4055S sealed '
-                   'switches under Omron B32 key tops, all bought parts, sold one at a time. The key symbols are printed into the case face in orange or white. '
+                   'switches under Omron B32-13x0 key tops (12 mm square), all bought parts. <b>Corrected 21 December 2026:</b> the B32-2000 named before does not fit this switch. The key symbols are printed into the case face in orange or white. '
                    'Nothing is bought yet; recheck price and stock first.', B),
          Paragraph('The dial', H2), dial,
          Paragraph('From Bourns\' drawing: 8 mm of body plus 3.5 mm of pins behind the panel. With the 3 mm panel that leaves about 2.5 mm to the battery tray before the wire '
@@ -60,7 +60,7 @@ story = [Paragraph('Front controls - the parts chosen', H),
                    'path: tougher, but about $75 each and not on the shelf anywhere checked.', B),
          Paragraph('The keys', H2), keys,
          Paragraph('<b>Why these:</b> Jim wanted bought keys. No catalog keypad has all eight symbols, and the bought keypads (Storm, EAO) are not stocked by the usual US sellers '
-                   'for a few pieces. The Omron switch and its own key top are everyday stock, sealed against water and dust, and rated for 3 million presses. '
+                   'for a few pieces. The Omron switch is everyday stock, sealed against water and dust, and rated for 3 million presses. '
                    'Coldest rating -13 F (-25 C) is enough: the team does not operate outdoors in that cold (D30). Each key rides in its own guide in the case.', B),
          Paragraph('<b>Symbols</b> are printed into the case face next to each key in orange or white, by a filament change in the first layers (the case prints face-down on the '
                    'textured plate). <b>The power key</b> sits 1.5-2 mm below a raised ring. <b>Wiring:</b> eight keys plus the dial is 11 signals, possibly through a small helper '
