@@ -10,7 +10,7 @@
     "Step 4: Put In Our Settings",
     "Step 5: Make It Yours",
     "Step 6: First Message",
-    "The EMA Channel",
+    "The Group Channel",
     "Troubleshooting"
   ],
   "blocks": [
@@ -30,12 +30,12 @@
     {"steps": ["Tap the **gear** at the upper right to open Settings.", "Set **transmit power** first: `15`.", "Find the radio settings. Do not pick a preset such as \"USA,\" because that is the 62.5 ==**kilohertz (kHz)**== setting. If the app asks for one when you first connect, skip it. Type in the four numbers from the table below.", "Set the **name**. Use the pattern in \"Equipment and Layout.\"", "Save. If there is a **Reboot** button, tap it, then connect again.", "Go back into Settings and read all five numbers out loud to someone holding this page."]},
     {"table": {"headers": ["Setting", "Type or choose"], "widths": [3.2, 3.3], "rows": [["Frequency (MHz)", "914.2"], ["Bandwidth (kHz)", "500"], ["Spreading factor", "11"], ["Coding rate", "5"], ["Transmit power (==**decibels compared with one milliwatt (dBm)**==)", "15"]]}},
     {"h1": "Step 5: Make It Yours"},
-    {"bullets": ["Change the Bluetooth code from `123456` if the app offers it. Otherwise anyone nearby could connect to your radio.", "Leave location sharing **off** unless the ==**emergency management agency (EMA)**== decides to use it.", "Use the app's **Export Settings** and keep the file somewhere safe. It can hold your radio's private identity, so do not email or post it."]},
+    {"bullets": ["Change the Bluetooth code from `123456` if the app offers it. Otherwise anyone nearby could connect to your radio.", "Leave location sharing **off** unless the group agrees to use it.", "Use the app's **Export Settings** and keep the file somewhere safe. It can hold your radio's private identity, so do not email or post it."]},
     {"h1": "Step 6: First Message"},
     {"steps": ["Set up the second radio the same way. Put it at least 10 feet away.", "On each phone, tap the advert button once. Each radio should show up in the other's contact list.", "Send a direct message: \"Bench test 1.\" It should show as delivered within a few seconds.", "Reply from the other one."]},
-    {"h1": "The EMA Channel"},
+    {"h1": "The Group Channel"},
     {"p": "A channel is a group conversation. Everyone who has its name and key can read it."},
-    {"steps": ["On the network manager's phone, make a new **private** channel named for your EMA, and let the app make up the key.", "Show its code on screen. The others scan it. Do this in person.", "Do not use the public channel for EMA business. Its key is printed in MeshCore's public instructions, so anyone can read it."]},
+    {"steps": ["On the keeper's phone, make a new **private** channel named for your group, and let the app make up the key.", "Show its code on screen. The others scan it. Do this in person.", "Do not use the public channel for group chat. Its key is printed in MeshCore's public instructions, so anyone can read it."]},
     {"h1": "Troubleshooting"},
     {"table": {"headers": ["What you see", "What to do"], "widths": [2.7, 3.8], "rows": [["The computer does not see the board", "Try another USB cable, then another USB port. Many cables only charge."], ["\"Web serial\" is not supported", "Use Chrome on a computer, not a phone or Safari"], ["The phone does not list the radio", "Make sure you loaded the **Bluetooth** companion, not the USB one"], ["The code is refused", "In the phone's Bluetooth settings, forget the radio, then connect again"], ["Two radios cannot see each other", "Compare all of the settings on both. One wrong number is enough. Tap advert again on both."], ["It says sent but never delivered", "The other radio did not hear it, or its reply was lost. Move closer and try again."], ["You are lost", "Do \"Erase Flash\" and start from Step 2. Nothing is broken."]]}}
   ]

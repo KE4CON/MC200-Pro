@@ -122,3 +122,20 @@ def planned_range_miles(base_ft, mobile_m, env):
     if env == "open" and mobile_m > 3:
         return min(miles, LONGLEY_RICE_ROOFTOP_OPEN_MILES[base_ft])
     return miles
+
+
+# Portable repeater to a handheld at 5 ft: Longley-Rice (as above, both ends sited at random; "town" adds
+# 15 dB), run 2026-12-22. Feet: (town, open) in miles. The guide prints these beside Egli's answer.
+LONGLEY_RICE_PORTABLE_MILES = {10: (.47, 1.4), 20: (.62, 2.02), 30: (.78, 2.64), 40: (1.09, 3.11)}
+
+
+def portable_range_miles(feet):
+    """((town low, high), (open low, high)) from the two methods."""
+    egli = egli_range_miles(feet * .3048, 1.5)
+    return tuple(tuple(sorted((v, egli))) for v in LONGLEY_RICE_PORTABLE_MILES[feet])
+
+
+def exposure_percent_of_public_limit(cm=20):
+    """Far-field power density, nonstop sending, against 47 CFR 1.1310's public limit (MHz / 1500 mW/cm2)."""
+    density = 10 ** ((TX_DBM + REPEATER_GAIN_DBI) / 10) / (4 * math.pi * cm ** 2)
+    return 100 * density / (FREQ_MHZ / 1500)

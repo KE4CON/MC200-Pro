@@ -44,6 +44,16 @@ class MeshGuide(unittest.TestCase):
             for cell, feet in zip(row[1:], (100, 150, 200)):
                 self.assertAlmostEqual(float(cell.split()[0]), M.planned_range_miles(feet, mobile, env), delta=.6 if "." not in cell else .06)
 
+    def test_portable_repeater_table(self):
+        for feet, first in ((20, "20 feet"), (30, "30 feet"), (40, "40 feet")):
+            row = table_row("1220-how-far.json", first)
+            for cell, want in zip(row[1:], M.portable_range_miles(feet)):
+                self.assertEqual([float(x) for x in re.findall(r"[\d.]+", cell)], [float(f"{w:.1f}") for w in want], first)
+
+    def test_exposure_figure(self):
+        self.assertEqual(round(M.exposure_percent_of_public_limit()), 2)
+        self.assertIn("about **2 percent** of the limit", json.dumps(chapters()["1120-the-rule.json"]))
+
     def test_drive_test_odds(self):
         self.assertEqual([M.likely_delivery_range(n, 20) for n in (20, 19, 18, 17, 16, 15)],
                          [(83, 100), (75, 100), (68, 99), (62, 97), (56, 94), (51, 91)])

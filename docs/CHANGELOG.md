@@ -2,7 +2,7 @@
 
 ## 2026-12-22 — New guide: 500 kHz Mesh Network (PR #68)
 
-- New **Design and Field Guide** for a small text-message network an emergency management agency can run with no cell service and no internet. It covers the rule, the settings and why, reach, equipment, power, a six-step plan, setup, tests, daily use, security, fixes, blank test sheets, and what is not proven.
+- New **Design and Field Guide** for a small text-message network that volunteers can run among themselves, on radios they buy, with no cell service and no internet. A battery-powered repeater on a short mast goes to the scene and comes home again. It is for private chat, never for official traffic. The guide covers the rule and why it asks for a wide signal, the settings and why, reach, equipment, power, a six-step plan, setup, tests, daily use, security, fixes, blank test sheets, and what is not proven.
 - The settings: 914.2 MHz, 500 kHz wide, spreading factor 11, coding rate 5, power 15 dBm. The backup is 912.6 MHz and spreading factor 10. **Nothing has been tried on a radio yet.**
 - MeshCore and Meshtastic were compared again using reports from Philadelphia, Calgary and Chicago. MeshCore stays first; Meshtastic Long Turbo is the spare plan on the same boards.
 - The arithmetic was checked several different ways. That changed three things before release: reach for a rooftop station in open country came down from 13 to 11 miles, the solar battery doubled to 20 amp-hours, and the drive-test odds became more cautious.

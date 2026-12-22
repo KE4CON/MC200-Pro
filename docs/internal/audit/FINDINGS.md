@@ -6,6 +6,8 @@ Desk audit only. No radio was powered. Scripts: `docs/internal/audit/mesh-math-2
 
 - ☑ Air time agrees by the chip formula, block counting, a published value (61.696 ms) and RadioLib's own sum. The block-counting check left out LoRa's low-rate mode, so it was wrong at slow narrow settings the design does not use; fixed. Test: `test_air_time_two_ways_and_published_example`.
 - ☑ Reach was too hopeful for a rooftop station in open country: Okumura-Hata said 13–21 miles, Longley-Rice 11–14. The guide now prints the lower. Egli says 3.3 miles, so the guide warns of a two-to-three-times error either way. Test: `test_reach_table`.
+- ◐ Reach from a portable mast (20–30 ft): Longley-Rice and Egli give 0.6–1.0 mile in town and 0.8–2.6 miles in the open. Okumura-Hata is not meant for antennas that low. The figures match the arithmetic (`test_portable_repeater_table`); only a practice scene can prove them.
+- ☑ Radio energy near people: about 2 percent of the public limit in 47 CFR 1.1310 at 20 cm, sending nonstop, at 15 dBm and 3 dBi. By arithmetic, not measured (`test_exposure_figure`).
 - ☑ The solar battery was too small. In 25 years of daily NASA weather, with no charging on days that stay at or below 32 °F (0 °C), 10 Ah went dead on 21 days; 20 Ah never did. Longest such stretch: 29 days, ending 2014-02-17. Script only; no unit test, because the weather data is not kept here.
 - ☑ Drive-test odds used an approximate formula; now exact, with the chance that a good path fails. Test: `test_drive_test_odds`.
 - ◐ Signal width by simulation: 500 kHz with a 10 kHz filter, 552–564 kHz with a 100 kHz filter. Little to spare; only a laboratory can settle it.

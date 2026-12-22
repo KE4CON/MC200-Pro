@@ -125,15 +125,12 @@ def layout():
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 5.6)
     ax.axis("off")
-    lines = [((2.3, 4.6), (4, 4.6)), ((6, 4.6), (7.7, 4.6)), ((1.25, 1.9), (4.6, 4.1)),
-             ((3.75, 1.9), (4.9, 4.1)), ((6.25, 1.9), (5.2, 4.1)), ((8.75, 1.9), (8.75, 4.1))]
+    lines = [((1.25, 1.9), (4.6, 4.1)), ((3.75, 1.9), (4.9, 4.1)), ((6.25, 1.9), (5.1, 4.1)), ((8.75, 1.9), (5.4, 4.1))]
     for a, b in lines:
         ax.plot(*zip(a, b), color=GRAY, lw=2, zorder=0)
-    box(ax, .3, 4.1, 2, 1, "Message board", "room server, stage 3", "#EAF0F6")
-    box(ax, 4, 4.1, 2, 1, "Repeater 1", "high and central", NAVY)
-    box(ax, 7.7, 4.1, 2, 1, "Repeater 2", "only if tests need it", "#EAF0F6")
-    for x, t, s in ((.3, "EOC desk", "rooftop antenna"), (2.8, "MC-200 Pro", "field tablet"),
-                    (5.3, "Field team", "handheld + phone"), (7.8, "Shelter", "window or roof")):
+    box(ax, 3.4, 4.1, 3.2, 1, "Portable repeater", "on a mast, near the middle", NAVY)
+    for x, t, s in ((.3, "Member 1", "radio + phone"), (2.8, "MC-200 Pro", "field tablet"),
+                    (5.3, "Member 2", "radio + phone"), (7.8, "Spare radio", "to lend out")):
         box(ax, x, .9, 1.95, 1, t, s, "white")
     ax.text(5, .35, "Every radio: 914.2 MHz, 500 kHz, spreading 11, coding rate 5, 15 dBm",
             ha="center", color=INK)
@@ -145,8 +142,8 @@ def gates():
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 4.2)
     ax.axis("off")
-    g = [("Gate 1", "People agree"), ("Gate 2", "Two radios talk\non the bench"), ("Gate 3", "Quiet channel\npicked"),
-         ("Gate 4", "Drive test\npasses"), ("Gate 5", "One repeater,\n30-day trial"), ("Gate 6", "EMA adopts it")]
+    g = [("Gate 1", "Two or more\nwant in"), ("Gate 2", "Two radios talk\non the bench"), ("Gate 3", "Quiet channel\npicked"),
+         ("Gate 4", "Practice scene\npasses"), ("Gate 5", "Three good\nset-ups"), ("Gate 6", "Useful at a\nreal event")]
     for i, (t, s) in enumerate(g):
         x, y = .3 + (i % 3) * 3.3, 2.5 if i < 3 else .4
         box(ax, x, y, 2.7, 1.35, t, s, "#EAF0F6")

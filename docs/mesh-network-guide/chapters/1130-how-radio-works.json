@@ -37,7 +37,7 @@
     {"h1": "The Noise We Cannot Calculate"},
     {"p": "The table assumes a quiet world. The 902–928 ==**megahertz (MHz)**== band is not quiet. It is full of utility meters, warehouse tag readers, sensors and cordless gadgets."},
     {"p": "Philadelphia's group tested 500 kHz signals and reported interference bunched every 250 kHz on the dial, worst at .250 and .750. Any 500 kHz signal must cover at least one of those spots; ours covers 914.25. That group found MeshCore coped with it better than Meshtastic did, and after a month it moved to a quieter frequency and to spreading factor 10. Philadelphia is a big city, and your area may be better or worse."},
-    {"p": "That is why Gate 3 measures the noise before anything is bought for a tower."},
+    {"p": "That is why Gate 3 measures the noise before anyone buys a repeater."},
     {"h1": "How Long a Message Takes"},
     {"image": {"path": "images/230-air-time.png", "caption": "Time on the air for one 60-letter message. Shorter is better for sharing the channel."}},
     {"p": "Ours takes **0.44 seconds**, compared with 0.35 for Chicago. You will not notice the difference on one message. It matters when many people send at once, which \"How Busy It Can Get\" covers."},
