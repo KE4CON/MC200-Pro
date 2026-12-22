@@ -484,3 +484,12 @@ First C# source (D05): solution MC200.slnx, engine src/MC200.Engine, tests tests
 - ☐ Stand: margin = (236/2)·sin(angle) − (depth/2)·cos(angle). 58 mm at 15° gives +2.5 mm, matching M13 Geometry A; 65 mm gives −0.9 mm; 70 mm gives −3.3 mm. At 25° and 65 mm, +20.4 mm. Weighted mock-up in H4.
 - ☐ Power budget above 30 W, DigiRig Zero soldering and DIP settings, GPS pins beside it, and the replacement for I2S tablet audio: H3, I1 and the power-board review.
 - Not covered: FCC equipment authorization for the RAK4631 kit; B32-13x0 stock and price; the other conversations in the export, which are not about this project.
+
+## 2026-12-21 | FCC rule for MeshCore, PR #67 (Claude, MacBook Pro, macOS)
+
+- ☑ Jim's eCFR PDF of 47 CFR 15.247 (current to 2026-12-18) compared with the eCFR data service and law.cornell.edu: same wording. Unchanged since 85 FR 18149, April 1, 2020.
+- ☑ FCC grant 2AF6B-RAK4630 read at fccid.io: Digital Transmission System 903.0–914.2 MHz, 0.038 W; Spread Spectrum Transmitter 902.3–914.9 MHz, 0.036 W.
+- ☑ Repeaters: the Illinois Repeater Association list (dated 2026-11-30) and arcsonline.org for Wisconsin. Nearest listed frequencies: 908.000 MHz (Clinton, WI) and 918.025 MHz (Sheboygan, WI). RepeaterBook refused the check.
+- ☑ Chicagoland Mesh's guides (its GitHub): MeshCore 910.525 MHz at 62.5 kHz; Meshtastic Long Fast 906.875 MHz recommended, Long Turbo 908.75 MHz supported.
+- ☐ Which setting to use: Jim's choice, after asking local users.
+- Not covered: RAK's FCC test report (site refused the reader), so the bandwidth it was tested at is not confirmed; whether the kit's antenna is an approved one; anything on the air.
